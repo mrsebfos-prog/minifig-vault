@@ -23,12 +23,19 @@ function detectRepo() {
 }
 function loadCfg() {
   let c = {};
+  let sessionToken = '';
   try { c = JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch { /* storage unavailable */ }
+  try { sessionToken = sessionStorage.getItem(CFG_KEY + '.token') || ''; } catch { /* ignore */ }
   const d = detectRepo();
-  return { owner: c.owner || d.owner, repo: c.repo || d.repo, branch: c.branch || 'main', token: c.token || '' };
+  return { owner: c.owner || d.owner, repo: c.repo || d.repo, branch: c.branch || 'main', token: c.token || sessionToken };
 }
-function saveCfg(c) {
-  try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch { /* ignore */ }
+// remember=false keeps the token only until this browser tab is closed.
+function saveCfg(c, remember = true) {
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(remember ? c : { ...c, token: '' })); } catch { /* ignore */ }
+  try {
+    if (c.token) sessionStorage.setItem(CFG_KEY + '.token', c.token);
+    else sessionStorage.removeItem(CFG_KEY + '.token');
+  } catch { /* ignore */ }
 }
 let cfg = loadCfg();
 const connected = () => Boolean(cfg.token && cfg.owner && cfg.repo);
@@ -93,6 +100,11 @@ async function putPhoto(path, dataUrl, message) {
   const content = dataUrl.slice(dataUrl.indexOf(',') + 1);
   return gh(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content, branch: cfg.branch }) });
 }
+async function putTextFile(path, text, message) {
+  let sha;
+  try { sha = (await gh(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`)).sha; } catch (e) { if (e.status !== 404) throw e; }
+  return gh(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: b64FromText(text), sha, branch: cfg.branch }) });
+}
 async function deletePhoto(path, message) {
   try {
     const f = await gh(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`);
@@ -100,6 +112,51 @@ async function deletePhoto(path, message) {
   } catch (e) {
     if (e.status !== 404) throw e;
   }
+}
+
+/* ---------- Password lock ----------
+ * data/auth.json holds the GitHub token encrypted with the owner's password
+ * (PBKDF2-SHA256 → AES-256-GCM). The password itself is never stored. */
+const AUTH_PATH = 'data/auth.json';
+const PBKDF2_ITER = 600000;
+let authBlob = null;
+
+const bytesToB64 = (u8) => btoa(String.fromCharCode(...u8));
+const b64ToBytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function deriveKey(password, salt, iterations) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'],
+  );
+}
+async function encryptToken(token, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(password, salt, PBKDF2_ITER);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(token)));
+  return {
+    v: 1, kdf: 'PBKDF2-SHA256', iter: PBKDF2_ITER, cipher: 'AES-256-GCM',
+    owner: cfg.owner, repo: cfg.repo,
+    salt: bytesToB64(salt), iv: bytesToB64(iv), ct: bytesToB64(ct),
+  };
+}
+async function decryptToken(blob, password) {
+  const key = await deriveKey(password, b64ToBytes(blob.salt), blob.iter);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(blob.iv) }, key, b64ToBytes(blob.ct));
+  return new TextDecoder().decode(pt);
+}
+async function loadAuth() {
+  try {
+    const res = await fetch(`${AUTH_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+    authBlob = res.ok ? await res.json() : null;
+  } catch { authBlob = null; }
+}
+
+function updateLockUI() {
+  $('#btnAdd').hidden = !connected();
+  $('#btnLock').textContent = connected() ? '🔓 Lock' : '🔒 Unlock';
+  $('#btnLock').title = connected() ? 'Stop editing on this device' : 'Unlock editing';
 }
 
 /* ---------- Loading ---------- */
@@ -241,6 +298,7 @@ function renderGrid() {
 }
 
 function render() {
+  updateLockUI();
   renderStats();
   renderThemeFilter();
   renderGrid();
@@ -253,9 +311,54 @@ document.querySelectorAll('dialog').forEach((d) => {
 });
 function requireConnection() {
   if (connected()) return true;
-  openSettings('To add or edit minifigs from this device, connect it to GitHub first.');
+  if (authBlob) openUnlock();
+  else openSettings('To add or edit minifigs from this device, connect it to GitHub first.');
   return false;
 }
+
+/* ---------- Lock / unlock ---------- */
+function openUnlock() {
+  $('#formUnlock').reset();
+  $('#unlockStatus').textContent = '';
+  $('#dlgUnlock').showModal();
+  $('#unlockPw').focus();
+}
+$('#btnLock').addEventListener('click', () => {
+  if (connected()) {
+    cfg = { ...cfg, token: '' };
+    saveCfg(cfg);
+    render();
+    toast('Locked — this device is now view-only.');
+  } else if (authBlob) {
+    openUnlock();
+  } else {
+    openSettings('No site password has been set yet. Connect with your GitHub token, and set a password below.');
+  }
+});
+$('#formUnlock').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('#btnUnlockGo');
+  setBusy(btn, true, 'Unlocking…');
+  $('#unlockStatus').textContent = '';
+  try {
+    let token;
+    try {
+      token = await decryptToken(authBlob, $('#unlockPw').value);
+    } catch {
+      throw new Error('Wrong password.');
+    }
+    cfg = { ...cfg, owner: cfg.owner || authBlob.owner, repo: cfg.repo || authBlob.repo, token };
+    saveCfg(cfg, $('#unlockRemember').checked);
+    $('#dlgUnlock').close();
+    await loadData();
+    render();
+    toast('Unlocked — you can now add and edit minifigs.');
+  } catch (err) {
+    $('#unlockStatus').textContent = err.message;
+  } finally {
+    setBusy(btn, false, 'Unlock');
+  }
+});
 function setBusy(btn, busy, label) {
   btn.disabled = busy;
   if (label) btn.textContent = label;
@@ -466,6 +569,8 @@ function openSettings(message) {
   $('#setOwner').value = cfg.owner;
   $('#setRepo').value = cfg.repo;
   $('#setToken').value = cfg.token;
+  $('#setPw').value = '';
+  $('#setPw2').value = '';
   $('#setStatus').textContent = message || (connected() ? 'Connected on this device.' : 'Not connected — viewing only.');
   $('#dlgSettings').showModal();
 }
@@ -484,6 +589,11 @@ $('#formSettings').addEventListener('submit', async (e) => {
     branch: cfg.branch || 'main',
     token: $('#setToken').value.trim(),
   };
+  const pw = $('#setPw').value;
+  if (pw || $('#setPw2').value) {
+    if (pw.length < 10) { $('#setStatus').textContent = 'Please use a password of at least 10 characters.'; return; }
+    if (pw !== $('#setPw2').value) { $('#setStatus').textContent = "The two passwords don't match."; return; }
+  }
   const prev = cfg;
   cfg = next;
   const btn = $('#btnSettingsSave');
@@ -496,11 +606,19 @@ $('#formSettings').addEventListener('submit', async (e) => {
       throw new Error(repoInfo.message || "this token can't write to that repository");
     }
     saveCfg(next);
+    if (pw) {
+      setBusy(btn, true, 'Setting password…');
+      const blob = await encryptToken(next.token, pw);
+      await putTextFile(AUTH_PATH, JSON.stringify(blob, null, 2) + '\n', 'Set site password');
+      authBlob = blob;
+    }
     await loadData();
     render();
     showBanner('');
     $('#dlgSettings').close();
-    toast('Connected — you can now add and edit minifigs on this device.', 4500);
+    toast(pw
+      ? 'Connected and password set. On other devices, just tap 🔒 Unlock (live in about a minute).'
+      : 'Connected — you can now add and edit minifigs on this device.', 5000);
   } catch (err) {
     cfg = prev;
     $('#setStatus').textContent = `Couldn't connect: ${err.message}. Check the username, repository and token permissions.`;
@@ -514,8 +632,9 @@ $('#formSettings').addEventListener('submit', async (e) => {
 
 /* ---------- Start ---------- */
 (async function init() {
+  updateLockUI();
   try {
-    await loadData();
+    await Promise.all([loadData(), loadAuth()]);
   } catch (e) {
     showBanner(`Couldn't load the collection: ${esc(e.message)}`);
   }

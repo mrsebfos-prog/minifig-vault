@@ -8,6 +8,10 @@ authority to commit, push, merge and deploy this repo.
 - `index.html`, `styles.css`, `app.js` — the whole site.
 - `data/collection.json` — the collection (single source of truth).
 - `photos/` — one JPEG per minifig, named `<figure id>.jpg`. Uploaded by the site via the GitHub API.
+- `data/auth.json` — the owner's fine-grained GitHub token encrypted with their site password
+  (PBKDF2-SHA256 600k → AES-256-GCM), created from ⚙ Settings. Never edit or delete it by hand;
+  without a password set, devices connect by pasting the token in ⚙ Settings.
+- The repo must stay **public** (free GitHub Pages). If the site 404s, check visibility and Pages status first.
 
 ## Figure schema (`data/collection.json` → `figures[]`)
 ```json

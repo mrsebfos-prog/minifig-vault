@@ -15,7 +15,8 @@
       <h1>Minifig Vault</h1>
     </div>
     <div class="top-actions">
-      <button id="btnAdd" class="btn primary">+ Add minifigs</button>
+      <button id="btnLock" class="btn ghost">🔒 Unlock</button>
+      <button id="btnAdd" class="btn primary" hidden>+ Add minifigs</button>
       <button id="btnSettings" class="btn ghost icon" title="Settings" aria-label="Settings">⚙</button>
     </div>
   </header>
@@ -141,12 +142,32 @@
         Create one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>:
         set <em>Repository access</em> to <strong>only this repository</strong>, and under <em>Permissions</em> set <strong>Contents → Read and write</strong>.
       </p>
+      <h3 class="sub-h">Site password</h3>
+      <p class="hint small">Optional but recommended. Set a password so you can unlock editing on any device without the token. Leave blank to keep the current password.</p>
+      <div class="row2">
+        <label>New password<input id="setPw" type="password" autocomplete="new-password" minlength="10"></label>
+        <label>Repeat password<input id="setPw2" type="password" autocomplete="new-password"></label>
+      </div>
       <p id="setStatus" class="small"></p>
       <div class="dlg-actions">
         <button type="button" class="btn danger" id="btnDisconnect">Forget token</button>
         <span class="spacer"></span>
         <button type="button" class="btn ghost" data-close>Cancel</button>
         <button type="submit" class="btn primary" id="btnSettingsSave">Save &amp; test</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Unlock dialog -->
+  <dialog id="dlgUnlock">
+    <form method="dialog" id="formUnlock" class="sheet">
+      <h2>Unlock editing</h2>
+      <label>Password<input id="unlockPw" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input id="unlockRemember" type="checkbox" checked> Remember on this device</label>
+      <p id="unlockStatus" class="small"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="btnUnlockGo">Unlock</button>
       </div>
     </form>
   </dialog>
