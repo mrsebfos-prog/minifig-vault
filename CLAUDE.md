@@ -4,14 +4,25 @@ Static site (no build step) hosted on GitHub Pages from the `main` branch root.
 The owner is new to coding: explain steps in plain English, and you have standing
 authority to commit, push, merge and deploy this repo.
 
+## Design rules (owner's requirements — apply everywhere)
+- **Colours: ONLY** Red `#E3000B`/`#DA291C`, Yellow `#FFED00`/`#FFD100`, Black `#000000`, White `#FFFFFF`.
+  Softer shades = transparent black/white (rgba). No other hues (no greys, greens, ambers…), including icons.
+- Fonts: "Titan One" (brick-style display: headings, buttons, names, prices) + "Nunito" (body), via Google Fonts.
+- LEGO-inspired look but **no LEGO trademarks/logos**; keep the trademark disclaimer on the front page.
+
 ## Files
-- `index.html`, `styles.css`, `app.js` — the whole site.
+- `index.html` — front page: title, site image in the centre, collection teaser, Enter → `collection.html`.
+- `collection.html`, `styles.css`, `app.js` — the collection app.
+- `data/site.json` — `{ image, updated }` for the site image (`photos/site-image.jpg`), set in ⚙ Settings;
+  shown on the front page and as the top-left logo.
 - `data/collection.json` — the collection (single source of truth).
-- `photos/` — one JPEG per minifig, named `<figure id>.jpg`. Uploaded by the site via the GitHub API.
+- `photos/` — three JPEGs per minifig: `<id>-front.jpg`, `<id>-side.jpg`, `<id>-back.jpg`
+  (`figure.photos.{front,side,back}`; `figure.photo` = front). Uploaded by the site via the GitHub API.
+  Front photo is image-searched with Brickognize (`idSource: "Brickognize"`) — always verify those IDs when valuing.
 - `data/auth.json` — the owner's fine-grained GitHub token encrypted with their site password
   (PBKDF2-SHA256 600k → AES-256-GCM), created from ⚙ Settings. Never edit or delete it by hand;
   without a password set, devices connect by pasting the token in ⚙ Settings.
-- **Whenever `app.js` or `styles.css` change, bump the `?v=N` on both in `index.html`.**
+- **Whenever `app.js` or `styles.css` change, bump the `?v=N` on both in `collection.html`.**
   GitHub Pages caches files for 10 min; without the bump, browsers run new HTML with old JS.
 - Must work on iPhone Safari (iOS 15.4+): keep inputs ≥16px, no `display:none` file inputs, test at phone width.
 - The repo must stay **public** (free GitHub Pages). If the site 404s, check visibility and Pages status first.

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#DA291C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Minifigs">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>My Minifigure Collection</title>
+  <meta name="description" content="My minifigure collection, identified and valued.">
+  <link rel="icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+  <!-- Bump ?v= on every change so browsers never mix old and new files. -->
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" title="Back to the front page">
+      <img id="siteLogo" class="logo-img" alt="" hidden>
+      <span id="logoFallback" class="logo" aria-hidden="true"></span>
+      <h1>My Minifigure Collection</h1>
+    </a>
+    <div class="top-actions">
+      <button id="btnLock" class="btn ghost">🔒 Unlock</button>
+      <button id="btnAdd" class="btn primary" hidden>+ Add minifigs</button>
+      <button id="btnSettings" class="btn ghost icon" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="stats" id="stats" aria-live="polite"></section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search name, ID, theme…" aria-label="Search">
+      <select id="themeFilter" aria-label="Theme"></select>
+      <select id="statusFilter" aria-label="Status">
+        <option value="all">All statuses</option>
+        <option value="valued">Valued</option>
+        <option value="pending">Awaiting valuation</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="value-desc">Value: high → low</option>
+        <option value="value-asc">Value: low → high</option>
+        <option value="name">Name A → Z</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </section>
+
+    <section id="grid" class="grid"></section>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">No minifigs yet</p>
+      <p>Tap <strong>+ Add minifigs</strong> to upload your first photos.</p>
+    </div>
+  </main>
+
+  <!-- Add dialog -->
+  <dialog id="dlgAdd">
+    <form method="dialog" id="formAdd" class="sheet">
+      <h2>Add minifigs</h2>
+      <p class="hint">Take three photos of the minifig on a plain background in good light. The front photo is image-searched automatically.</p>
+      <div class="slots">
+        <label class="slot" data-slot="front"><input type="file" accept="image/*"><img alt="Front photo" hidden><span>📷<br>Front</span></label>
+        <label class="slot" data-slot="side"><input type="file" accept="image/*"><img alt="Side photo" hidden><span>📷<br>Side</span></label>
+        <label class="slot" data-slot="back"><input type="file" accept="image/*"><img alt="Back photo" hidden><span>📷<br>Back</span></label>
+      </div>
+      <p id="addNeed" class="hint small"></p>
+      <label>Name<input id="addName" type="text" placeholder="Tap a match below, or type a name"></label>
+      <div id="addMatches" class="matches"></div>
+      <div class="row2">
+        <label>Quantity (each)<input id="addQty" type="number" min="1" value="1" inputmode="numeric"></label>
+        <label>Condition
+          <select id="addCond">
+            <option value="used-complete">Used – complete</option>
+            <option value="used-incomplete">Used – incomplete</option>
+            <option value="new">New / sealed</option>
+          </select>
+        </label>
+      </div>
+      <label>Notes (optional)<textarea id="addNotes" rows="2" placeholder="e.g. 'came from set 75192', 'missing cape'"></textarea></label>
+      <p class="hint small">Matches come from <a href="https://brickognize.com" target="_blank" rel="noopener">Brickognize</a>, a free LEGO recognition service (your photo is sent to it). Claude double-checks every match when valuing.</p>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" data-close>Close</button>
+        <button type="button" class="btn" id="btnAddNext">Save &amp; next</button>
+        <button type="submit" class="btn primary" id="btnAddSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Detail / edit dialog -->
+  <dialog id="dlgEdit">
+    <form method="dialog" id="formEdit" class="sheet">
+      <div class="detail-head">
+        <img id="editImg" alt="">
+        <div>
+          <h2 id="editTitle">Minifig</h2>
+          <p id="editValueBig" class="value-big"></p>
+          <p id="editValueMeta" class="hint small"></p>
+          <p id="editLinks" class="small"></p>
+          <button type="button" class="btn ghost small-btn" id="btnFindMatches">🔍 Find matches</button>
+        </div>
+      </div>
+      <div id="editThumbs" class="thumbs"></div>
+      <div id="editMatches" class="matches" hidden></div>
+      <fieldset id="editFields">
+        <div class="row2">
+          <label>Name<input id="editName" type="text"></label>
+          <label>BrickLink ID<input id="editItemId" type="text" placeholder="e.g. sw0004"></label>
+        </div>
+        <div class="row3">
+          <label>Theme<input id="editTheme" type="text"></label>
+          <label>Year<input id="editYear" type="number" min="1975" max="2100"></label>
+          <label>Quantity<input id="editQty" type="number" min="1"></label>
+        </div>
+        <div class="row2">
+          <label>Condition
+            <select id="editCond">
+              <option value="used-complete">Used – complete</option>
+              <option value="used-incomplete">Used – incomplete</option>
+              <option value="new">New / sealed</option>
+            </select>
+          </label>
+          <label>Value each (£)<input id="editValue" type="number" min="0" step="0.01" placeholder="Leave for Claude"></label>
+        </div>
+        <label>Notes<textarea id="editNotes" rows="2"></textarea></label>
+      </fieldset>
+      <div class="dlg-actions">
+        <button type="button" class="btn danger" id="btnDelete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Close</button>
+        <button type="submit" class="btn primary" id="btnEditSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings dialog -->
+  <dialog id="dlgSettings">
+    <form method="dialog" id="formSettings" class="sheet">
+      <h2>Settings</h2>
+      <h3 class="sub-h">Connect to GitHub</h3>
+      <p class="hint small">Only needed on devices you'll upload or edit from. Your access key stays on this device and is only ever sent to GitHub.</p>
+      <div class="row2">
+        <label>GitHub username<input id="setOwner" type="text" autocomplete="off"></label>
+        <label>Repository<input id="setRepo" type="text" autocomplete="off"></label>
+      </div>
+      <label>Access token
+        <input id="setToken" type="password" autocomplete="off" placeholder="github_pat_…">
+      </label>
+      <p class="hint small">
+        Create one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>:
+        set <em>Repository access</em> to <strong>only this repository</strong>, and under <em>Permissions</em> set <strong>Contents → Read and write</strong>.
+      </p>
+      <h3 class="sub-h">Site image</h3>
+      <p class="hint small">Shown in the middle of the front page and in the top-left corner of every page. Square images look best; anything else is cropped to a square from the centre.</p>
+      <div class="logo-row">
+        <img id="logoPreview" class="logo-preview" alt="Current site image" hidden>
+        <button type="button" class="btn" id="btnLogoChoose">Upload image</button>
+        <button type="button" class="btn danger" id="btnLogoRemove" hidden>Remove</button>
+        <input id="logoFile" type="file" accept="image/*" class="visually-hidden" tabindex="-1" aria-hidden="true">
+      </div>
+
+      <h3 class="sub-h">Site password</h3>
+      <p class="hint small">Optional but recommended. Set a password so you can unlock editing on any device without the token. Leave blank to keep the current password.</p>
+      <div class="row2">
+        <label>New password<input id="setPw" type="password" autocomplete="new-password" minlength="10"></label>
+        <label>Repeat password<input id="setPw2" type="password" autocomplete="new-password"></label>
+      </div>
+      <p id="setStatus" class="small"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn danger" id="btnDisconnect">Forget token</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="btnSettingsSave">Save &amp; test</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Unlock dialog -->
+  <dialog id="dlgUnlock">
+    <form method="dialog" id="formUnlock" class="sheet">
+      <h2>Unlock editing</h2>
+      <label>Password<input id="unlockPw" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input id="unlockRemember" type="checkbox" checked> Remember on this device</label>
+      <p id="unlockStatus" class="small"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="btnUnlockGo">Unlock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>

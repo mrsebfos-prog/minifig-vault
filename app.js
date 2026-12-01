@@ -9,7 +9,7 @@ const CFG_KEY = 'minifigVault.cfg';
 const DATA_PATH = 'data/collection.json';
 
 let data = { currency: 'GBP', figures: [] };
-const previews = {}; // figure id -> data URL, for photos uploaded this session
+const previews = {}; // photo path -> data URL, for photos uploaded this session
 
 /* ---------- Config ---------- */
 function detectRepo() {
@@ -100,11 +100,13 @@ async function putPhoto(path, dataUrl, message) {
   const content = dataUrl.slice(dataUrl.indexOf(',') + 1);
   return gh(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content, branch: cfg.branch }) });
 }
-async function putTextFile(path, text, message) {
+// Create or overwrite a file (looks up the existing version first).
+async function putFileB64(path, content, message) {
   let sha;
   try { sha = (await gh(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`)).sha; } catch (e) { if (e.status !== 404) throw e; }
-  return gh(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: b64FromText(text), sha, branch: cfg.branch }) });
+  return gh(`contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content, sha, branch: cfg.branch }) });
 }
+const putTextFile = (path, text, message) => putFileB64(path, b64FromText(text), message);
 async function deletePhoto(path, message) {
   try {
     const f = await gh(`contents/${path}?ref=${encodeURIComponent(cfg.branch)}`);
@@ -186,17 +188,66 @@ const today = () => new Date().toISOString().slice(0, 10);
 const newId = () => `fig-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 const COND = { 'used-complete': 'Used – complete', 'used-incomplete': 'Used – incomplete', new: 'New / sealed' };
 
-function photoSrc(f) {
-  return previews[f.id] || f.photo || '';
+const photoPaths = (f) => (f.photos ? ['front', 'side', 'back'].map((s) => f.photos[s]).filter(Boolean) : [f.photo].filter(Boolean));
+const rawUrl = (path) => (cfg.owner && cfg.repo ? `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${path}` : '');
+// Show a photo; if the site hasn't redeployed yet, fall back to the raw file on GitHub.
+function setPhoto(img, path) {
+  img.onerror = () => {
+    img.onerror = null;
+    const raw = path && rawUrl(path);
+    if (raw) img.src = raw;
+  };
+  img.src = previews[path] || path || '';
 }
-// If the site hasn't redeployed yet, fall back to the raw file on GitHub.
-function attachPhotoFallback(img, f) {
-  img.addEventListener('error', function onErr() {
-    img.removeEventListener('error', onErr);
-    if (f.photo && cfg.owner && cfg.repo) {
-      img.src = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${f.photo}`;
-    }
-  });
+async function photoBlob(path) {
+  if (previews[path]) return dataUrlToBlob(previews[path]);
+  for (const url of [path, rawUrl(path)].filter(Boolean)) {
+    try {
+      const r = await fetch(`${url}?t=${Date.now()}`);
+      if (r.ok) return await r.blob();
+    } catch { /* try next */ }
+  }
+  throw new Error("Couldn't load the photo.");
+}
+
+/* ---------- Image search (Brickognize) ---------- */
+const IDENT_URL = 'https://api.brickognize.com/predict/figs/';
+const dataUrlToBlob = (u) => fetch(u).then((r) => r.blob());
+const confidenceOf = (s) => (s >= 0.8 ? 'high' : s >= 0.5 ? 'medium' : 'low');
+
+async function identify(blob) {
+  const fd = new FormData();
+  fd.append('query_image', blob, 'minifig.jpg');
+  const res = await fetch(IDENT_URL, { method: 'POST', body: fd });
+  if (!res.ok) throw new Error(`Image search failed (${res.status})`);
+  const j = await res.json();
+  return (j.items || []).slice(0, 5).map((it) => ({
+    id: it.id, name: it.name, img: it.img_url, score: it.score || 0,
+    theme: String(it.category || '').split(' / ')[0],
+  }));
+}
+// state: { status: 'searching'|'done'|'error', matches: [], itemId }
+function renderMatches(box, state, onPick) {
+  box.innerHTML = '';
+  if (!state || state.status === 'idle') return;
+  if (state.status === 'searching') { box.innerHTML = '<p class="hint small">🔍 Searching for matches…</p>'; return; }
+  if (state.status === 'error') { box.innerHTML = '<p class="hint small">Image search is unavailable right now. Type a name, or leave it for Claude.</p>'; return; }
+  if (!state.matches.length) { box.innerHTML = '<p class="hint small">No matches found. Type a name, or leave it for Claude.</p>'; return; }
+  for (const m of state.matches) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'match' + (state.itemId === m.id ? ' on' : '');
+    b.innerHTML = '<img alt="" loading="lazy"><span class="m-name"></span><span class="m-meta"></span>';
+    b.querySelector('img').src = m.img;
+    b.querySelector('.m-name').textContent = m.name;
+    b.querySelector('.m-meta').textContent = `${m.id} · ${Math.round(m.score * 100)}%`;
+    b.addEventListener('click', () => onPick(state.itemId === m.id ? null : m));
+    box.appendChild(b);
+  }
+}
+function applyMatch(state, m) {
+  if (m) Object.assign(state, { name: m.name, itemId: m.id, theme: m.theme, idConfidence: confidenceOf(m.score) });
+  else Object.assign(state, { name: '', itemId: '', theme: '', idConfidence: null });
 }
 
 let toastTimer;
@@ -287,8 +338,7 @@ function renderGrid() {
       </div>`;
     const img = card.querySelector('img');
     img.alt = displayName(f);
-    attachPhotoFallback(img, f);
-    img.src = photoSrc(f);
+    setPhoto(img, f.photo);
     card.addEventListener('click', () => openEdit(f.id));
     grid.appendChild(card);
   }
@@ -365,7 +415,8 @@ function setBusy(btn, busy, label) {
 }
 
 /* ---------- Add ---------- */
-let pendingFiles = [];
+const SLOTS = ['front', 'side', 'back'];
+let addState = null;
 
 function resizeImage(file, max = 1600) {
   return new Promise((resolve, reject) => {
@@ -385,91 +436,174 @@ function resizeImage(file, max = 1600) {
   });
 }
 
-async function setPendingFiles(files) {
-  const list = [...files].filter((f) => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
-  pendingFiles = [];
-  const box = $('#addPreviews');
-  box.innerHTML = '';
-  for (const file of list) {
-    try {
-      const dataUrl = await resizeImage(file);
-      pendingFiles.push(dataUrl);
-      const img = document.createElement('img');
-      img.src = dataUrl;
-      img.alt = '';
-      box.appendChild(img);
-    } catch (e) {
-      toast(e.message);
+function resetAdd() {
+  addState = { photos: {}, name: '', itemId: '', theme: '', idConfidence: null, matches: [], status: 'idle', gen: 0 };
+  document.querySelectorAll('.slot').forEach((el) => {
+    el.classList.remove('filled');
+    const img = el.querySelector('img');
+    img.hidden = true;
+    img.removeAttribute('src');
+    el.querySelector('input').value = '';
+  });
+  $('#addName').value = '';
+  $('#addNotes').value = '';
+  $('#addQty').value = 1;
+  drawAddMatches();
+  updateAddButtons();
+}
+function updateAddButtons() {
+  const missing = SLOTS.filter((s) => !addState.photos[s]);
+  $('#btnAddSave').disabled = missing.length > 0;
+  $('#btnAddNext').disabled = missing.length > 0;
+  $('#addNeed').textContent = missing.length ? `Still needed: ${missing.join(', ')} photo${missing.length > 1 ? 's' : ''}.` : '✓ All three photos ready.';
+}
+function drawAddMatches() {
+  renderMatches($('#addMatches'), addState, (m) => {
+    applyMatch(addState, m);
+    $('#addName').value = addState.name;
+    drawAddMatches();
+  });
+}
+async function runAddSearch(dataUrl) {
+  const st = addState;
+  const gen = ++st.gen;
+  st.status = 'searching';
+  drawAddMatches();
+  try {
+    const matches = await identify(await dataUrlToBlob(dataUrl));
+    if (st !== addState || gen !== st.gen) return; // a newer photo or figure replaced this one
+    st.matches = matches;
+    st.status = 'done';
+    const top = matches[0];
+    if (top && top.score >= 0.6 && !$('#addName').value.trim()) {
+      applyMatch(st, top);
+      $('#addName').value = st.name;
     }
+  } catch (e) {
+    if (st !== addState || gen !== st.gen) return;
+    console.error(e);
+    st.status = 'error';
   }
-  $('#dropText').textContent = pendingFiles.length
-    ? `${pendingFiles.length} photo${pendingFiles.length > 1 ? 's' : ''} ready — tap to change`
-    : 'Choose photos or drop them here';
-  $('#btnAddSave').textContent = pendingFiles.length > 1 ? `Upload ${pendingFiles.length}` : 'Upload';
+  drawAddMatches();
+}
+async function setSlot(slot, file) {
+  if (!file) return;
+  try {
+    const dataUrl = await resizeImage(file);
+    addState.photos[slot] = dataUrl;
+    const el = document.querySelector(`.slot[data-slot="${slot}"]`);
+    const img = el.querySelector('img');
+    img.src = dataUrl;
+    img.hidden = false;
+    el.classList.add('filled');
+    updateAddButtons();
+    if (slot === 'front') runAddSearch(dataUrl);
+  } catch (e) {
+    toast(e.message);
+  }
 }
 
+document.querySelectorAll('.slot').forEach((el) => {
+  const slot = el.dataset.slot;
+  el.querySelector('input').addEventListener('change', (e) => setSlot(slot, e.target.files[0]));
+  ['dragenter', 'dragover'].forEach((ev) => el.addEventListener(ev, (e) => { e.preventDefault(); el.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => el.addEventListener(ev, (e) => { e.preventDefault(); el.classList.remove('over'); }));
+  el.addEventListener('drop', (e) => setSlot(slot, e.dataTransfer.files[0]));
+});
+$('#addName').addEventListener('input', (e) => {
+  addState.name = e.target.value;
+  if (!e.target.value.trim()) { applyMatch(addState, null); drawAddMatches(); }
+});
 $('#btnAdd').addEventListener('click', () => {
   if (!requireConnection()) return;
-  $('#formAdd').reset();
-  setPendingFiles([]);
+  resetAdd();
   $('#dlgAdd').showModal();
 });
-$('#addFiles').addEventListener('change', (e) => setPendingFiles(e.target.files));
-const drop = $('#drop');
-['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', (e) => setPendingFiles(e.dataTransfer.files));
 
-$('#formAdd').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!pendingFiles.length) { toast('Choose at least one photo.'); return; }
-  const btn = $('#btnAddSave');
-  const shared = {
-    name: $('#addName').value.trim(),
-    quantity: Math.max(1, parseInt($('#addQty').value, 10) || 1),
-    condition: $('#addCond').value,
-    theme: $('#addTheme').value.trim(),
-    notes: $('#addNotes').value.trim(),
-  };
-  const newFigs = [];
+async function saveNewFigure(keepOpen) {
+  const st = addState;
+  if (SLOTS.some((s) => !st.photos[s])) { toast('Please add front, side and back photos.'); return; }
+  const label = keepOpen ? $('#btnAddNext') : $('#btnAddSave');
+  const original = label.textContent;
+  $('#btnAddSave').disabled = true;
+  $('#btnAddNext').disabled = true;
   try {
-    for (let i = 0; i < pendingFiles.length; i++) {
-      setBusy(btn, true, `Uploading ${i + 1}/${pendingFiles.length}…`);
-      const id = newId();
-      const photo = `photos/${id}.jpg`;
-      await putPhoto(photo, pendingFiles[i], `Add photo ${id}`);
-      previews[id] = pendingFiles[i];
-      newFigs.push({
-        id, photo,
-        name: shared.name, itemId: '', theme: shared.theme, year: null,
-        condition: shared.condition, quantity: shared.quantity,
-        status: 'pending', value: null, notes: shared.notes, added: today(),
-      });
+    const id = newId();
+    const photos = {};
+    for (const [i, s] of SLOTS.entries()) {
+      label.textContent = `Uploading ${i + 1}/3…`;
+      photos[s] = `photos/${id}-${s}.jpg`;
+      await putPhoto(photos[s], st.photos[s], `Add ${s} photo for ${id}`);
+      previews[photos[s]] = st.photos[s];
     }
-    setBusy(btn, true, 'Saving…');
-    await commitData((d) => { d.figures.push(...newFigs); }, `Add ${newFigs.length} minifig${newFigs.length > 1 ? 's' : ''}`);
-    $('#dlgAdd').close();
+    label.textContent = 'Saving…';
+    const fig = {
+      id, photo: photos.front, photos,
+      name: $('#addName').value.trim(), itemId: st.itemId, theme: st.theme, year: null,
+      condition: $('#addCond').value,
+      quantity: Math.max(1, parseInt($('#addQty').value, 10) || 1),
+      status: 'pending', value: null, notes: $('#addNotes').value.trim(), added: today(),
+    };
+    if (st.itemId) { fig.idConfidence = st.idConfidence; fig.idSource = 'Brickognize'; }
+    await commitData((d) => { d.figures.push(fig); }, `Add ${fig.name || 'minifig'}`);
     render();
-    toast(`Added ${newFigs.length}. Ask Claude to "value my new minifigs" when you're ready.`, 5000);
+    if (keepOpen) {
+      resetAdd();
+      toast(`Saved ${fig.name || 'minifig'} — ready for the next one.`);
+    } else {
+      $('#dlgAdd').close();
+      toast(`Saved. Ask Claude to "value my new minifigs" when you're ready.`, 5000);
+    }
   } catch (err) {
     console.error(err);
     toast(`Upload failed: ${err.message}`, 6000);
   } finally {
-    setBusy(btn, false, 'Upload');
+    label.textContent = original;
+    if (addState) updateAddButtons();
   }
-});
+}
+$('#formAdd').addEventListener('submit', (e) => { e.preventDefault(); saveNewFigure(false); });
+$('#btnAddNext').addEventListener('click', () => saveNewFigure(true));
 
 /* ---------- Detail / edit ---------- */
 let editingId = null;
+let editSearch = null; // image-search state for the open figure
+let editPick = null;   // match the owner tapped, if any
 
 function openEdit(id) {
   const f = data.figures.find((x) => x.id === id);
   if (!f) return;
   editingId = id;
+  editSearch = null;
+  editPick = null;
+  $('#editMatches').hidden = true;
+  $('#editMatches').innerHTML = '';
   const img = $('#editImg');
   img.alt = displayName(f);
-  attachPhotoFallback(img, f);
-  img.src = photoSrc(f);
+  setPhoto(img, f.photo);
+
+  // Front / side / back thumbnails — tap to view.
+  const thumbs = $('#editThumbs');
+  thumbs.innerHTML = '';
+  const paths = photoPaths(f);
+  if (paths.length > 1) {
+    paths.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = i === 0 ? 'on' : '';
+      b.setAttribute('aria-label', ['Front', 'Side', 'Back'][i] || 'Photo');
+      const t = document.createElement('img');
+      t.alt = '';
+      setPhoto(t, p);
+      b.appendChild(t);
+      b.addEventListener('click', () => {
+        thumbs.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        setPhoto(img, p);
+      });
+      thumbs.appendChild(b);
+    });
+  }
   $('#editTitle').textContent = displayName(f);
   const v = f.value;
   $('#editValueBig').textContent = isValued(f)
@@ -499,14 +633,44 @@ function openEdit(id) {
   $('#editFields').disabled = !canEdit;
   $('#btnEditSave').hidden = !canEdit;
   $('#btnDelete').hidden = !canEdit;
+  $('#btnFindMatches').hidden = !canEdit || !f.photo;
   $('#dlgEdit').showModal();
 }
+
+$('#btnFindMatches').addEventListener('click', async () => {
+  const f = data.figures.find((x) => x.id === editingId);
+  if (!f) return;
+  const box = $('#editMatches');
+  box.hidden = false;
+  const st = { status: 'searching', matches: [], itemId: $('#editItemId').value.trim() };
+  editSearch = st;
+  const draw = () => renderMatches(box, st, (m) => {
+    applyMatch(st, m);
+    editPick = m ? { itemId: st.itemId, idConfidence: st.idConfidence } : null;
+    if (m) {
+      $('#editName').value = st.name;
+      $('#editItemId').value = st.itemId;
+      if (st.theme) $('#editTheme').value = st.theme;
+    }
+    draw();
+  });
+  draw();
+  try {
+    st.matches = await identify(await photoBlob(f.photo));
+    st.status = 'done';
+  } catch (e) {
+    console.error(e);
+    st.status = 'error';
+  }
+  if (st === editSearch) draw();
+});
 
 $('#formEdit').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!requireConnection()) return;
   const btn = $('#btnEditSave');
   const id = editingId;
+  const pick = editPick;
   const valRaw = $('#editValue').value.trim();
   const fields = {
     name: $('#editName').value.trim(),
@@ -522,6 +686,15 @@ $('#formEdit').addEventListener('submit', async (e) => {
     await commitData((d) => {
       const f = d.figures.find((x) => x.id === id);
       if (!f) throw new Error('This minifig no longer exists.');
+      if (fields.itemId !== (f.itemId || '')) {
+        if (pick && pick.itemId === fields.itemId) {
+          f.idConfidence = pick.idConfidence;
+          f.idSource = 'Brickognize';
+        } else {
+          f.idConfidence = fields.itemId ? 'high' : null; // typed by the owner
+          f.idSource = fields.itemId ? 'Owner' : null;
+        }
+      }
       Object.assign(f, fields);
       if (valRaw === '') {
         if (f.value) { f.value = null; f.status = 'pending'; }
@@ -547,12 +720,12 @@ $('#formEdit').addEventListener('submit', async (e) => {
 $('#btnDelete').addEventListener('click', async () => {
   const f = data.figures.find((x) => x.id === editingId);
   if (!f || !requireConnection()) return;
-  if (!confirm(`Delete "${displayName(f)}" and its photo? This can't be undone from the site.`)) return;
+  if (!confirm(`Delete "${displayName(f)}" and its photos? This can't be undone from the site.`)) return;
   const btn = $('#btnDelete');
   setBusy(btn, true, 'Deleting…');
   try {
     await commitData((d) => { d.figures = d.figures.filter((x) => x.id !== f.id); }, `Delete ${displayName(f)}`);
-    if (f.photo) await deletePhoto(f.photo, `Delete photo ${f.id}`);
+    for (const p of photoPaths(f)) await deletePhoto(p, `Delete photo ${p}`);
     $('#dlgEdit').close();
     render();
     toast('Deleted.');
@@ -627,6 +800,100 @@ $('#formSettings').addEventListener('submit', async (e) => {
   }
 });
 
+/* ---------- Site image (front page centre + top-left logo) ---------- */
+const SITE_PATH = 'data/site.json';
+const SITE_IMAGE_PATH = 'photos/site-image.jpg';
+let site = { image: null, updated: null };
+
+async function loadSite() {
+  try {
+    const r = await fetch(`${SITE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+    if (r.ok) site = await r.json();
+  } catch { /* keep default */ }
+}
+function applySiteImage() {
+  const logo = $('#siteLogo');
+  const preview = $('#logoPreview');
+  if (site.image) {
+    const src = previews[site.image] || `${site.image}?v=${encodeURIComponent(site.updated || '')}`;
+    for (const el of [logo, preview]) {
+      el.onerror = () => { el.onerror = null; const raw = rawUrl(site.image); if (raw) el.src = raw; };
+      el.src = src;
+      el.hidden = false;
+    }
+    $('#logoFallback').hidden = true;
+  } else {
+    logo.hidden = true;
+    preview.hidden = true;
+    logo.removeAttribute('src');
+    $('#logoFallback').hidden = false;
+  }
+  $('#btnLogoRemove').hidden = !site.image;
+}
+// Centre-crop any image to a square JPEG.
+function cropSquare(file, size = 600) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight, s = Math.min(w, h), out = Math.min(size, s);
+      const c = document.createElement('canvas');
+      c.width = out; c.height = out;
+      c.getContext('2d').drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, out, out);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.9));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`Couldn't read ${file.name} — try a JPG or PNG.`)); };
+    img.src = url;
+  });
+}
+$('#btnLogoChoose').addEventListener('click', () => {
+  if (!connected()) {
+    $('#setStatus').textContent = 'Connect first (enter your token and tap Save & test, or use 🔒 Unlock), then upload the image.';
+    return;
+  }
+  $('#logoFile').click();
+});
+$('#logoFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const btn = $('#btnLogoChoose');
+  setBusy(btn, true, 'Uploading…');
+  try {
+    const dataUrl = await cropSquare(file);
+    await putFileB64(SITE_IMAGE_PATH, dataUrl.slice(dataUrl.indexOf(',') + 1), 'Update site image');
+    const next = { image: SITE_IMAGE_PATH, updated: new Date().toISOString() };
+    await putTextFile(SITE_PATH, JSON.stringify(next, null, 2) + '\n', 'Update site image settings');
+    previews[SITE_IMAGE_PATH] = dataUrl;
+    site = next;
+    applySiteImage();
+    toast('Site image updated. The front page will show it within about a minute.', 5000);
+  } catch (err) {
+    console.error(err);
+    toast(`Upload failed: ${err.message}`, 6000);
+  } finally {
+    setBusy(btn, false, 'Upload image');
+  }
+});
+$('#btnLogoRemove').addEventListener('click', async () => {
+  if (!connected()) return;
+  const btn = $('#btnLogoRemove');
+  setBusy(btn, true, 'Removing…');
+  try {
+    const next = { image: null, updated: new Date().toISOString() };
+    await putTextFile(SITE_PATH, JSON.stringify(next, null, 2) + '\n', 'Remove site image');
+    await deletePhoto(SITE_IMAGE_PATH, 'Remove site image');
+    site = next;
+    applySiteImage();
+    toast('Site image removed.');
+  } catch (err) {
+    toast(`Couldn't remove: ${err.message}`, 6000);
+  } finally {
+    setBusy(btn, false, 'Remove');
+  }
+});
+
 /* ---------- Toolbar ---------- */
 ['#search', '#themeFilter', '#statusFilter', '#sort'].forEach((s) => $(s).addEventListener('input', renderGrid));
 
@@ -637,7 +904,7 @@ $('#formSettings').addEventListener('submit', async (e) => {
     showBanner('This browser is too old to edit the collection (on iPhone, update to iOS 15.4 or later). Viewing still works.');
   }
   try {
-    await Promise.all([loadData(), loadAuth()]);
+    await Promise.all([loadData(), loadAuth().catch(() => {}), loadSite().then(applySiteImage)]);
   } catch (e) {
     showBanner(`Couldn't load the collection: ${esc(e.message)}`);
   }

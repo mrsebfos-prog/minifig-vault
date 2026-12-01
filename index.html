@@ -3,185 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffcf00">
+  <title>My Minifigure Collection</title>
+  <meta name="description" content="My minifigure collection, identified and valued.">
+  <meta name="theme-color" content="#DA291C">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Minifigs">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
   <link rel="apple-touch-icon" href="icon-180.png">
-  <title>Minifig Vault</title>
-  <meta name="description" content="My LEGO minifigure collection, identified and valued.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='19' rx='4' fill='%23ffcf00'/%3E%3Crect x='10' y='3' width='12' height='8' rx='2' fill='%23ffcf00'/%3E%3Ccircle cx='12' cy='17' r='2' fill='%23222'/%3E%3Ccircle cx='20' cy='17' r='2' fill='%23222'/%3E%3Cpath d='M11 22q5 4 10 0' stroke='%23222' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-  <!-- Bump ?v= on every change so browsers never mix old and new files. -->
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Titan+One&display=swap" rel="stylesheet">
+  <style>
+    /* COLOUR RULE: only Red #E3000B/#DA291C, Yellow #FFED00/#FFD100, Black #000000, White #FFFFFF
+       (softer shades = transparent black/white). */
+    :root {
+      --red: #DA291C; --red-bright: #E3000B;
+      --yellow: #FFD100; --yellow-bright: #FFED00;
+      --black: #000000; --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      min-height: 100%;
+      display: flex; flex-direction: column;
+      color: var(--white);
+      font: 16px/1.4 "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+      /* Studded baseplate: soft highlight + shadow per stud on red. */
+      background-color: var(--red);
+      background-image:
+        radial-gradient(circle at 50% 44%, rgba(255,255,255,.16) 0 9px, transparent 10px),
+        radial-gradient(circle at 50% 56%, rgba(0,0,0,.18) 0 10px, transparent 11px);
+      background-size: 44px 44px;
+    }
+    main {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: clamp(18px, 4vh, 32px);
+      padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left));
+      text-align: center;
+    }
+    .title {
+      margin: 0;
+      font: 400 clamp(40px, 11vw, 92px)/0.95 "Titan One", "Nunito", sans-serif;
+      letter-spacing: .01em;
+      color: var(--white);
+      -webkit-text-stroke: 0.09em var(--black);
+      paint-order: stroke fill;
+      text-shadow: 0 0.08em 0 var(--black);
+      display: flex; flex-direction: column; align-items: center; gap: .08em;
+    }
+    .title .my { color: var(--yellow); font-size: .6em; }
+    .frame {
+      width: min(72vw, 340px); aspect-ratio: 1;
+      background: var(--white);
+      border: 6px solid var(--black); border-radius: 22px;
+      box-shadow: 10px 10px 0 var(--black);
+      overflow: hidden; display: grid; place-items: center;
+    }
+    .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .frame svg { width: 70%; height: auto; }
+    .teaser {
+      margin: 0; font-weight: 800; font-size: clamp(16px, 4.2vw, 20px);
+      background: var(--black); color: var(--white);
+      padding: 6px 16px; border-radius: 999px;
+    }
+    .teaser:empty { visibility: hidden; }
+
+    /* Enter: a chunky yellow brick with studs on top. */
+    .brick-btn {
+      position: relative; display: inline-block; margin-top: 14px;
+      padding: 18px 54px 16px;
+      background: var(--yellow); color: var(--black);
+      border: 4px solid var(--black); border-radius: 10px;
+      font: 400 clamp(26px, 7vw, 36px)/1 "Titan One", "Nunito", sans-serif;
+      letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,.14), 0 8px 0 var(--black);
+      transition: transform .08s ease, box-shadow .08s ease, background .12s ease;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+    }
+    .brick-btn:hover { background: var(--yellow-bright); }
+    .brick-btn:active { transform: translateY(6px); box-shadow: inset 0 -8px 0 rgba(0,0,0,.14), 0 2px 0 var(--black); }
+    .brick-btn:focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
+    .studs {
+      position: absolute; left: 12px; right: 12px; top: -18px; height: 18px;
+      display: flex; justify-content: space-around; pointer-events: none;
+    }
+    .studs i {
+      width: 30px; height: 18px; background: var(--yellow);
+      border: 4px solid var(--black); border-bottom: none; border-radius: 7px 7px 0 0;
+      box-shadow: inset 6px 0 0 rgba(255,255,255,.35);
+    }
+    .brick-btn:hover .studs i { background: var(--yellow-bright); }
+
+    footer {
+      padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+      text-align: center; font-size: 12px; color: rgba(255,255,255,.8);
+    }
+  </style>
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <span class="logo" aria-hidden="true"></span>
-      <h1>Minifig Vault</h1>
-    </div>
-    <div class="top-actions">
-      <button id="btnLock" class="btn ghost">🔒 Unlock</button>
-      <button id="btnAdd" class="btn primary" hidden>+ Add minifigs</button>
-      <button id="btnSettings" class="btn ghost icon" title="Settings" aria-label="Settings">⚙</button>
-    </div>
-  </header>
-
   <main>
-    <div id="banner" class="banner" hidden></div>
+    <h1 class="title"><span class="my">My</span><span>Minifigure</span><span>Collection</span></h1>
 
-    <section class="stats" id="stats" aria-live="polite"></section>
-
-    <section class="toolbar">
-      <input id="search" type="search" placeholder="Search name, ID, theme…" aria-label="Search">
-      <select id="themeFilter" aria-label="Theme"></select>
-      <select id="statusFilter" aria-label="Status">
-        <option value="all">All statuses</option>
-        <option value="valued">Valued</option>
-        <option value="pending">Awaiting valuation</option>
-      </select>
-      <select id="sort" aria-label="Sort">
-        <option value="value-desc">Value: high → low</option>
-        <option value="value-asc">Value: low → high</option>
-        <option value="name">Name A → Z</option>
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
-      </select>
-    </section>
-
-    <section id="grid" class="grid"></section>
-    <div id="empty" class="empty" hidden>
-      <p class="empty-title">No minifigs yet</p>
-      <p>Tap <strong>+ Add minifigs</strong> to upload your first photos.</p>
+    <div class="frame">
+      <img id="heroImg" alt="" hidden>
+      <!-- Default picture until a site image is uploaded in Settings: a plain 2×2 brick. -->
+      <svg id="heroDefault" viewBox="0 0 120 100" aria-hidden="true">
+        <rect x="22" y="6" width="28" height="18" rx="5" fill="#FFD100" stroke="#000" stroke-width="4"/>
+        <rect x="70" y="6" width="28" height="18" rx="5" fill="#FFD100" stroke="#000" stroke-width="4"/>
+        <rect x="8" y="20" width="104" height="72" rx="10" fill="#FFD100" stroke="#000" stroke-width="5"/>
+        <rect x="14" y="74" width="92" height="12" rx="5" fill="#000" fill-opacity=".14"/>
+      </svg>
     </div>
+
+    <p id="teaser" class="teaser"></p>
+
+    <a class="brick-btn" href="collection.html">
+      <span class="studs" aria-hidden="true"><i></i><i></i><i></i></span>
+      Enter
+    </a>
   </main>
 
-  <!-- Add dialog -->
-  <dialog id="dlgAdd">
-    <form method="dialog" id="formAdd" class="sheet">
-      <h2>Add minifigs</h2>
-      <p class="hint">Use one minifig per photo, on a plain background in good light. If you leave the name blank, Claude will identify it when valuing.</p>
-      <label class="drop" id="drop">
-        <input id="addFiles" type="file" accept="image/*" multiple>
-        <span id="dropText">Choose photos or drop them here</span>
-      </label>
-      <div id="addPreviews" class="previews"></div>
-      <div class="row2">
-        <label>Name (optional)<input id="addName" type="text" placeholder="e.g. Darth Vader"></label>
-        <label>Quantity<input id="addQty" type="number" min="1" value="1"></label>
-      </div>
-      <div class="row2">
-        <label>Condition
-          <select id="addCond">
-            <option value="used-complete">Used – complete</option>
-            <option value="used-incomplete">Used – incomplete</option>
-            <option value="new">New / sealed</option>
-          </select>
-        </label>
-        <label>Theme (optional)<input id="addTheme" type="text" placeholder="e.g. Star Wars"></label>
-      </div>
-      <label>Notes (optional)<textarea id="addNotes" rows="2" placeholder="Anything useful, e.g. 'came from set 75192', 'missing cape'"></textarea></label>
-      <p class="hint small">The name, quantity, condition, theme and notes apply to every photo you add here.</p>
-      <div class="dlg-actions">
-        <button type="button" class="btn ghost" data-close>Cancel</button>
-        <button type="submit" class="btn primary" id="btnAddSave">Upload</button>
-      </div>
-    </form>
-  </dialog>
+  <footer>LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this site.</footer>
 
-  <!-- Detail / edit dialog -->
-  <dialog id="dlgEdit">
-    <form method="dialog" id="formEdit" class="sheet">
-      <div class="detail-head">
-        <img id="editImg" alt="">
-        <div>
-          <h2 id="editTitle">Minifig</h2>
-          <p id="editValueBig" class="value-big"></p>
-          <p id="editValueMeta" class="hint small"></p>
-          <p id="editLinks" class="small"></p>
-        </div>
-      </div>
-      <fieldset id="editFields">
-        <div class="row2">
-          <label>Name<input id="editName" type="text"></label>
-          <label>BrickLink ID<input id="editItemId" type="text" placeholder="e.g. sw0004"></label>
-        </div>
-        <div class="row3">
-          <label>Theme<input id="editTheme" type="text"></label>
-          <label>Year<input id="editYear" type="number" min="1975" max="2100"></label>
-          <label>Quantity<input id="editQty" type="number" min="1"></label>
-        </div>
-        <div class="row2">
-          <label>Condition
-            <select id="editCond">
-              <option value="used-complete">Used – complete</option>
-              <option value="used-incomplete">Used – incomplete</option>
-              <option value="new">New / sealed</option>
-            </select>
-          </label>
-          <label>Value each (£)<input id="editValue" type="number" min="0" step="0.01" placeholder="Leave for Claude"></label>
-        </div>
-        <label>Notes<textarea id="editNotes" rows="2"></textarea></label>
-      </fieldset>
-      <div class="dlg-actions">
-        <button type="button" class="btn danger" id="btnDelete">Delete</button>
-        <span class="spacer"></span>
-        <button type="button" class="btn ghost" data-close>Close</button>
-        <button type="submit" class="btn primary" id="btnEditSave">Save</button>
-      </div>
-    </form>
-  </dialog>
+  <script>
+    'use strict';
+    (async function () {
+      const bust = () => `?t=${Date.now()}`;
+      const getJson = (p) => fetch(p + bust(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const [site, col] = await Promise.all([getJson('data/site.json'), getJson('data/collection.json')]);
 
-  <!-- Settings dialog -->
-  <dialog id="dlgSettings">
-    <form method="dialog" id="formSettings" class="sheet">
-      <h2>Connect to GitHub</h2>
-      <p class="hint">You only need this on devices you'll upload or edit from. Your access key stays on this device and is only ever sent to GitHub.</p>
-      <div class="row2">
-        <label>GitHub username<input id="setOwner" type="text" autocomplete="off"></label>
-        <label>Repository<input id="setRepo" type="text" autocomplete="off"></label>
-      </div>
-      <label>Access token
-        <input id="setToken" type="password" autocomplete="off" placeholder="github_pat_…">
-      </label>
-      <p class="hint small">
-        Create one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>:
-        set <em>Repository access</em> to <strong>only this repository</strong>, and under <em>Permissions</em> set <strong>Contents → Read and write</strong>.
-      </p>
-      <h3 class="sub-h">Site password</h3>
-      <p class="hint small">Optional but recommended. Set a password so you can unlock editing on any device without the token. Leave blank to keep the current password.</p>
-      <div class="row2">
-        <label>New password<input id="setPw" type="password" autocomplete="new-password" minlength="10"></label>
-        <label>Repeat password<input id="setPw2" type="password" autocomplete="new-password"></label>
-      </div>
-      <p id="setStatus" class="small"></p>
-      <div class="dlg-actions">
-        <button type="button" class="btn danger" id="btnDisconnect">Forget token</button>
-        <span class="spacer"></span>
-        <button type="button" class="btn ghost" data-close>Cancel</button>
-        <button type="submit" class="btn primary" id="btnSettingsSave">Save &amp; test</button>
-      </div>
-    </form>
-  </dialog>
+      if (site && site.image) {
+        const img = document.getElementById('heroImg');
+        const h = location.hostname;
+        const owner = h.endsWith('.github.io') ? h.split('.')[0] : '';
+        const repo = location.pathname.split('/').filter(Boolean)[0] || '';
+        img.onload = () => { img.hidden = false; document.getElementById('heroDefault').remove(); };
+        img.onerror = () => {
+          img.onerror = null;
+          if (owner && repo) img.src = `https://raw.githubusercontent.com/${owner}/${repo}/main/${site.image}`;
+        };
+        img.alt = 'My Minifigure Collection';
+        img.src = `${site.image}?v=${encodeURIComponent(site.updated || '')}`;
+      }
 
-  <!-- Unlock dialog -->
-  <dialog id="dlgUnlock">
-    <form method="dialog" id="formUnlock" class="sheet">
-      <h2>Unlock editing</h2>
-      <label>Password<input id="unlockPw" type="password" autocomplete="current-password" required></label>
-      <label class="check"><input id="unlockRemember" type="checkbox" checked> Remember on this device</label>
-      <p id="unlockStatus" class="small"></p>
-      <div class="dlg-actions">
-        <button type="button" class="btn ghost" data-close>Cancel</button>
-        <button type="submit" class="btn primary" id="btnUnlockGo">Unlock</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div id="toast" class="toast" role="status" hidden></div>
-
-  <script src="app.js?v=3"></script>
+      if (col && Array.isArray(col.figures)) {
+        const qty = (f) => Math.max(1, Number(f.quantity) || 1);
+        const count = col.figures.reduce((a, f) => a + qty(f), 0);
+        const total = col.figures.reduce((a, f) => a + ((f.value && typeof f.value.amount === 'number') ? f.value.amount * qty(f) : 0), 0);
+        const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: col.currency || 'GBP' }).format(total);
+        document.getElementById('teaser').textContent = count
+          ? `${count} minifig${count === 1 ? '' : 's'} · ${money}`
+          : 'A collection in the making';
+      }
+    })();
+  </script>
 </body>
 </html>
