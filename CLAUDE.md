@@ -22,6 +22,13 @@ authority to commit, push, merge and deploy this repo.
 - `data/auth.json` — the owner's fine-grained GitHub token encrypted with their site password
   (PBKDF2-SHA256 600k → AES-256-GCM), created from ⚙ Settings. Never edit or delete it by hand;
   without a password set, devices connect by pasting the token in ⚙ Settings.
+- `.github/workflows/value-minifigs.yml` + `tools/value-bricklink.mjs` — the **£ button**. The site dispatches
+  this workflow (`figure_ids` = ids or `pending`); it calls BrickLink's price guide API (OAuth 1.0a, sold last
+  6 months, used/new per condition, GBP; median + 25–75% range; falls back to asking prices), writes `value`,
+  `valuationAttemptAt` and any `valuationError`, commits, and requests a Pages build. The site polls for
+  `valuationAttemptAt` to change. Needs repo secrets `BL_CONSUMER_KEY`, `BL_CONSUMER_SECRET`, `BL_TOKEN`,
+  `BL_TOKEN_SECRET`, and the owner's fine-grained token needs **Actions: Read and write** as well as Contents.
+- Tests: `npm install` then `npm test` (price script unit tests + jsdom test of the whole site). Run before pushing.
 - **Whenever `app.js` or `styles.css` change, bump the `?v=N` on both in `collection.html`.**
   GitHub Pages caches files for 10 min; without the bump, browsers run new HTML with old JS.
 - Must work on iPhone Safari (iOS 15.4+): keep inputs ≥16px, no `display:none` file inputs, test at phone width.

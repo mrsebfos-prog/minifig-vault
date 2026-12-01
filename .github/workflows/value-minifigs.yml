@@ -1,0 +1,46 @@
+name: Value minifigs
+
+# Started by the £ button on the site (via the GitHub API), or manually from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      figure_ids:
+        description: 'Figure id(s), comma-separated, or "pending" for every identified figure awaiting valuation'
+        required: true
+        default: pending
+
+permissions:
+  contents: write   # commit values to data/collection.json
+  pages: write      # ask GitHub Pages to rebuild straight away
+
+concurrency:
+  group: value-minifigs
+  cancel-in-progress: false
+
+jobs:
+  value:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Get BrickLink prices and save them
+        env:
+          FIGURE_IDS: ${{ inputs.figure_ids }}
+          BL_CONSUMER_KEY: ${{ secrets.BL_CONSUMER_KEY }}
+          BL_CONSUMER_SECRET: ${{ secrets.BL_CONSUMER_SECRET }}
+          BL_TOKEN: ${{ secrets.BL_TOKEN }}
+          BL_TOKEN_SECRET: ${{ secrets.BL_TOKEN_SECRET }}
+        run: |
+          git config user.name "minifig-valuer[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node tools/value-bricklink.mjs
+
+      - name: Rebuild the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

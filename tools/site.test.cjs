@@ -1,0 +1,182 @@
+// Headless test of collection.html + app.js using jsdom, with stubbed GitHub,
+// Brickognize, canvas and image decoding. Run: npm test   (after: npm install)
+const { JSDOM } = require('jsdom');
+const fs = require('fs');
+const path = require('path');
+const { webcrypto } = require('crypto');
+
+const site = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(site, 'collection.html'), 'utf8').replace(/<script src="app\.js[^"]*"><\/script>/, '');
+const appJs = fs.readFileSync(path.join(site, 'app.js'), 'utf8');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let failures = 0;
+const check = (cond, msg) => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${msg}`); if (!cond) failures++; };
+
+const EXISTING = {
+  id: 'fig-old', photo: 'photos/fig-old-front.jpg',
+  photos: { front: 'photos/fig-old-front.jpg', side: 'photos/fig-old-side.jpg', back: 'photos/fig-old-back.jpg' },
+  name: '', itemId: '', theme: '', year: null, condition: 'used-complete', quantity: 1,
+  status: 'pending', value: null, notes: '', added: '2026-12-01',
+};
+const BRICKOGNIZE = {
+  items: [
+    { id: 'sw0001a', name: 'Battle Droid - Tan', img_url: 'https://x/a.webp', category: 'Star Wars / Episode 1', score: 0.84 },
+    { id: 'sw0001b', name: 'Battle Droid - Tan, Angled Arms', img_url: 'https://x/b.webp', category: 'Star Wars', score: 0.65 },
+  ],
+};
+
+async function makeSite({ cfg, auth, dispatchStatus = 204 }) {
+  const repoFiles = { 'data/collection.json': { currency: 'GBP', figures: [JSON.parse(JSON.stringify(EXISTING))] } };
+  const calls = [];
+  const dom = new JSDOM(html, { url: 'https://mrsebfos-prog.github.io/minifig-vault/collection.html', runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window;
+  Object.defineProperty(w, 'crypto', { value: webcrypto });
+  w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
+  w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  w.HTMLDialogElement.prototype.close = function () { this.open = false; };
+  w.confirm = () => true;
+  w.HTMLCanvasElement.prototype.getContext = () => ({ drawImage() {} });
+  w.HTMLCanvasElement.prototype.toDataURL = () => 'data:image/jpeg;base64,QUJD';
+  w.URL.createObjectURL = () => 'blob:fake'; w.URL.revokeObjectURL = () => {};
+  w.Image = class { set src(v) { this.naturalWidth = 3000; this.naturalHeight = 4000; setTimeout(() => this.onload && this.onload(), 1); } };
+  if (cfg) w.localStorage.setItem('minifigVault.cfg', JSON.stringify(cfg));
+  const json = (obj, status = 200) => ({ ok: status < 300, status, statusText: '', json: async () => obj, blob: async () => new w.Blob(['x']) });
+  w.fetch = async (url, opts = {}) => {
+    url = String(url); const method = opts.method || 'GET';
+    calls.push({ url, method, body: opts.body });
+    if (url.startsWith('data:')) return { ok: true, blob: async () => new w.Blob(['img'], { type: 'image/jpeg' }) };
+    if (url.includes('api.brickognize.com')) return json(BRICKOGNIZE);
+    if (url.startsWith('data/collection.json')) return json(repoFiles['data/collection.json']);
+    if (url.startsWith('data/auth.json')) return auth ? json(auth) : json({}, 404);
+    if (url.startsWith('data/site.json')) return json(repoFiles['data/site.json'] || { image: null, updated: null });
+    if (url.startsWith('photos/')) return json({});
+    if (url.includes('/actions/workflows/')) {
+      return dispatchStatus === 204 ? { ok: true, status: 204, json: async () => null } : json({ message: 'Resource not accessible by personal access token' }, dispatchStatus);
+    }
+    const m = url.match(/api\.github\.com\/repos\/[^/]+\/[^/]+(?:\/contents\/([^?]+))?/);
+    if (m) {
+      if (!m[1]) return json({ permissions: { push: true } });
+      const p = decodeURIComponent(m[1]);
+      if (method === 'GET') {
+        if (!repoFiles[p]) return json({ message: 'Not Found' }, 404);
+        return json({ content: Buffer.from(JSON.stringify(repoFiles[p])).toString('base64'), sha: 'sha-' + p });
+      }
+      if (method === 'PUT') {
+        const b = JSON.parse(opts.body);
+        repoFiles[p] = p.endsWith('.json') ? JSON.parse(Buffer.from(b.content, 'base64').toString('utf8')) : '(binary)';
+        return json({ content: { sha: 'new' } }, 201);
+      }
+      if (method === 'DELETE') { delete repoFiles[p]; return json({}); }
+    }
+    throw new Error('Unexpected fetch ' + method + ' ' + url);
+  };
+  w.eval(appJs + '\nwindow.__test = { encryptToken };');
+  await sleep(50);
+  return { w, doc: w.document, $: (s) => w.document.querySelector(s), calls, repoFiles };
+}
+
+async function pickFile(w, input) {
+  const file = new w.File(['abc'], 'photo.jpg', { type: 'image/jpeg' });
+  Object.defineProperty(input, 'files', { value: [file], configurable: true });
+  input.dispatchEvent(new w.Event('change'));
+  await sleep(40);
+}
+const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.includes('/actions/workflows/value-minifigs.yml/dispatches'));
+
+(async () => {
+  const CFG = { owner: 'mrsebfos-prog', repo: 'minifig-vault', branch: 'main', token: 'github_pat_TEST' };
+
+  console.log('--- Connected device: add a figure with 3 photos ---');
+  const s = await makeSite({ cfg: CFG });
+  check(!s.$('#btnAdd').hidden, 'Add button visible when unlocked');
+  check(s.doc.querySelectorAll('.card').length === 1, 'Existing figure shown in grid');
+  check(s.$('#btnValueAll').hidden, '"£ Value pending" hidden when nothing identified');
+  s.$('#btnAdd').click();
+  check(s.$('#dlgAdd').open && s.$('#btnAddSave').disabled, 'Add dialog opens with Save disabled');
+  await pickFile(s.w, s.$('.slot[data-slot="front"] input'));
+  check(s.calls.some((c) => c.url.includes('brickognize') && c.method === 'POST'), 'Front photo image-searched');
+  check(s.doc.querySelectorAll('#addMatches .match').length === 2, 'Two matches rendered');
+  check(s.$('#addName').value === 'Battle Droid - Tan', 'Top match auto-filled the name');
+  check(/side, back/.test(s.$('#addNeed').textContent) && s.$('#btnAddSave').disabled, 'Needs side + back before saving');
+  s.doc.querySelectorAll('#addMatches .match')[1].click();
+  check(s.$('#addName').value === 'Battle Droid - Tan, Angled Arms', 'Tapping 2nd match switches name');
+  await pickFile(s.w, s.$('.slot[data-slot="side"] input'));
+  await pickFile(s.w, s.$('.slot[data-slot="back"] input'));
+  check(!s.$('#btnAddSave').disabled, 'Save enabled with all 3 photos');
+  check(s.$('#addAutoValue').checked, '"Value after saving" ticked by default');
+  s.$('#btnAddNext').click();
+  await sleep(120);
+  check(s.calls.filter((c) => c.method === 'PUT' && c.url.includes('/contents/photos/')).length === 3, '3 photos uploaded');
+  const figs = s.repoFiles['data/collection.json'].figures;
+  const added = figs[figs.length - 1];
+  check(added.itemId === 'sw0001b' && added.theme === 'Star Wars' && added.idConfidence === 'medium', 'Saved chosen match details');
+  check(added.photos && added.photo === added.photos.front, 'front/side/back paths saved');
+  const d1 = dispatches(s);
+  check(d1.length === 1 && JSON.parse(d1[0].body).inputs.figure_ids === added.id, '£ valuation started automatically for the new figure');
+  check([...s.doc.querySelectorAll('.badge.valuing')].length === 1, 'Card shows "Valuing…"');
+  check(s.$('#dlgAdd').open && s.$('#addName').value === '', '"Save & next" resets for the next figure');
+
+  console.log('--- £ result arrives (simulating the GitHub Action) ---');
+  const remote = s.repoFiles['data/collection.json'].figures.find((f) => f.id === added.id);
+  Object.assign(remote, {
+    status: 'valued', valuationAttemptAt: new Date().toISOString(),
+    value: { amount: 3.25, low: 2.5, high: 4, source: 'BrickLink sold, last 6 months (used, 12 sales)', date: '2026-12-01' },
+  });
+  await sleep(8600);
+  check(!s.doc.querySelector('.badge.valuing'), '"Valuing…" cleared when result arrives');
+  check(s.$('#stats').textContent.includes('£3.25'), 'Collection total updated to £3.25');
+
+  console.log('--- Detail view: Find matches, then £ ---');
+  s.$('#dlgAdd').close();
+  [...s.doc.querySelectorAll('.card')].find((c) => c.textContent.includes('Unidentified')).click();
+  check(s.doc.querySelectorAll('#editThumbs button').length === 3, 'Shows 3 photo thumbnails');
+  check(!s.$('#btnValue').hidden && s.$('#btnValue').textContent === '£ Value', '£ Value button shown');
+  s.$('#btnFindMatches').click();
+  await sleep(60);
+  s.doc.querySelectorAll('#editMatches .match')[0].click();
+  check(s.$('#editItemId').value === 'sw0001a', 'Picking a match fills the BrickLink ID');
+  s.$('#btnValue').click();
+  await sleep(150);
+  const old = s.repoFiles['data/collection.json'].figures.find((f) => f.id === 'fig-old');
+  check(old.itemId === 'sw0001a' && old.idSource === 'Brickognize', '£ saved the picked match first');
+  const d2 = dispatches(s);
+  check(d2.length === 2 && JSON.parse(d2[1].body).inputs.figure_ids === 'fig-old', '£ started valuation for that figure');
+  check(s.$('#btnValue').disabled && s.$('#btnValue').textContent === 'Valuing…', '£ button shows Valuing…');
+  s.$('#dlgEdit').close();
+
+  console.log('--- £ with a token lacking Actions permission ---');
+  const n = await makeSite({ cfg: CFG, dispatchStatus: 403 });
+  n.doc.querySelector('.card').click();
+  n.$('#editItemId').value = 'sw0001a';
+  n.$('#btnValue').click();
+  await sleep(120);
+  check(/Actions: Read and write/.test(n.$('#toast').textContent), 'Explains the missing token permission');
+
+  console.log('--- Site image ---');
+  check(!s.$('#logoFallback').hidden, 'Default logo before an image is set');
+  s.$('#btnSettings').click();
+  await pickFile(s.w, s.$('#logoFile'));
+  await sleep(80);
+  check(s.repoFiles['photos/site-image.jpg'] === '(binary)' && s.repoFiles['data/site.json'].image === 'photos/site-image.jpg', 'Site image + site.json saved');
+  check(!s.$('#siteLogo').hidden && s.$('#logoFallback').hidden, 'Top-left logo shows the image');
+
+  console.log('--- Visitor (locked) + password unlock ---');
+  const blob = await s.w.__test.encryptToken('github_pat_TEST', 'brick-castle-1987');
+  const v = await makeSite({ cfg: null, auth: blob });
+  check(v.$('#btnAdd').hidden && v.$('#btnValueAll').hidden, 'Visitor: no Add or £ buttons');
+  v.doc.querySelector('.card').click();
+  check(v.$('#editFields').disabled && v.$('#btnValue').hidden && v.$('#btnEditSave').hidden, 'Visitor: details read-only, no £');
+  v.$('#dlgEdit').close();
+  v.$('#btnLock').click();
+  v.$('#unlockPw').value = 'wrong-password';
+  v.$('#formUnlock').dispatchEvent(new v.w.Event('submit', { cancelable: true }));
+  await sleep(1500);
+  check(/Wrong password/.test(v.$('#unlockStatus').textContent), 'Wrong password rejected');
+  v.$('#unlockPw').value = 'brick-castle-1987';
+  v.$('#formUnlock').dispatchEvent(new v.w.Event('submit', { cancelable: true }));
+  await sleep(1500);
+  check(!v.$('#dlgUnlock').open && !v.$('#btnAdd').hidden, 'Correct password unlocks editing');
+
+  console.log(failures ? `\n${failures} FAILED` : '\nALL PASSED');
+  process.exit(failures ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,11 @@
+{
+  "name": "minifig-vault",
+  "private": true,
+  "description": "Tests for the Minifig Vault static site (the site itself needs no build step).",
+  "scripts": {
+    "test": "node tools/value-bricklink.test.mjs && node tools/site.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3"
+  }
+}

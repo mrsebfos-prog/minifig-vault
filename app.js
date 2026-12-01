@@ -281,7 +281,7 @@ function renderStats() {
     <div class="stat"><div class="label">Minifigs</div><div class="num">${count}</div>
       <div class="sub">${figs.length} unique</div></div>
     <div class="stat"><div class="label">Awaiting valuation</div><div class="num">${pending}</div>
-      <div class="sub">${pending ? 'Ask Claude to value these' : 'All valued'}</div></div>
+      <div class="sub">${pending ? 'Tap £ to value these' : 'All valued'}</div></div>
     <div class="stat"><div class="label">Most valuable</div><div class="num">${top ? money(unitValue(top)) : '—'}</div>
       <div class="sub">${top ? esc(displayName(top)) : `Average ${money(avg)}`}</div></div>`;
 }
@@ -326,9 +326,11 @@ function renderGrid() {
     card.type = 'button';
     card.className = 'card';
     const meta = [f.itemId, f.theme, f.year].filter(Boolean).map(esc).join(' · ');
-    const val = isValued(f)
-      ? `<span class="val">${money(totalValue(f))}</span>`
-      : `<span class="badge pending">Awaiting valuation</span>`;
+    const val = valuing.has(f.id)
+      ? `<span class="badge valuing">Valuing…</span>`
+      : isValued(f)
+        ? `<span class="val">${money(totalValue(f))}</span>`
+        : `<span class="badge pending">Awaiting valuation</span>`;
     card.innerHTML = `
       <div class="ph"><img loading="lazy" alt=""></div>
       <div class="body">
@@ -352,6 +354,12 @@ function render() {
   renderStats();
   renderThemeFilter();
   renderGrid();
+  const valuable = data.figures.filter((f) => !isValued(f) && f.itemId && !valuing.has(f.id)).length;
+  const allBtn = $('#btnValueAll');
+  allBtn.hidden = !connected() || !valuable;
+  if (!allBtn.disabled) allBtn.textContent = `£ Value ${valuable} pending`;
+  const open = $('#dlgEdit').open && data.figures.find((x) => x.id === editingId);
+  if (open) renderEditValue(open);
 }
 
 /* ---------- Dialog plumbing ---------- */
@@ -547,12 +555,23 @@ async function saveNewFigure(keepOpen) {
     if (st.itemId) { fig.idConfidence = st.idConfidence; fig.idSource = 'Brickognize'; }
     await commitData((d) => { d.figures.push(fig); }, `Add ${fig.name || 'minifig'}`);
     render();
+    let valueNote = '';
+    if (fig.itemId && $('#addAutoValue').checked) {
+      try {
+        await requestValuation([fig.id]);
+        valueNote = ' Getting its BrickLink price…';
+      } catch (e) {
+        valueNote = ` (Couldn't start valuation: ${e.message}.)`;
+      }
+    } else if (!fig.itemId) {
+      valueNote = ' Pick a match in its details, then tap £ to value it.';
+    }
     if (keepOpen) {
       resetAdd();
-      toast(`Saved ${fig.name || 'minifig'} — ready for the next one.`);
+      toast(`Saved ${fig.name || 'minifig'}.${valueNote}`, 5000);
     } else {
       $('#dlgAdd').close();
-      toast(`Saved. Ask Claude to "value my new minifigs" when you're ready.`, 5000);
+      toast(`Saved.${valueNote}`, 6000);
     }
   } catch (err) {
     console.error(err);
@@ -606,15 +625,7 @@ function openEdit(id) {
   }
   $('#editTitle').textContent = displayName(f);
   const v = f.value;
-  $('#editValueBig').textContent = isValued(f)
-    ? `${money(v.amount)}${qtyOf(f) > 1 ? ` each · ${money(totalValue(f))} total` : ''}`
-    : 'Awaiting valuation';
-  const metaBits = [];
-  if (v && (v.low != null || v.high != null)) metaBits.push(`Range ${money(v.low)}–${money(v.high)}`);
-  if (v && v.source) metaBits.push(esc(v.source));
-  if (v && v.date) metaBits.push(`checked ${esc(v.date)}`);
-  if (f.idConfidence && f.idConfidence !== 'high') metaBits.push(`ID confidence: ${esc(f.idConfidence)}`);
-  $('#editValueMeta').innerHTML = metaBits.join(' · ');
+  renderEditValue(f);
   $('#editLinks').innerHTML = f.itemId
     ? `<a href="https://www.bricklink.com/v2/catalog/catalogitem.page?M=${encodeURIComponent(f.itemId)}#T=P" target="_blank" rel="noopener">BrickLink ↗</a>`
     + `<a href="https://www.brickeconomy.com/search?query=${encodeURIComponent(f.itemId)}" target="_blank" rel="noopener">BrickEconomy ↗</a>`
@@ -636,6 +647,128 @@ function openEdit(id) {
   $('#btnFindMatches').hidden = !canEdit || !f.photo;
   $('#dlgEdit').showModal();
 }
+
+// Value line, source, errors and the £ button (refreshed live while valuing).
+function renderEditValue(f) {
+  const v = f.value;
+  $('#editValueBig').textContent = isValued(f)
+    ? `${money(v.amount)}${qtyOf(f) > 1 ? ` each · ${money(totalValue(f))} total` : ''}`
+    : (valuing.has(f.id) ? 'Valuing…' : 'Awaiting valuation');
+  const metaBits = [];
+  if (v && v.low != null && v.high != null) metaBits.push(`Range ${money(v.low)}–${money(v.high)}`);
+  if (v && v.source) metaBits.push(esc(v.source));
+  if (v && v.date) metaBits.push(`checked ${esc(v.date)}`);
+  if (f.idConfidence && f.idConfidence !== 'high') metaBits.push(`ID confidence: ${esc(f.idConfidence)}`);
+  if (f.valuationError) metaBits.push(`<span class="value-error">⚠ ${esc(f.valuationError)}</span>`);
+  $('#editValueMeta').innerHTML = metaBits.join(' · ');
+  const btn = $('#btnValue');
+  btn.hidden = !connected();
+  btn.disabled = valuing.has(f.id);
+  btn.textContent = valuing.has(f.id) ? 'Valuing…' : (isValued(f) ? '£ Re-value' : '£ Value');
+}
+
+/* ---------- £ valuation: GitHub Action fetches BrickLink's price guide ---------- */
+const VALUE_WORKFLOW = 'value-minifigs.yml';
+const valuing = new Map(); // figure id -> its valuationAttemptAt before we asked
+let valuePoll = null;
+
+async function requestValuation(ids) {
+  try {
+    await gh(`actions/workflows/${VALUE_WORKFLOW}/dispatches`, {
+      method: 'POST',
+      body: JSON.stringify({ ref: cfg.branch, inputs: { figure_ids: ids.join(',') } }),
+    });
+  } catch (e) {
+    if (e.status === 403 || e.status === 404) {
+      throw new Error("your GitHub token needs the 'Actions: Read and write' permission");
+    }
+    throw e;
+  }
+  for (const id of ids) {
+    const f = data.figures.find((x) => x.id === id);
+    valuing.set(id, (f && f.valuationAttemptAt) || '');
+  }
+  render();
+  startValuePoll();
+}
+
+function startValuePoll() {
+  if (valuePoll) return;
+  const started = Date.now();
+  valuePoll = setInterval(async () => {
+    try {
+      data = (await fetchRemoteData()).data;
+      const done = [];
+      for (const [id, before] of valuing) {
+        const f = data.figures.find((x) => x.id === id);
+        if (!f || (f.valuationAttemptAt || '') !== before) {
+          valuing.delete(id);
+          if (f) done.push(f);
+        }
+      }
+      if (done.length) {
+        render();
+        const ok = done.filter((f) => !f.valuationError);
+        const bad = done.filter((f) => f.valuationError);
+        if (!ok.length) toast(`Couldn't value: ${bad[0].valuationError}`, 8000);
+        else if (ok.length === 1 && !bad.length) toast(`${displayName(ok[0])}: ${money(unitValue(ok[0]))}`, 6000);
+        else toast(`Valued ${ok.length}${bad.length ? ` · ${bad.length} couldn't be valued` : ''}.`, 6000);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    if (!valuing.size || Date.now() - started > 5 * 60 * 1000) {
+      clearInterval(valuePoll);
+      valuePoll = null;
+      if (valuing.size) {
+        valuing.clear();
+        render();
+        toast('Valuation is taking longer than usual. Check back in a few minutes.', 7000);
+      }
+    }
+  }, 8000);
+}
+
+$('#btnValue').addEventListener('click', async () => {
+  const f = data.figures.find((x) => x.id === editingId);
+  if (!f || !requireConnection()) return;
+  const btn = $('#btnValue');
+  try {
+    // Save any unsaved edits (e.g. a match just picked) so the right BrickLink ID is valued.
+    if (($('#editItemId').value.trim() !== (f.itemId || '')) || $('#editCond').value !== (f.condition || 'used-complete')) {
+      if (!(await saveEdit(false))) return;
+    }
+    const fresh = data.figures.find((x) => x.id === editingId);
+    if (!fresh.itemId) {
+      toast('Add the BrickLink ID first. Tap 🔍 Find matches, pick the right figure, then £.', 6000);
+      return;
+    }
+    setBusy(btn, true, 'Starting…');
+    await requestValuation([fresh.id]);
+    toast('Getting BrickLink prices. This usually takes 1–2 minutes.', 5000);
+  } catch (err) {
+    toast(`Couldn't start valuation: ${err.message}`, 8000);
+  } finally {
+    const cur = data.figures.find((x) => x.id === editingId);
+    if (cur) renderEditValue(cur);
+  }
+});
+
+$('#btnValueAll').addEventListener('click', async () => {
+  const ids = data.figures.filter((f) => !isValued(f) && f.itemId && !valuing.has(f.id)).map((f) => f.id);
+  if (!ids.length || !requireConnection()) return;
+  const btn = $('#btnValueAll');
+  setBusy(btn, true, 'Starting…');
+  try {
+    await requestValuation(ids);
+    toast(`Getting BrickLink prices for ${ids.length} minifig${ids.length > 1 ? 's' : ''}…`, 5000);
+  } catch (err) {
+    toast(`Couldn't start valuation: ${err.message}`, 8000);
+  } finally {
+    btn.disabled = false;
+    render();
+  }
+});
 
 $('#btnFindMatches').addEventListener('click', async () => {
   const f = data.figures.find((x) => x.id === editingId);
@@ -665,9 +798,8 @@ $('#btnFindMatches').addEventListener('click', async () => {
   if (st === editSearch) draw();
 });
 
-$('#formEdit').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!requireConnection()) return;
+async function saveEdit(closeAfter = true) {
+  if (!requireConnection()) return false;
   const btn = $('#btnEditSave');
   const id = editingId;
   const pick = editPick;
@@ -686,7 +818,18 @@ $('#formEdit').addEventListener('submit', async (e) => {
     await commitData((d) => {
       const f = d.figures.find((x) => x.id === id);
       if (!f) throw new Error('This minifig no longer exists.');
-      if (fields.itemId !== (f.itemId || '')) {
+      const idChanged = fields.itemId !== (f.itemId || '');
+      // A different figure ID makes an automatic price meaningless — clear it (manual prices stay).
+      if (idChanged && f.value && f.value.source !== 'Set manually' && valRaw === String(f.value.amount)) {
+        f.value = null;
+        f.status = 'pending';
+        delete f.valuationError;
+        Object.assign(f, fields);
+        f.idConfidence = pick && pick.itemId === fields.itemId ? pick.idConfidence : (fields.itemId ? 'high' : null);
+        f.idSource = pick && pick.itemId === fields.itemId ? 'Brickognize' : (fields.itemId ? 'Owner' : null);
+        return;
+      }
+      if (idChanged) {
         if (pick && pick.itemId === fields.itemId) {
           f.idConfidence = pick.idConfidence;
           f.idSource = 'Brickognize';
@@ -706,16 +849,21 @@ $('#formEdit').addEventListener('submit', async (e) => {
         }
       }
     }, `Update ${fields.name || id}`);
-    $('#dlgEdit').close();
+    if (closeAfter) {
+      $('#dlgEdit').close();
+      toast('Saved.');
+    }
     render();
-    toast('Saved.');
+    return true;
   } catch (err) {
     console.error(err);
     toast(`Save failed: ${err.message}`, 6000);
+    return false;
   } finally {
     setBusy(btn, false, 'Save');
   }
-});
+}
+$('#formEdit').addEventListener('submit', (e) => { e.preventDefault(); saveEdit(true); });
 
 $('#btnDelete').addEventListener('click', async () => {
   const f = data.figures.find((x) => x.id === editingId);

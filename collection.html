@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
   <!-- Bump ?v= on every change so browsers never mix old and new files. -->
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <header class="top">
@@ -53,6 +53,7 @@
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
       </select>
+      <button id="btnValueAll" class="btn primary" hidden>£ Value pending</button>
     </section>
 
     <section id="grid" class="grid"></section>
@@ -86,6 +87,7 @@
         </label>
       </div>
       <label>Notes (optional)<textarea id="addNotes" rows="2" placeholder="e.g. 'came from set 75192', 'missing cape'"></textarea></label>
+      <label class="check"><input id="addAutoValue" type="checkbox" checked> £ Value with BrickLink after saving (when a match is chosen)</label>
       <p class="hint small">Matches come from <a href="https://brickognize.com" target="_blank" rel="noopener">Brickognize</a>, a free LEGO recognition service (your photo is sent to it). Claude double-checks every match when valuing.</p>
       <div class="dlg-actions">
         <button type="button" class="btn ghost" data-close>Close</button>
@@ -105,7 +107,10 @@
           <p id="editValueBig" class="value-big"></p>
           <p id="editValueMeta" class="hint small"></p>
           <p id="editLinks" class="small"></p>
-          <button type="button" class="btn ghost small-btn" id="btnFindMatches">🔍 Find matches</button>
+          <div class="detail-actions">
+            <button type="button" class="btn primary small-btn" id="btnValue">£ Value</button>
+            <button type="button" class="btn ghost small-btn" id="btnFindMatches">🔍 Find matches</button>
+          </div>
         </div>
       </div>
       <div id="editThumbs" class="thumbs"></div>
@@ -199,6 +204,6 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
