@@ -11,6 +11,9 @@ authority to commit, push, merge and deploy this repo.
 - `data/auth.json` — the owner's fine-grained GitHub token encrypted with their site password
   (PBKDF2-SHA256 600k → AES-256-GCM), created from ⚙ Settings. Never edit or delete it by hand;
   without a password set, devices connect by pasting the token in ⚙ Settings.
+- **Whenever `app.js` or `styles.css` change, bump the `?v=N` on both in `index.html`.**
+  GitHub Pages caches files for 10 min; without the bump, browsers run new HTML with old JS.
+- Must work on iPhone Safari (iOS 15.4+): keep inputs ≥16px, no `display:none` file inputs, test at phone width.
 - The repo must stay **public** (free GitHub Pages). If the site 404s, check visibility and Pages status first.
 
 ## Figure schema (`data/collection.json` → `figures[]`)

@@ -32,6 +32,8 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, .card, .drop { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -43,8 +45,11 @@ a { color: inherit; }
 .top {
   position: sticky; top: 0; z-index: 5;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px 16px;
+  padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  padding-top: max(12px, env(safe-area-inset-top));
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -60,7 +65,10 @@ a { color: inherit; }
 .logo::before { left: 8px; } .logo::after { right: 8px; }
 .top-actions { display: flex; gap: 8px; }
 
-main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+main {
+  max-width: 1200px; margin: 0 auto;
+  padding: 16px max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
 
 /* Buttons */
 .btn {
@@ -102,10 +110,17 @@ main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 /* Toolbar */
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .toolbar input, .toolbar select { flex: 1 1 150px; }
+/* 16px stops iPhone Safari zooming in when a field is tapped. */
 input, select, textarea {
-  font: inherit; color: var(--text); background: var(--surface);
+  font: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+  -webkit-appearance: none; appearance: none;
   border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; width: 100%;
 }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+}
+input[type="checkbox"] { -webkit-appearance: auto; appearance: auto; width: 20px; height: 20px; }
 input:focus, select:focus, textarea:focus, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .toolbar #search { flex: 3 1 220px; }
 
@@ -135,14 +150,17 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible { outline: 2px sol
 /* Dialogs */
 dialog {
   border: none; padding: 0; border-radius: 18px; background: var(--surface); color: var(--text);
-  width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px);
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   box-shadow: 0 20px 60px rgba(0,0,0,.3);
 }
 dialog::backdrop { background: rgba(0,0,0,.45); }
 .sheet { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .sheet h2 { margin: 0; font-size: 19px; }
 .sheet label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.sheet label > input, .sheet label > select, .sheet label > textarea { color: var(--text); font-weight: 400; font-size: 15px; }
+.sheet label > input, .sheet label > select, .sheet label > textarea { color: var(--text); font-weight: 400; font-size: 16px; }
 fieldset { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .row3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
@@ -161,7 +179,9 @@ fieldset { border: none; padding: 0; margin: 0; display: flex; flex-direction: c
   cursor: pointer; color: var(--text) !important; font-size: 15px !important;
 }
 .drop.over { border-color: var(--accent); background: var(--surface-2); }
-.drop input { display: none; }
+/* Visually hidden (not display:none) so iOS reliably opens the photo picker. */
+.drop { position: relative; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
 .previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
 .previews img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--surface-2); }
 
@@ -174,7 +194,7 @@ fieldset { border: none; padding: 0; margin: 0; display: flex; flex-direction: c
 
 /* Toast */
 .toast {
-  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20;
+  position: fixed; left: 50%; bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px)); transform: translateX(-50%); z-index: 20;
   background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px;
   font-weight: 600; max-width: calc(100vw - 32px); box-shadow: 0 8px 24px rgba(0,0,0,.25);
 }

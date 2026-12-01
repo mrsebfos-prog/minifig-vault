@@ -633,6 +633,9 @@ $('#formSettings').addEventListener('submit', async (e) => {
 /* ---------- Start ---------- */
 (async function init() {
   updateLockUI();
+  if (typeof HTMLDialogElement === 'undefined' || !window.crypto || !crypto.subtle) {
+    showBanner('This browser is too old to edit the collection (on iPhone, update to iOS 15.4 or later). Viewing still works.');
+  }
   try {
     await Promise.all([loadData(), loadAuth()]);
   } catch (e) {
