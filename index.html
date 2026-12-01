@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minifig Vault</title>
+  <meta name="description" content="My LEGO minifigure collection, identified and valued.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='19' rx='4' fill='%23ffcf00'/%3E%3Crect x='10' y='3' width='12' height='8' rx='2' fill='%23ffcf00'/%3E%3Ccircle cx='12' cy='17' r='2' fill='%23222'/%3E%3Ccircle cx='20' cy='17' r='2' fill='%23222'/%3E%3Cpath d='M11 22q5 4 10 0' stroke='%23222' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>Minifig Vault</h1>
+    </div>
+    <div class="top-actions">
+      <button id="btnAdd" class="btn primary">+ Add minifigs</button>
+      <button id="btnSettings" class="btn ghost icon" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="stats" id="stats" aria-live="polite"></section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search name, ID, theme…" aria-label="Search">
+      <select id="themeFilter" aria-label="Theme"></select>
+      <select id="statusFilter" aria-label="Status">
+        <option value="all">All statuses</option>
+        <option value="valued">Valued</option>
+        <option value="pending">Awaiting valuation</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="value-desc">Value: high → low</option>
+        <option value="value-asc">Value: low → high</option>
+        <option value="name">Name A → Z</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </section>
+
+    <section id="grid" class="grid"></section>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">No minifigs yet</p>
+      <p>Tap <strong>+ Add minifigs</strong> to upload your first photos.</p>
+    </div>
+  </main>
+
+  <!-- Add dialog -->
+  <dialog id="dlgAdd">
+    <form method="dialog" id="formAdd" class="sheet">
+      <h2>Add minifigs</h2>
+      <p class="hint">Use one minifig per photo, on a plain background in good light. If you leave the name blank, Claude will identify it when valuing.</p>
+      <label class="drop" id="drop">
+        <input id="addFiles" type="file" accept="image/*" multiple>
+        <span id="dropText">Choose photos or drop them here</span>
+      </label>
+      <div id="addPreviews" class="previews"></div>
+      <div class="row2">
+        <label>Name (optional)<input id="addName" type="text" placeholder="e.g. Darth Vader"></label>
+        <label>Quantity<input id="addQty" type="number" min="1" value="1"></label>
+      </div>
+      <div class="row2">
+        <label>Condition
+          <select id="addCond">
+            <option value="used-complete">Used – complete</option>
+            <option value="used-incomplete">Used – incomplete</option>
+            <option value="new">New / sealed</option>
+          </select>
+        </label>
+        <label>Theme (optional)<input id="addTheme" type="text" placeholder="e.g. Star Wars"></label>
+      </div>
+      <label>Notes (optional)<textarea id="addNotes" rows="2" placeholder="Anything useful, e.g. 'came from set 75192', 'missing cape'"></textarea></label>
+      <p class="hint small">The name, quantity, condition, theme and notes apply to every photo you add here.</p>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="btnAddSave">Upload</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Detail / edit dialog -->
+  <dialog id="dlgEdit">
+    <form method="dialog" id="formEdit" class="sheet">
+      <div class="detail-head">
+        <img id="editImg" alt="">
+        <div>
+          <h2 id="editTitle">Minifig</h2>
+          <p id="editValueBig" class="value-big"></p>
+          <p id="editValueMeta" class="hint small"></p>
+          <p id="editLinks" class="small"></p>
+        </div>
+      </div>
+      <fieldset id="editFields">
+        <div class="row2">
+          <label>Name<input id="editName" type="text"></label>
+          <label>BrickLink ID<input id="editItemId" type="text" placeholder="e.g. sw0004"></label>
+        </div>
+        <div class="row3">
+          <label>Theme<input id="editTheme" type="text"></label>
+          <label>Year<input id="editYear" type="number" min="1975" max="2100"></label>
+          <label>Quantity<input id="editQty" type="number" min="1"></label>
+        </div>
+        <div class="row2">
+          <label>Condition
+            <select id="editCond">
+              <option value="used-complete">Used – complete</option>
+              <option value="used-incomplete">Used – incomplete</option>
+              <option value="new">New / sealed</option>
+            </select>
+          </label>
+          <label>Value each (£)<input id="editValue" type="number" min="0" step="0.01" placeholder="Leave for Claude"></label>
+        </div>
+        <label>Notes<textarea id="editNotes" rows="2"></textarea></label>
+      </fieldset>
+      <div class="dlg-actions">
+        <button type="button" class="btn danger" id="btnDelete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Close</button>
+        <button type="submit" class="btn primary" id="btnEditSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings dialog -->
+  <dialog id="dlgSettings">
+    <form method="dialog" id="formSettings" class="sheet">
+      <h2>Connect to GitHub</h2>
+      <p class="hint">You only need this on devices you'll upload or edit from. Your access key stays on this device and is only ever sent to GitHub.</p>
+      <div class="row2">
+        <label>GitHub username<input id="setOwner" type="text" autocomplete="off"></label>
+        <label>Repository<input id="setRepo" type="text" autocomplete="off"></label>
+      </div>
+      <label>Access token
+        <input id="setToken" type="password" autocomplete="off" placeholder="github_pat_…">
+      </label>
+      <p class="hint small">
+        Create one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>:
+        set <em>Repository access</em> to <strong>only this repository</strong>, and under <em>Permissions</em> set <strong>Contents → Read and write</strong>.
+      </p>
+      <p id="setStatus" class="small"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn danger" id="btnDisconnect">Forget token</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="btnSettingsSave">Save &amp; test</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
