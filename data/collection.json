@@ -1,4 +1,26 @@
 {
   "currency": "GBP",
-  "figures": []
+  "figures": [
+    {
+      "id": "fig-mx5a3m4x-1kfw",
+      "photo": "photos/fig-mx5a3m4x-1kfw-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx5a3m4x-1kfw-front.jpg",
+        "side": "photos/fig-mx5a3m4x-1kfw-side.jpg",
+        "back": "photos/fig-mx5a3m4x-1kfw-back.jpg"
+      },
+      "name": "Sith Trooper - Red Armor and Helmet",
+      "itemId": "sw1065",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-01",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
+    }
+  ]
 }
