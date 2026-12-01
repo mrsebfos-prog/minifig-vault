@@ -26,7 +26,8 @@ authority to commit, push, merge and deploy this repo.
   this workflow (`figure_ids` = ids or `pending`); it calls BrickLink's price guide API (OAuth 1.0a, sold last
   6 months, used/new per condition, GBP; median + 25–75% range; falls back to asking prices), writes `value`,
   `valuationAttemptAt` and any `valuationError`, commits, and requests a Pages build. The site polls for
-  `valuationAttemptAt` to change. Needs repo secrets `BL_CONSUMER_KEY`, `BL_CONSUMER_SECRET`, `BL_TOKEN`,
+  `valuationAttemptAt` to change. Without BrickLink secrets it sets `valuationRequested: true` instead
+  (owner is buying an item to unlock a BrickLink seller account → API keys; as of 2026-12-01). Needs repo secrets `BL_CONSUMER_KEY`, `BL_CONSUMER_SECRET`, `BL_TOKEN`,
   `BL_TOKEN_SECRET`, and the owner's fine-grained token needs **Actions: Read and write** as well as Contents.
 - Tests: `npm install` then `npm test` (price script unit tests + jsdom test of the whole site). Run before pushing.
 - **Whenever `app.js` or `styles.css` change, bump the `?v=N` on both in `collection.html`.**
@@ -53,13 +54,15 @@ authority to commit, push, merge and deploy this repo.
 
 ## Valuing workflow ("value my new minifigs")
 1. `git pull` first — the site commits uploads directly to GitHub.
-2. For each figure with `status: "pending"` (or when asked, all figures for a refresh):
+2. For each figure with `status: "pending"` — especially those with `valuationRequested: true` (queued by the £
+   button while BrickLink keys aren't set up) — or, when asked, all figures for a refresh:
    - Read the photo and identify it. Use the owner's `name`/`notes` as hints.
      Fill `name`, `itemId` (BrickLink minifig ID), `theme`, `year`, `idConfidence`.
      If unsure, give the best match with `idConfidence: "low"` and say so in `notes`.
    - Research current price, matching `condition` (used vs new). Prefer BrickLink
      price guide (last 6 months sold), cross-check BrickEconomy. Convert to GBP.
-     Record `amount` (typical), `low`/`high`, `source`, `date` (today), set `status: "valued"`.
+     Record `amount` (typical), `low`/`high`, `source`, `date` (today), set `status: "valued"`,
+     and remove `valuationRequested` / `valuationError`.
    - Respect values marked `"source": "Set manually"` unless asked to override.
 3. Validate JSON (`node -e "JSON.parse(require('fs').readFileSync('data/collection.json'))"`),
    commit with a clear message, push. Pages redeploys in ~1 minute.

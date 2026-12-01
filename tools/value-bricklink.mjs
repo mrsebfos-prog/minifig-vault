@@ -102,6 +102,11 @@ function applyResults(results) {
       f.value = r.value;
       f.status = 'valued';
       delete f.valuationError;
+      delete f.valuationRequested;
+    } else if (r.queued) {
+      // No BrickLink keys yet: leave it for Claude to value ("value my new minifigs").
+      f.valuationRequested = true;
+      delete f.valuationError;
     } else {
       f.valuationError = r.error;
     }
@@ -131,7 +136,7 @@ async function main() {
     const f = col.figures.find((x) => x.id === id);
     if (!f) { console.log(`- ${id}: not found, skipped`); continue; }
     if (!haveCreds) {
-      results[id] = { error: 'BrickLink keys are not set up yet (GitHub repository secrets).' };
+      results[id] = { queued: true };
     } else {
       try {
         results[id] = await valueFigure(f, creds);
@@ -141,7 +146,7 @@ async function main() {
       await sleep(300); // be gentle with the API
     }
     const r = results[id];
-    console.log(`- ${id} (${f.itemId || 'no ID'}): ${r.value ? `£${r.value.amount} [${r.value.source}]` : `ERROR ${r.error}`}`);
+    console.log(`- ${id} (${f.itemId || 'no ID'}): ${r.value ? `£${r.value.amount} [${r.value.source}]` : r.queued ? 'queued for Claude (no BrickLink keys yet)' : `ERROR ${r.error}`}`);
   }
 
   if (process.env.NO_GIT) { applyResults(results); return; }
@@ -153,7 +158,10 @@ async function main() {
     sh(`git add ${DATA}`);
     try { execSync('git diff --cached --quiet'); console.log('No changes to commit.'); return; } catch { /* has changes */ }
     const valued = Object.values(results).filter((r) => r.value).length;
-    sh(`git commit -q -m "Value ${valued} of ${Object.keys(results).length} minifig(s) via BrickLink"`);
+    const msg = haveCreds
+      ? `Value ${valued} of ${Object.keys(results).length} minifig(s) via BrickLink`
+      : `Queue ${Object.keys(results).length} minifig(s) for Claude to value`;
+    sh(`git commit -q -m "${msg}"`);
     try { sh('git push -q origin HEAD:main'); return; } catch (e) {
       if (attempt === 4) throw e;
       await sleep(3000 * attempt);

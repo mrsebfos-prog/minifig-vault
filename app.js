@@ -330,7 +330,9 @@ function renderGrid() {
       ? `<span class="badge valuing">Valuing…</span>`
       : isValued(f)
         ? `<span class="val">${money(totalValue(f))}</span>`
-        : `<span class="badge pending">Awaiting valuation</span>`;
+        : f.valuationRequested
+          ? `<span class="badge valuing">Queued for Claude</span>`
+          : `<span class="badge pending">Awaiting valuation</span>`;
     card.innerHTML = `
       <div class="ph"><img loading="lazy" alt=""></div>
       <div class="body">
@@ -660,6 +662,7 @@ function renderEditValue(f) {
   if (v && v.date) metaBits.push(`checked ${esc(v.date)}`);
   if (f.idConfidence && f.idConfidence !== 'high') metaBits.push(`ID confidence: ${esc(f.idConfidence)}`);
   if (f.valuationError) metaBits.push(`<span class="value-error">⚠ ${esc(f.valuationError)}</span>`);
+  if (f.valuationRequested && !isValued(f)) metaBits.push('Queued for Claude to value');
   $('#editValueMeta').innerHTML = metaBits.join(' · ');
   const btn = $('#btnValue');
   btn.hidden = !connected();
@@ -708,9 +711,12 @@ function startValuePoll() {
       }
       if (done.length) {
         render();
-        const ok = done.filter((f) => !f.valuationError);
+        const queued = done.filter((f) => f.valuationRequested && !isValued(f));
         const bad = done.filter((f) => f.valuationError);
-        if (!ok.length) toast(`Couldn't value: ${bad[0].valuationError}`, 8000);
+        const ok = done.filter((f) => !f.valuationError && !queued.includes(f));
+        if (queued.length && !ok.length && !bad.length) {
+          toast(`BrickLink isn't connected yet, so ${queued.length > 1 ? `these ${queued.length} are` : 'this is'} queued for Claude. Ask Claude to "value my new minifigs".`, 8000);
+        } else if (!ok.length) toast(`Couldn't value: ${(bad[0] || {}).valuationError || 'unknown error'}`, 8000);
         else if (ok.length === 1 && !bad.length) toast(`${displayName(ok[0])}: ${money(unitValue(ok[0]))}`, 6000);
         else toast(`Valued ${ok.length}${bad.length ? ` · ${bad.length} couldn't be valued` : ''}.`, 6000);
       }
@@ -846,6 +852,8 @@ async function saveEdit(closeAfter = true) {
         if (!f.value || f.value.amount !== amt) {
           f.value = { amount: amt, low: null, high: null, source: 'Set manually', date: today() };
           f.status = 'valued';
+          delete f.valuationRequested;
+          delete f.valuationError;
         }
       }
     }, `Update ${fields.name || id}`);

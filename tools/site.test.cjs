@@ -142,6 +142,13 @@ const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.inc
   const d2 = dispatches(s);
   check(d2.length === 2 && JSON.parse(d2[1].body).inputs.figure_ids === 'fig-old', '£ started valuation for that figure');
   check(s.$('#btnValue').disabled && s.$('#btnValue').textContent === 'Valuing…', '£ button shows Valuing…');
+  // No BrickLink keys yet: the Action queues it for Claude instead.
+  Object.assign(s.repoFiles['data/collection.json'].figures.find((f) => f.id === 'fig-old'),
+    { valuationRequested: true, valuationAttemptAt: new Date().toISOString() });
+  await sleep(8600);
+  check(/queued for Claude/i.test(s.$('#toast').textContent), 'Explains it was queued for Claude (no BrickLink keys)');
+  check([...s.doc.querySelectorAll('.badge.valuing')].some((b) => b.textContent === 'Queued for Claude'), 'Card shows "Queued for Claude"');
+  check(/Queued for Claude to value/.test(s.$('#editValueMeta').textContent) && !s.$('#btnValue').disabled, 'Details show queued; £ usable again');
   s.$('#dlgEdit').close();
 
   console.log('--- £ with a token lacking Actions permission ---');
