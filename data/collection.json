@@ -17,9 +17,9 @@
       "quantity": 1,
       "status": "valued",
       "value": {
-        "amount": 3.0,
+        "amount": 3,
         "low": 2.25,
-        "high": 4.0,
+        "high": 4,
         "source": "Claude estimate: Brickset ~$4.16 used / ~$6.18 new, BrickEconomy ~$6.81, at ~£0.75/$; reduced for print wear",
         "date": "2026-12-01"
       },
@@ -28,6 +28,27 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-01T22:39:40.356Z"
+    },
+    {
+      "id": "fig-mx5a96gk-kwws",
+      "photo": "photos/fig-mx5a96gk-kwws-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx5a96gk-kwws-front.jpg",
+        "side": "photos/fig-mx5a96gk-kwws-side.jpg",
+        "back": "photos/fig-mx5a96gk-kwws-back.jpg"
+      },
+      "name": "",
+      "itemId": "sw1298",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-01",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
