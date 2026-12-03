@@ -294,7 +294,10 @@ function renderStats() {
 
   $('#stats').innerHTML = `
     <div class="stat hero"><div class="label">Collection value</div><div class="num">${money(total)}</div>
-      <div class="sub">${lastValued ? `Prices checked up to ${esc(lastValued)}` : 'Not valued yet'}</div></div>
+      <div class="sub">${lastValued ? `Prices checked up to ${esc(lastValued)}` : 'Not valued yet'}</div>
+      ${connected() && revaluable().length
+        ? `<button type="button" class="btn small-btn revalue-btn" id="btnRevalueAll"${valuing.size ? ' disabled' : ''}>${valuing.size ? 'Valuing…' : '↻ Revalue all'}</button>`
+        : ''}</div>
     <div class="stat"><div class="label">Minifigs</div><div class="num">${count}</div>
       <div class="sub">${figs.length} unique</div></div>
     <div class="stat"><div class="label">Awaiting valuation</div><div class="num">${pending}</div>
@@ -739,11 +742,12 @@ const VALUE_WORKFLOW = 'value-minifigs.yml';
 const valuing = new Map(); // figure id -> its valuationAttemptAt before we asked
 let valuePoll = null;
 
-async function requestValuation(ids) {
+// request: what the workflow is told — the ids, or a keyword like "all" (keeps the input short).
+async function requestValuation(ids, request = ids.join(',')) {
   try {
     await gh(`actions/workflows/${VALUE_WORKFLOW}/dispatches`, {
       method: 'POST',
-      body: JSON.stringify({ ref: cfg.branch, inputs: { figure_ids: ids.join(',') } }),
+      body: JSON.stringify({ ref: cfg.branch, inputs: { figure_ids: request } }),
     });
   } catch (e) {
     if (e.status === 403 || e.status === 404) {
@@ -775,9 +779,9 @@ function startValuePoll() {
       }
       if (done.length) {
         render();
-        const queued = done.filter((f) => f.valuationRequested && !isValued(f));
+        const queued = done.filter((f) => f.valuationRequested);
         const bad = done.filter((f) => f.valuationError);
-        const ok = done.filter((f) => !f.valuationError && !queued.includes(f));
+        const ok = done.filter((f) => !f.valuationError && !f.valuationRequested);
         if (queued.length && !ok.length && !bad.length) {
           toast(`BrickLink isn't connected yet, so ${queued.length > 1 ? `these ${queued.length} are` : 'this is'} queued for Claude. Ask Claude to "value my new minifigs".`, 8000);
         } else if (!ok.length) toast(`Couldn't value: ${(bad[0] || {}).valuationError || 'unknown error'}`, 8000);
@@ -821,6 +825,31 @@ $('#btnValue').addEventListener('click', async () => {
   } finally {
     const cur = data.figures.find((x) => x.id === editingId);
     if (cur) renderEditValue(cur);
+  }
+});
+
+// Figures "Revalue all" covers: identified, and not priced by hand (same rule as the workflow).
+const revaluable = () => data.figures.filter((f) => f.itemId && !(f.value && f.value.source === 'Set manually'));
+
+// The button is redrawn with the stats, so listen on the stats box.
+$('#stats').addEventListener('click', async (e) => {
+  const btn = e.target.closest('#btnRevalueAll');
+  if (!btn || !requireConnection()) return;
+  const figs = revaluable().filter((f) => !valuing.has(f.id));
+  if (!figs.length) return;
+  const manual = data.figures.filter((f) => f.value && f.value.source === 'Set manually').length;
+  const msg = `Revalue all ${figs.length} minifig${figs.length > 1 ? 's' : ''} with the latest prices?`
+    + (manual ? `\n\n${manual} with a price you set yourself will be left as they are.` : '')
+    + '\n\nThis can take a few minutes.';
+  if (!confirm(msg)) return;
+  btn.disabled = true;
+  btn.textContent = 'Starting…';
+  try {
+    await requestValuation(figs.map((f) => f.id), 'all');
+    toast(`Revaluing ${figs.length} minifig${figs.length > 1 ? 's' : ''}… prices update here as they come in.`, 6000);
+  } catch (err) {
+    toast(`Couldn't start revaluation: ${err.message}`, 8000);
+    render();
   }
 });
 

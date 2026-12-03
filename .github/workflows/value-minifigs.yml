@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       figure_ids:
-        description: 'Figure id(s), comma-separated, or "pending" for every identified figure awaiting valuation'
+        description: 'Figure id(s), comma-separated; "pending" for identified figures awaiting valuation; or "all" to revalue everything'
         required: true
         default: pending
 

@@ -3,7 +3,8 @@
 //
 // Env:
 //   BL_CONSUMER_KEY, BL_CONSUMER_SECRET, BL_TOKEN, BL_TOKEN_SECRET  — BrickLink API credentials (GitHub secrets)
-//   FIGURE_IDS  — comma-separated figure ids, or "pending" for every identified, not-yet-valued figure
+//   FIGURE_IDS  — comma-separated figure ids, "pending" for every identified, not-yet-valued figure,
+//                 or "all" to revalue every identified figure (skips prices the owner set manually)
 //   NO_GIT=1    — write data/collection.json only (for local testing); default commits and pushes
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -125,9 +126,12 @@ async function main() {
   const haveCreds = Object.values(creds).every(Boolean);
   const request = String(process.env.FIGURE_IDS || 'pending').trim();
   const col = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+  const isManual = (f) => f.value && f.value.source === 'Set manually';
   const ids = request === 'pending'
     ? col.figures.filter((f) => f.status !== 'valued' && f.itemId).map((f) => f.id)
-    : request.split(',').map((s) => s.trim()).filter((s) => /^[\w-]{1,64}$/.test(s));
+    : request === 'all' // "Revalue all": every identified figure except owner-set prices
+      ? col.figures.filter((f) => f.itemId && !isManual(f)).map((f) => f.id)
+      : request.split(',').map((s) => s.trim()).filter((s) => /^[\w-]{1,64}$/.test(s));
   console.log(`Valuing ${ids.length} figure(s): ${ids.join(', ') || '(none)'}`);
   if (!ids.length) return;
 

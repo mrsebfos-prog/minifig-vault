@@ -172,6 +172,18 @@ const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.inc
   check(/Queued for Claude to value/.test(s.$('#editValueMeta').textContent) && !s.$('#btnValue').disabled, 'Details show queued; £ usable again');
   s.$('#dlgEdit').close();
 
+  console.log('--- Revalue all ---');
+  const revBtn = () => s.$('#btnRevalueAll');
+  check(revBtn() && !revBtn().disabled && revBtn().textContent.includes('Revalue all'), '"Revalue all" button in the value box');
+  // Wait for the earlier valuation poll to finish so nothing is mid-valuation.
+  for (let i = 0; i < 12 && revBtn().disabled; i++) await sleep(1000);
+  const beforeRev = dispatches(s).length;
+  revBtn().click();
+  await sleep(120);
+  const d3 = dispatches(s);
+  check(d3.length === beforeRev + 1 && JSON.parse(d3[d3.length - 1].body).inputs.figure_ids === 'all', 'Starts one revaluation for "all"');
+  check(s.doc.querySelectorAll('.badge.valuing').length === 2 && revBtn().disabled, 'Every identified card shows Valuing…');
+
   console.log('--- £ with a token lacking Actions permission ---');
   const n = await makeSite({ cfg: CFG, dispatchStatus: 403 });
   n.doc.querySelector('.card').click();

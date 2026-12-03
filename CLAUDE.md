@@ -58,8 +58,9 @@ authority to commit, push, merge and deploy this repo.
 
 ## Valuing workflow ("value my new minifigs")
 1. `git pull` first — the site commits uploads directly to GitHub.
-2. For each figure with `status: "pending"` — especially those with `valuationRequested: true` (queued by the £
-   button while BrickLink keys aren't set up) — or, when asked, all figures for a refresh:
+2. For each figure with `status: "pending"`, and **every** figure with `valuationRequested: true` — queued by
+   the £ button or by "↻ Revalue all" while BrickLink keys aren't set up; on an already-valued figure it means
+   "refresh this price" — or, when asked, all figures for a refresh:
    - Read the photo and identify it. Use the owner's `name`/`notes` as hints.
      Fill `name`, `itemId` (BrickLink minifig ID), `theme`, `year`, `idConfidence`.
      The site groups the gallery by `theme`, so use consistent names: "Star Wars", "Marvel",

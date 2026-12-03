@@ -128,6 +128,8 @@ main {
 .stat .sub { font-size: 12px; color: var(--muted); }
 .stat.hero { background: var(--yellow); color: var(--black); border-color: var(--black); }
 .stat.hero .label, .stat.hero .sub { color: rgba(0, 0, 0, .7); }
+.stat.hero .revalue-btn { margin-top: 10px; background: var(--black); color: var(--white); border-color: var(--black); }
+.stat.hero .revalue-btn:hover:not(:disabled) { background: var(--red); }
 
 /* Toolbar & form fields — 16px text stops iPhone Safari zooming when a field is tapped. */
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
