@@ -17,11 +17,11 @@
       "quantity": 1,
       "status": "valued",
       "value": {
-        "amount": 3,
+        "amount": 2.8,
         "low": 2.25,
-        "high": 4,
-        "source": "Claude estimate: Brickset ~$4.16 used / ~$6.18 new, BrickEconomy ~$6.81, at ~£0.75/$; reduced for print wear",
-        "date": "2026-12-01"
+        "high": 3.35,
+        "source": "Claude revaluation: Brickset (BrickLink) used ~£3.34 / new ~£4.88; BrickRanker used $3.90 (Sep–Nov 2026, 2 used sales) ≈ £2.93; reduced for print wear",
+        "date": "2026-12-03"
       },
       "notes": "ID confirmed by Claude from front/side/back photos (printed legs, black hands; sets 75256, 75266, 75279, 912174). Noticeable print wear on torso and legs, scuffed feet. Re-value with BrickLink sold data once the API is connected.",
       "added": "2026-12-01",
@@ -45,10 +45,10 @@
       "quantity": 1,
       "status": "valued",
       "value": {
-        "amount": 6.0,
-        "low": 4.5,
-        "high": 7.5,
-        "source": "Claude estimate: BrickRanker ~$9.25, BrickPicker ~$6.85 (common, brick'em rarity 37/100), at ~£0.75/$; slight foot/leg print wear",
+        "amount": 4.75,
+        "low": 4,
+        "high": 5.75,
+        "source": "Claude revaluation: Brickset (BrickLink) used ~£5.00 / new ~£6.43; BrickRanker $9.09 is new-only (66 new, 0 used sales Jun–Dec 2026); slight wear",
         "date": "2026-12-03"
       },
       "notes": "ID confirmed by Claude from photos: printed arms, stiff (starched) fabric cape — not sw1249, which has the spongy cape. Appears in 5 sets incl. 75368 Darth Vader Mech (2023). Feet and lower leg printing slightly scuffed. Re-value with BrickLink sold data once the API is connected.",
