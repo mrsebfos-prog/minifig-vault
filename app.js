@@ -215,6 +215,23 @@ const IDENT_URL = 'https://api.brickognize.com/predict/figs/';
 const dataUrlToBlob = (u) => fetch(u).then((r) => r.blob());
 const confidenceOf = (s) => (s >= 0.8 ? 'high' : s >= 0.5 ? 'medium' : 'low');
 
+// BrickLink lumps Marvel and DC together as "Super Heroes / <series>" — split them by series/name.
+const DC_WORDS = /batman|superman|justice league|wonder woman|aquaman|green lantern|flash|shazam|suicide squad|harley|joker|teen titans|super friends|dc |dc$|^dc|robin|catwoman|cyborg|gotham|lex luthor|darkseid|supergirl/i;
+const MARVEL_WORDS = /marvel|avengers|spider|iron man|captain america|hulk|thor|x-men|guardians|black panther|doctor strange|ant-man|eternals|shang-chi|wakanda|deadpool|venom|loki|wolverine|fantastic four|inhumans|what if/i;
+function themeFromCategory(category, name = '') {
+  const parts = String(category || '').split(' / ');
+  const top = parts[0] || '';
+  if (top !== 'Super Heroes') return top;
+  const hint = `${parts.slice(1).join(' ')} ${name}`;
+  if (DC_WORDS.test(hint)) return 'DC Super Heroes';
+  if (MARVEL_WORDS.test(hint)) return 'Marvel';
+  return 'Super Heroes';
+}
+const COMMON_THEMES = ['Star Wars', 'Marvel', 'DC Super Heroes', 'Harry Potter', 'Ninjago', 'City', 'Collectible Minifigures',
+  'Disney', 'Jurassic World', 'The Lord of the Rings', 'Indiana Jones', 'Minecraft', 'Castle', 'Pirates', 'Space', 'Friends'];
+const UNSORTED = 'Unsorted';
+const themeOf = (f) => (f.theme && f.theme.trim()) || UNSORTED;
+
 async function identify(blob) {
   const fd = new FormData();
   fd.append('query_image', blob, 'minifig.jpg');
@@ -223,7 +240,7 @@ async function identify(blob) {
   const j = await res.json();
   return (j.items || []).slice(0, 5).map((it) => ({
     id: it.id, name: it.name, img: it.img_url, score: it.score || 0,
-    theme: String(it.category || '').split(' / ')[0],
+    theme: themeFromCategory(it.category, it.name),
   }));
 }
 // state: { status: 'searching'|'done'|'error', matches: [], itemId }
@@ -286,21 +303,41 @@ function renderStats() {
       <div class="sub">${top ? esc(displayName(top)) : `Average ${money(avg)}`}</div></div>`;
 }
 
+// Themes in display order: alphabetical, with "Unsorted" last.
+function themeNames(figs) {
+  return [...new Set(figs.map(themeOf))].sort((a, b) =>
+    (a === UNSORTED) - (b === UNSORTED) || a.localeCompare(b));
+}
+
+let currentTheme = 'all';
 function renderThemeFilter() {
-  const sel = $('#themeFilter');
-  const current = sel.value || 'all';
-  const themes = [...new Set(data.figures.map((f) => f.theme).filter(Boolean))].sort();
-  sel.innerHTML = `<option value="all">All themes</option>` + themes.map((t) => `<option>${esc(t)}</option>`).join('');
-  sel.value = themes.includes(current) ? current : 'all';
+  const themes = themeNames(data.figures);
+  if (currentTheme !== 'all' && !themes.includes(currentTheme)) currentTheme = 'all';
+  const box = $('#themeChips');
+  box.innerHTML = '';
+  box.hidden = themes.length < 2 && currentTheme === 'all';
+  const count = (t) => data.figures.filter((f) => t === 'all' || themeOf(f) === t).reduce((a, f) => a + qtyOf(f), 0);
+  for (const t of ['all', ...themes]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (t === currentTheme ? ' on' : '');
+    b.setAttribute('aria-pressed', String(t === currentTheme));
+    b.innerHTML = `${esc(t === 'all' ? 'All' : t)} <span class="chip-n">${count(t)}</span>`;
+    b.addEventListener('click', () => { currentTheme = t; renderThemeFilter(); renderGrid(); });
+    box.appendChild(b);
+  }
+  // Suggestions for the Theme box when editing a figure.
+  $('#themeList').innerHTML = [...new Set([...themes.filter((t) => t !== UNSORTED), ...COMMON_THEMES])]
+    .map((t) => `<option value="${esc(t)}">`).join('');
 }
 
 function filteredFigures() {
   const q = $('#search').value.trim().toLowerCase();
-  const theme = $('#themeFilter').value;
+  const theme = currentTheme;
   const status = $('#statusFilter').value;
   const sort = $('#sort').value;
   const list = data.figures.filter((f) => {
-    if (theme !== 'all' && f.theme !== theme) return false;
+    if (theme !== 'all' && themeOf(f) !== theme) return false;
     if (status === 'valued' && !isValued(f)) return false;
     if (status === 'pending' && isValued(f)) return false;
     if (!q) return true;
@@ -316,12 +353,43 @@ function filteredFigures() {
   return list.sort(cmp);
 }
 
+const GROUP_KEY = 'minifigVault.groupBy';
+try { const g = localStorage.getItem(GROUP_KEY); if (g) $('#groupBy').value = g; } catch { /* ignore */ }
+$('#groupBy').addEventListener('change', (e) => {
+  try { localStorage.setItem(GROUP_KEY, e.target.value); } catch { /* ignore */ }
+});
+
 function renderGrid() {
-  const grid = $('#grid');
+  const root = $('#grid');
   const list = filteredFigures();
-  grid.innerHTML = '';
+  root.innerHTML = '';
   $('#empty').hidden = data.figures.length > 0;
-  for (const f of list) {
+  if (data.figures.length && !list.length) {
+    root.innerHTML = `<p class="hint">No minifigs match your filters.</p>`;
+    return;
+  }
+  const grouped = $('#groupBy').value === 'theme';
+  const groups = grouped
+    ? themeNames(list).map((t) => [t, list.filter((f) => themeOf(f) === t)])
+    : [[null, list]];
+  for (const [theme, figs] of groups) {
+    const section = document.createElement('section');
+    section.className = 'group';
+    if (theme) {
+      const n = figs.reduce((a, f) => a + qtyOf(f), 0);
+      const total = figs.reduce((a, f) => a + totalValue(f), 0);
+      section.innerHTML = `<h2 class="group-h"><span class="group-name">${esc(theme)}</span>`
+        + `<span class="group-meta">${n} minifig${n === 1 ? '' : 's'} · ${money(total)}</span></h2>`;
+    }
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const f of figs) grid.appendChild(makeCard(f));
+    section.appendChild(grid);
+    root.appendChild(section);
+  }
+}
+
+function makeCard(f) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'card';
@@ -344,11 +412,7 @@ function renderGrid() {
     img.alt = displayName(f);
     setPhoto(img, f.photo);
     card.addEventListener('click', () => openEdit(f.id));
-    grid.appendChild(card);
-  }
-  if (data.figures.length && !list.length) {
-    grid.innerHTML = `<p class="hint">No minifigs match your filters.</p>`;
-  }
+    return card;
 }
 
 function render() {
@@ -1115,7 +1179,7 @@ $('#btnIconReset').addEventListener('click', () => {
 });
 
 /* ---------- Toolbar ---------- */
-['#search', '#themeFilter', '#statusFilter', '#sort'].forEach((s) => $(s).addEventListener('input', renderGrid));
+['#search', '#groupBy', '#statusFilter', '#sort'].forEach((s) => $(s).addEventListener('input', renderGrid));
 
 /* ---------- Start ---------- */
 (async function init() {

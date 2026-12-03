@@ -62,6 +62,9 @@ authority to commit, push, merge and deploy this repo.
    button while BrickLink keys aren't set up) — or, when asked, all figures for a refresh:
    - Read the photo and identify it. Use the owner's `name`/`notes` as hints.
      Fill `name`, `itemId` (BrickLink minifig ID), `theme`, `year`, `idConfidence`.
+     The site groups the gallery by `theme`, so use consistent names: "Star Wars", "Marvel",
+     "DC Super Heroes", "Harry Potter", "Ninjago", "City", "Collectible Minifigures", "Disney"… (not
+     BrickLink's combined "Super Heroes"; split Marvel vs DC). Empty theme shows as "Unsorted".
      If unsure, give the best match with `idConfidence: "low"` and say so in `notes`.
    - Research current price, matching `condition` (used vs new). Prefer BrickLink
      price guide (last 6 months sold), cross-check BrickEconomy. Convert to GBP.

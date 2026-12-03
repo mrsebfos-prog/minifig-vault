@@ -70,7 +70,7 @@ async function makeSite({ cfg, auth, dispatchStatus = 204 }) {
     }
     throw new Error('Unexpected fetch ' + method + ' ' + url);
   };
-  w.eval(appJs + '\nwindow.__test = { encryptToken };');
+  w.eval(appJs + '\nwindow.__test = { encryptToken, themeFromCategory };');
   await sleep(50);
   return { w, doc: w.document, $: (s) => w.document.querySelector(s), calls, repoFiles };
 }
@@ -115,6 +115,27 @@ const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.inc
   check(d1.length === 1 && JSON.parse(d1[0].body).inputs.figure_ids === added.id, '£ valuation started automatically for the new figure');
   check([...s.doc.querySelectorAll('.badge.valuing')].length === 1, 'Card shows "Valuing…"');
   check(s.$('#dlgAdd').open && s.$('#addName').value === '', '"Save & next" resets for the next figure');
+
+  console.log('--- Grouped by theme ---');
+  const heads = () => [...s.doc.querySelectorAll('.group-name')].map((h) => h.textContent);
+  check(JSON.stringify(heads()) === JSON.stringify(['Star Wars', 'Unsorted']), 'Groups: Star Wars, then Unsorted last');
+  const chips = () => [...s.doc.querySelectorAll('#themeChips .chip')].map((c) => c.textContent.replace(/\s+/g, ' ').trim());
+  check(JSON.stringify(chips()) === JSON.stringify(['All 2', 'Star Wars 1', 'Unsorted 1']), 'Theme chips with counts');
+  [...s.doc.querySelectorAll('#themeChips .chip')][1].click();
+  check(s.doc.querySelectorAll('.card').length === 1 && JSON.stringify(heads()) === '["Star Wars"]', 'Tapping a theme chip shows only that theme');
+  [...s.doc.querySelectorAll('#themeChips .chip')][0].click();
+  s.$('#groupBy').value = 'none';
+  s.$('#groupBy').dispatchEvent(new s.w.Event('input'));
+  check(heads().length === 0 && s.doc.querySelectorAll('.card').length === 2, '"No grouping" shows one plain grid');
+  s.$('#groupBy').value = 'theme';
+  s.$('#groupBy').dispatchEvent(new s.w.Event('input'));
+  const tfc = s.w.__test.themeFromCategory;
+  check(tfc('Super Heroes / The Avengers', 'Chitauri General') === 'Marvel', 'Avengers → Marvel');
+  check(tfc('Super Heroes / Spider-Man', 'Dr. Octopus') === 'Marvel', 'Spider-Man → Marvel');
+  check(tfc('Super Heroes / Super Heroes Other', 'Green Lantern (Comic-Con)') === 'DC Super Heroes', 'Green Lantern → DC');
+  check(tfc('Super Heroes / The LEGO Batman Movie', 'Robin') === 'DC Super Heroes', 'Batman Movie → DC');
+  check(tfc('Star Wars / Star Wars Episode 4/5/6', 'Darth Vader') === 'Star Wars', 'Star Wars unchanged');
+  check(s.doc.querySelectorAll('#themeList option').length >= 16, 'Theme suggestions offered when editing');
 
   console.log('--- £ result arrives (simulating the GitHub Action) ---');
   const remote = s.repoFiles['data/collection.json'].figures.find((f) => f.id === added.id);

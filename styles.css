@@ -146,6 +146,31 @@ input[type="checkbox"] { -webkit-appearance: auto; appearance: auto; width: 20px
 input:focus, select:focus, textarea:focus, .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
 input:focus, select:focus, textarea:focus { border-color: var(--black); }
 
+/* Theme chips */
+.chips { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; margin-bottom: 12px; }
+.chips[hidden] { display: none; }
+.chip {
+  flex: none; font: 400 14px/1 "Titan One", "Nunito", sans-serif; letter-spacing: .02em; cursor: pointer;
+  padding: 9px 14px; border-radius: 999px; border: 2px solid var(--border);
+  background: var(--surface); color: var(--text); white-space: nowrap;
+}
+.chip:hover { border-color: var(--black); }
+.chip.on { background: var(--red); color: var(--white); border-color: var(--black); }
+.chip-n {
+  display: inline-block; min-width: 20px; margin-left: 4px; padding: 2px 6px; border-radius: 999px;
+  background: var(--surface-2); font-family: "Nunito", sans-serif; font-weight: 800; font-size: 12px; text-align: center;
+}
+.chip.on .chip-n { background: rgba(255, 255, 255, .25); }
+
+/* Theme groups */
+.groups { display: flex; flex-direction: column; gap: 22px; }
+.group-h {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 10px; padding-bottom: 6px; border-bottom: 4px solid var(--yellow);
+}
+.group-name { font: 400 22px/1.15 "Titan One", "Nunito", sans-serif; letter-spacing: .01em; }
+.group-meta { font-size: 14px; font-weight: 800; color: var(--muted); }
+
 /* Grid */
 .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 .card {
