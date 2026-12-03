@@ -30,8 +30,21 @@
   --radius: 14px;
   color-scheme: light;
 }
+/* Dark mode: follows the phone's setting, unless the ☀/☾ button has picked one (data-theme on <html>). */
+:root[data-theme="dark"] {
+  --bg: var(--black);
+  --surface: rgba(255, 255, 255, .06);
+  --surface-2: rgba(255, 255, 255, .1);
+  --text: var(--white);
+  --muted: rgba(255, 255, 255, .68);
+  --border: rgba(255, 255, 255, .2);
+  --danger: var(--red-bright);
+  --shadow: none;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: var(--black);
     --surface: rgba(255, 255, 255, .06);
     --surface-2: rgba(255, 255, 255, .1);

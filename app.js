@@ -1207,6 +1207,24 @@ $('#btnIconReset').addEventListener('click', () => {
   }, 'App icon reset to the default minifig face.');
 });
 
+/* ---------- Light / dark mode ---------- */
+const THEME_KEY = 'minifigVault.theme';
+const systemDark = () => Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+const isDark = () => (document.documentElement.dataset.theme || (systemDark() ? 'dark' : 'light')) === 'dark';
+function updateThemeButton() {
+  const b = $('#btnTheme');
+  // Shows what you'll switch TO. ︎ keeps the symbol plain (no coloured emoji).
+  b.textContent = isDark() ? '☀︎' : '☾︎';
+  b.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+}
+$('#btnTheme').addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode */ }
+  updateThemeButton();
+});
+updateThemeButton();
+
 /* ---------- Toolbar ---------- */
 ['#search', '#groupBy', '#statusFilter', '#sort'].forEach((s) => $(s).addEventListener('input', renderGrid));
 

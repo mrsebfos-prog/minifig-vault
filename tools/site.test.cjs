@@ -116,6 +116,14 @@ const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.inc
   check([...s.doc.querySelectorAll('.badge.valuing')].length === 1, 'Card shows "Valuing…"');
   check(s.$('#dlgAdd').open && s.$('#addName').value === '', '"Save & next" resets for the next figure');
 
+  console.log('--- Light / dark mode ---');
+  const html = s.doc.documentElement;
+  const startDark = html.dataset.theme === 'dark';
+  s.$('#btnTheme').click();
+  check(html.dataset.theme === (startDark ? 'light' : 'dark') && s.w.localStorage.getItem('minifigVault.theme') === html.dataset.theme, 'Theme button switches mode and remembers it');
+  s.$('#btnTheme').click();
+  check(html.dataset.theme === (startDark ? 'dark' : 'light') && s.$('#btnTheme').textContent.startsWith(html.dataset.theme === 'dark' ? '☀' : '☾'), 'Second tap switches back; icon shows the other mode');
+
   console.log('--- Grouped by theme ---');
   const heads = () => [...s.doc.querySelectorAll('.group-name')].map((h) => h.textContent);
   check(JSON.stringify(heads()) === JSON.stringify(['Star Wars', 'Unsorted']), 'Groups: Star Wars, then Unsorted last');
