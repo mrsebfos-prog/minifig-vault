@@ -27,7 +27,8 @@
       "added": "2026-12-01",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-01T22:39:40.356Z"
+      "valuationAttemptAt": "2026-12-03T18:21:40.593Z",
+      "valuationRequested": true
     },
     {
       "id": "fig-mx796swb-r21l",
@@ -55,7 +56,8 @@
       "added": "2026-12-03",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-03T07:49:22.466Z"
+      "valuationAttemptAt": "2026-12-03T18:21:40.593Z",
+      "valuationRequested": true
     }
   ]
 }
