@@ -40,17 +40,22 @@
       "name": "Darth Vader - Printed Arms, Traditional Starched Fabric Cape, White Head with Frown",
       "itemId": "sw1273",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2023,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 6.0,
+        "low": 4.5,
+        "high": 7.5,
+        "source": "Claude estimate: BrickRanker ~$9.25, BrickPicker ~$6.85 (common, brick'em rarity 37/100), at ~£0.75/$; slight foot/leg print wear",
+        "date": "2026-12-03"
+      },
+      "notes": "ID confirmed by Claude from photos: printed arms, stiff (starched) fabric cape — not sw1249, which has the spongy cape. Appears in 5 sets incl. 75368 Darth Vader Mech (2023). Feet and lower leg printing slightly scuffed. Re-value with BrickLink sold data once the API is connected.",
       "added": "2026-12-03",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-03T07:49:22.466Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-03T07:49:22.466Z"
     }
   ]
 }
