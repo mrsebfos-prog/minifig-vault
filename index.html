@@ -136,6 +136,13 @@
       const getJson = (p) => fetch(p + bust(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       const [site, col] = await Promise.all([getJson('data/site.json'), getJson('data/collection.json')]);
 
+      // Custom app icon (chosen in Settings): bypass the browser cache so "Add to Home Screen" gets the new one.
+      if (site && site.iconUpdated) {
+        document.querySelectorAll('link[rel="apple-touch-icon"], link[rel="icon"]').forEach((l) => {
+          l.href = `icon-180.png?v=${encodeURIComponent(site.iconUpdated)}`;
+        });
+      }
+
       if (site && site.image) {
         const img = document.getElementById('heroImg');
         const h = location.hostname;

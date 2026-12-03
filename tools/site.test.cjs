@@ -49,7 +49,7 @@ async function makeSite({ cfg, auth, dispatchStatus = 204 }) {
     if (url.startsWith('data/collection.json')) return json(repoFiles['data/collection.json']);
     if (url.startsWith('data/auth.json')) return auth ? json(auth) : json({}, 404);
     if (url.startsWith('data/site.json')) return json(repoFiles['data/site.json'] || { image: null, updated: null });
-    if (url.startsWith('photos/')) return json({});
+    if (url.startsWith('photos/') || url.startsWith('icon-')) return json({});
     if (url.includes('/actions/workflows/')) {
       return dispatchStatus === 204 ? { ok: true, status: 204, json: async () => null } : json({ message: 'Resource not accessible by personal access token' }, dispatchStatus);
     }
@@ -166,6 +166,29 @@ const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.inc
   await sleep(80);
   check(s.repoFiles['photos/site-image.jpg'] === '(binary)' && s.repoFiles['data/site.json'].image === 'photos/site-image.jpg', 'Site image + site.json saved');
   check(!s.$('#siteLogo').hidden && s.$('#logoFallback').hidden, 'Top-left logo shows the image');
+
+  console.log('--- App icon ---');
+  check(!s.$('#btnIconFromSite').hidden, '"Use site image" offered once a site image exists');
+  await pickFile(s.w, s.$('#iconFile'));
+  await sleep(80);
+  const siteJson = () => s.repoFiles['data/site.json'];
+  check(s.repoFiles['icon-180.png'] === '(binary)', 'Uploaded icon saved as icon-180.png');
+  check(siteJson().iconUpdated && siteJson().image === 'photos/site-image.jpg', 'site.json records the icon and keeps the site image');
+  check(s.doc.querySelector('link[rel="apple-touch-icon"]').href.startsWith('data:image'), 'Home-screen icon link points at the new icon');
+  const firstIconAt = siteJson().iconUpdated;
+  await sleep(5);
+  s.$('#btnIconFromSite').click();
+  await sleep(80);
+  check(siteJson().iconUpdated !== firstIconAt, '"Use site image" replaces the icon');
+  const puts = () => s.calls.filter((c) => c.method === 'PUT' && c.url.includes('/contents/icon-180.png')).length;
+  const before = puts();
+  s.$('#btnIconReset').click();
+  await sleep(80);
+  check(puts() === before + 1 && s.calls.some((c) => c.url.startsWith('icon-default.png')), 'Reset restores the default icon');
+  // Changing the site image later must not wipe the icon setting.
+  await pickFile(s.w, s.$('#logoFile'));
+  await sleep(80);
+  check(Boolean(siteJson().iconUpdated), 'Changing the site image keeps the icon setting');
 
   console.log('--- Visitor (locked) + password unlock ---');
   const blob = await s.w.__test.encryptToken('github_pat_TEST', 'brick-castle-1987');

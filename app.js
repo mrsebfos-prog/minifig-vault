@@ -959,6 +959,8 @@ $('#formSettings').addEventListener('submit', async (e) => {
 /* ---------- Site image (front page centre + top-left logo) ---------- */
 const SITE_PATH = 'data/site.json';
 const SITE_IMAGE_PATH = 'photos/site-image.jpg';
+const APP_ICON_PATH = 'icon-180.png';        // served at a fixed path so iPhone always finds it
+const APP_ICON_DEFAULT = 'icon-default.png'; // the original minifig face, for Reset
 let site = { image: null, updated: null };
 
 async function loadSite() {
@@ -985,9 +987,25 @@ function applySiteImage() {
     $('#logoFallback').hidden = false;
   }
   $('#btnLogoRemove').hidden = !site.image;
+  $('#btnIconFromSite').hidden = !site.image;
+  applyAppIcon();
 }
-// Centre-crop any image to a square JPEG.
-function cropSquare(file, size = 600) {
+// Point the home-screen/tab icon links (and the Settings preview) at the current icon.
+function applyAppIcon() {
+  const src = previews[APP_ICON_PATH] || `${APP_ICON_PATH}?v=${encodeURIComponent(site.iconUpdated || '')}`;
+  document.querySelectorAll('link[rel="apple-touch-icon"], link[rel="icon"]').forEach((l) => { l.href = src; });
+  const pv = $('#iconPreview');
+  pv.onerror = () => { pv.onerror = null; const raw = rawUrl(APP_ICON_PATH); if (raw) pv.src = raw; };
+  pv.src = src;
+}
+// Save site.json, keeping fields set elsewhere (site image + app icon share it).
+async function saveSite(changes, message) {
+  const next = { ...site, ...changes };
+  await putTextFile(SITE_PATH, JSON.stringify(next, null, 2) + '\n', message);
+  site = next;
+}
+// Centre-crop any image to a square JPEG (or PNG for the app icon).
+function cropSquare(file, size = 600, type = 'image/jpeg') {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
@@ -997,9 +1015,9 @@ function cropSquare(file, size = 600) {
       c.width = out; c.height = out;
       c.getContext('2d').drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, out, out);
       URL.revokeObjectURL(url);
-      resolve(c.toDataURL('image/jpeg', 0.9));
+      resolve(type === 'image/png' ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.9));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`Couldn't read ${file.name} — try a JPG or PNG.`)); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(`Couldn't read ${file.name || 'that image'} — try a JPG or PNG.`)); };
     img.src = url;
   });
 }
@@ -1019,10 +1037,8 @@ $('#logoFile').addEventListener('change', async (e) => {
   try {
     const dataUrl = await cropSquare(file);
     await putFileB64(SITE_IMAGE_PATH, dataUrl.slice(dataUrl.indexOf(',') + 1), 'Update site image');
-    const next = { image: SITE_IMAGE_PATH, updated: new Date().toISOString() };
-    await putTextFile(SITE_PATH, JSON.stringify(next, null, 2) + '\n', 'Update site image settings');
     previews[SITE_IMAGE_PATH] = dataUrl;
-    site = next;
+    await saveSite({ image: SITE_IMAGE_PATH, updated: new Date().toISOString() }, 'Update site image settings');
     applySiteImage();
     toast('Site image updated. The front page will show it within about a minute.', 5000);
   } catch (err) {
@@ -1037,10 +1053,8 @@ $('#btnLogoRemove').addEventListener('click', async () => {
   const btn = $('#btnLogoRemove');
   setBusy(btn, true, 'Removing…');
   try {
-    const next = { image: null, updated: new Date().toISOString() };
-    await putTextFile(SITE_PATH, JSON.stringify(next, null, 2) + '\n', 'Remove site image');
+    await saveSite({ image: null, updated: new Date().toISOString() }, 'Remove site image');
     await deletePhoto(SITE_IMAGE_PATH, 'Remove site image');
-    site = next;
     applySiteImage();
     toast('Site image removed.');
   } catch (err) {
@@ -1048,6 +1062,56 @@ $('#btnLogoRemove').addEventListener('click', async () => {
   } finally {
     setBusy(btn, false, 'Remove');
   }
+});
+
+/* ---------- App icon (home screen + browser tab) ---------- */
+async function setAppIcon(blob, message) {
+  const dataUrl = await cropSquare(blob, 180, 'image/png');
+  await putFileB64(APP_ICON_PATH, dataUrl.slice(dataUrl.indexOf(',') + 1), message);
+  previews[APP_ICON_PATH] = dataUrl;
+  await saveSite({ iconUpdated: new Date().toISOString() }, 'Update app icon settings');
+  applyAppIcon();
+}
+async function runIconAction(btn, busyLabel, action, done) {
+  if (!connected()) {
+    $('#setStatus').textContent = 'Connect first (enter your token and tap Save & test, or use 🔒 Unlock), then change the icon.';
+    return;
+  }
+  const label = btn.textContent;
+  setBusy(btn, true, busyLabel);
+  try {
+    await action();
+    toast(done, 6000);
+  } catch (err) {
+    console.error(err);
+    toast(`Couldn't change the icon: ${err.message}`, 6000);
+  } finally {
+    setBusy(btn, false, label);
+  }
+}
+const ICON_DONE = 'App icon updated. On iPhone, remove the old home-screen icon and add the site again to see it.';
+$('#btnIconChoose').addEventListener('click', () => {
+  if (!connected()) {
+    $('#setStatus').textContent = 'Connect first (enter your token and tap Save & test, or use 🔒 Unlock), then change the icon.';
+    return;
+  }
+  $('#iconFile').click();
+});
+$('#iconFile').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) runIconAction($('#btnIconChoose'), 'Uploading…', () => setAppIcon(file, 'Update app icon'), ICON_DONE);
+});
+$('#btnIconFromSite').addEventListener('click', () => {
+  runIconAction($('#btnIconFromSite'), 'Copying…',
+    async () => setAppIcon(await photoBlob(site.image), 'Use site image as app icon'), ICON_DONE);
+});
+$('#btnIconReset').addEventListener('click', () => {
+  runIconAction($('#btnIconReset'), 'Resetting…', async () => {
+    const r = await fetch(`${APP_ICON_DEFAULT}?t=${Date.now()}`);
+    if (!r.ok) throw new Error("couldn't load the default icon");
+    await setAppIcon(await r.blob(), 'Reset app icon to default');
+  }, 'App icon reset to the default minifig face.');
 });
 
 /* ---------- Toolbar ---------- */

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
   <!-- Bump ?v= on every change so browsers never mix old and new files. -->
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <header class="top">
@@ -161,7 +161,7 @@
       </label>
       <p class="hint small">
         Create one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>:
-        set <em>Repository access</em> to <strong>only this repository</strong>, and under <em>Permissions</em> set <strong>Contents → Read and write</strong>.
+        set <em>Repository access</em> to <strong>only this repository</strong>, and under <em>Permissions</em> set <strong>Contents → Read and write</strong> and <strong>Actions → Read and write</strong> (for the £ button).
       </p>
       <h3 class="sub-h">Site image</h3>
       <p class="hint small">Shown in the middle of the front page and in the top-left corner of every page. Square images look best; anything else is cropped to a square from the centre.</p>
@@ -171,6 +171,17 @@
         <button type="button" class="btn danger" id="btnLogoRemove" hidden>Remove</button>
         <input id="logoFile" type="file" accept="image/*" class="visually-hidden" tabindex="-1" aria-hidden="true">
       </div>
+
+      <h3 class="sub-h">App icon</h3>
+      <p class="hint small">The icon you get when you add the site to your phone's home screen, and on the browser tab. Square images look best; anything else is cropped from the centre.</p>
+      <div class="logo-row">
+        <img id="iconPreview" class="logo-preview" alt="Current app icon">
+        <button type="button" class="btn" id="btnIconChoose">Upload icon</button>
+        <button type="button" class="btn" id="btnIconFromSite" hidden>Use site image</button>
+        <button type="button" class="btn danger" id="btnIconReset">Reset</button>
+        <input id="iconFile" type="file" accept="image/*" class="visually-hidden" tabindex="-1" aria-hidden="true">
+      </div>
+      <p class="hint small">On iPhone, an icon already on your home screen doesn't change by itself: press and hold it, choose <strong>Remove App</strong> (or Remove Bookmark), then open the site in Safari and use <strong>Share → Add to Home Screen</strong> again.</p>
 
       <h3 class="sub-h">Site password</h3>
       <p class="hint small">Optional but recommended. Set a password so you can unlock editing on any device without the token. Leave blank to keep the current password.</p>
@@ -204,6 +215,6 @@
 
   <div id="toast" class="toast" role="status" hidden></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

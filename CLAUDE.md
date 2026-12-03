@@ -13,8 +13,12 @@ authority to commit, push, merge and deploy this repo.
 ## Files
 - `index.html` — front page: title, site image in the centre, collection teaser, Enter → `collection.html`.
 - `collection.html`, `styles.css`, `app.js` — the collection app.
-- `data/site.json` — `{ image, updated }` for the site image (`photos/site-image.jpg`), set in ⚙ Settings;
-  shown on the front page and as the top-left logo.
+- `data/site.json` — `{ image, updated, iconUpdated }`, set in ⚙ Settings. `image` = site image
+  (`photos/site-image.jpg`), shown on the front page and as the top-left logo. Always merge into it
+  (`saveSite`), never overwrite, so one setting doesn't wipe the other.
+- `icon-180.png` — the app (home-screen/tab) icon, replaced from ⚙ Settings → App icon (PNG, 180×180);
+  `icon-default.png` is the original for Reset. Both pages re-point their icon links to
+  `icon-180.png?v=<iconUpdated>`. iPhone keeps an old home-screen icon until it's removed and re-added.
 - `data/collection.json` — the collection (single source of truth).
 - `photos/` — three JPEGs per minifig: `<id>-front.jpg`, `<id>-side.jpg`, `<id>-back.jpg`
   (`figure.photos.{front,side,back}`; `figure.photo` = front). Uploaded by the site via the GitHub API.
