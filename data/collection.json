@@ -28,29 +28,6 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-01T22:39:40.356Z"
-    },
-    {
-      "id": "fig-mx5ad3h4-s95p",
-      "photo": "photos/fig-mx5ad3h4-s95p-front.jpg",
-      "photos": {
-        "front": "photos/fig-mx5ad3h4-s95p-front.jpg",
-        "side": "photos/fig-mx5ad3h4-s95p-side.jpg",
-        "back": "photos/fig-mx5ad3h4-s95p-back.jpg"
-      },
-      "name": "Darth Vader - Holiday Sweater",
-      "itemId": "sw1121",
-      "theme": "Star Wars",
-      "year": null,
-      "condition": "used-complete",
-      "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
-      "added": "2026-12-01",
-      "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-03T07:45:44.926Z",
-      "valuationRequested": true
     }
   ]
 }
