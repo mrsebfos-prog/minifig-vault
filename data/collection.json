@@ -1221,6 +1221,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:15:51.279Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fcd1o-okop",
+      "photo": "photos/fig-mx9fcd1o-okop-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fcd1o-okop-front.jpg",
+        "side": "photos/fig-mx9fcd1o-okop-side.jpg",
+        "back": "photos/fig-mx9fcd1o-okop-back.jpg"
+      },
+      "name": "Lord Farquaad, Shrek (Minifigure Only without Stand and Accessories)",
+      "itemId": "colshr10",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
