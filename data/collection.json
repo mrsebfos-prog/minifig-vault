@@ -687,6 +687,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:56:27.712Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9ena11-86jf",
+      "photo": "photos/fig-mx9ena11-86jf-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9ena11-86jf-front.jpg",
+        "side": "photos/fig-mx9ena11-86jf-side.jpg",
+        "back": "photos/fig-mx9ena11-86jf-back.jpg"
+      },
+      "name": "Patrick O'Hara / Web-Slinger, Spider-Man Across the Spider-Verse (Minifigure Only without Stand and Accessories)",
+      "itemId": "colspi12",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
