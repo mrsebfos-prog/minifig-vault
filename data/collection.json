@@ -321,6 +321,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:39:37.864Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9e1qj7-z3ix",
+      "photo": "photos/fig-mx9e1qj7-z3ix-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9e1qj7-z3ix-front.jpg",
+        "side": "photos/fig-mx9e1qj7-z3ix-side.jpg",
+        "back": "photos/fig-mx9e1qj7-z3ix-back.jpg"
+      },
+      "name": "Astromech Droid, R2-D2 - Flat Silver Head, Lavender Dots and Small Receptor",
+      "itemId": "sw0527a",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
