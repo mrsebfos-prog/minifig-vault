@@ -1529,6 +1529,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:26:36.358Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fpgff-l972",
+      "photo": "photos/fig-mx9fpgff-l972-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fpgff-l972-front.jpg",
+        "side": "photos/fig-mx9fpgff-l972-side.jpg",
+        "back": "photos/fig-mx9fpgff-l972-back.jpg"
+      },
+      "name": "Monkey Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col464",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
