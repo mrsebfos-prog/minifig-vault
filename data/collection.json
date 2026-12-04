@@ -1366,6 +1366,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:21:29.197Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fjdn7-1ki5",
+      "photo": "photos/fig-mx9fjdn7-1ki5-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fjdn7-1ki5-front.jpg",
+        "side": "photos/fig-mx9fjdn7-1ki5-side.jpg",
+        "back": "photos/fig-mx9fjdn7-1ki5-back.jpg"
+      },
+      "name": "Parrot Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col472",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
