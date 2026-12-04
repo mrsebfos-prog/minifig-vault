@@ -1352,20 +1352,25 @@
         "side": "photos/fig-mx9fhwc6-lns4-side.jpg",
         "back": "photos/fig-mx9fhwc6-lns4-back.jpg"
       },
-      "name": "Goldfish Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Goldfish Costume Fan, Series 28",
       "itemId": "col463",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.6,
+        "low": 2.25,
+        "high": 3.1,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.63 / new ~£3.13 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Goldfish Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:21:29.197Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:21:29.197Z"
     },
     {
       "id": "fig-mx9fjdn7-1ki5",
@@ -1375,20 +1380,25 @@
         "side": "photos/fig-mx9fjdn7-1ki5-side.jpg",
         "back": "photos/fig-mx9fjdn7-1ki5-back.jpg"
       },
-      "name": "Parrot Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Parrot Costume Fan, Series 28",
       "itemId": "col472",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.65,
+        "low": 2.4,
+        "high": 3.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.65 / new ~£3.64 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Parrot Costume Fan, with tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:22:27.837Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:22:27.837Z"
     },
     {
       "id": "fig-mx9fkcet-ma61",
