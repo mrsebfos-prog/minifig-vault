@@ -1408,20 +1408,25 @@
         "side": "photos/fig-mx9fkcet-ma61-side.jpg",
         "back": "photos/fig-mx9fkcet-ma61-back.jpg"
       },
-      "name": "Koala Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Koala Costume Fan, Series 28",
       "itemId": "col466",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.9,
+        "low": 2.5,
+        "high": 3.45,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.90 / new ~£3.44 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Koala Costume Fan, with leaves and accessory. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "medium",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:23:13.403Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:23:13.403Z"
     },
     {
       "id": "fig-mx9fldv0-g4in",
@@ -1431,20 +1436,25 @@
         "side": "photos/fig-mx9fldv0-g4in-side.jpg",
         "back": "photos/fig-mx9fldv0-g4in-back.jpg"
       },
-      "name": "Frog Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Frog Costume Fan, Series 28",
       "itemId": "col465",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.8,
+        "low": 2.5,
+        "high": 4,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.82 / new ~£4.00 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Frog Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:24:00.947Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:24:00.947Z"
     },
     {
       "id": "fig-mx9fmk8o-fw93",
@@ -1454,20 +1464,25 @@
         "side": "photos/fig-mx9fmk8o-fw93-side.jpg",
         "back": "photos/fig-mx9fmk8o-fw93-back.jpg"
       },
-      "name": "Cat Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Cat Costume Fan, Series 28",
       "itemId": "col462",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.5,
+        "low": 2.25,
+        "high": 3.35,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.49 / new ~£3.34 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Cat Costume Fan, with tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:24:54.033Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:24:54.033Z"
     },
     {
       "id": "fig-mx9fngrn-9977",
