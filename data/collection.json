@@ -367,6 +367,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:41:43.247Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9e4btr-fglt",
+      "photo": "photos/fig-mx9e4btr-fglt-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9e4btr-fglt-front.jpg",
+        "side": "photos/fig-mx9e4btr-fglt-side.jpg",
+        "back": "photos/fig-mx9e4btr-fglt-back.jpg"
+      },
+      "name": "Clone Jet Trooper, 501st Legion (Phase 2) - Nougat Head",
+      "itemId": "sw1093",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
