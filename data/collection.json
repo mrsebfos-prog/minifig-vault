@@ -107,6 +107,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:30:00.842Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9driw7-03m0",
+      "photo": "photos/fig-mx9driw7-03m0-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9driw7-03m0-front.jpg",
+        "side": "photos/fig-mx9driw7-03m0-side.jpg",
+        "back": "photos/fig-mx9driw7-03m0-back.jpg"
+      },
+      "name": "Clone Trooper (Phase 2) - Nougat Head",
+      "itemId": "sw1319",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
