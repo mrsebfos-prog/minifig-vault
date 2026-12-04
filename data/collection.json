@@ -1840,6 +1840,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:52:20.955Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9gn2q2-66za",
+      "photo": "photos/fig-mx9gn2q2-66za-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gn2q2-66za-front.jpg",
+        "side": "photos/fig-mx9gn2q2-66za-side.jpg",
+        "back": "photos/fig-mx9gn2q2-66za-back.jpg"
+      },
+      "name": "Baby - Dark Green Holiday Sweater",
+      "itemId": "cty1823",
+      "theme": "Town",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
