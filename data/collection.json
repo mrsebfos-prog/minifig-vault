@@ -1492,20 +1492,25 @@
         "side": "photos/fig-mx9fngrn-9977-side.jpg",
         "back": "photos/fig-mx9fngrn-9977-back.jpg"
       },
-      "name": "Dalmatian Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Dalmatian Costume Fan, Series 28",
       "itemId": "col467",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.7,
+        "low": 2.4,
+        "high": 3.3,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.67 / new ~£3.32 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Dalmatian Costume Fan, with flying disc and tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:25:36.995Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:25:36.995Z"
     },
     {
       "id": "fig-mx9fogh7-nssq",
@@ -1515,20 +1520,25 @@
         "side": "photos/fig-mx9fogh7-nssq-side.jpg",
         "back": "photos/fig-mx9fogh7-nssq-back.jpg"
       },
-      "name": "Crocodile Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Crocodile Costume Fan, Series 28",
       "itemId": "col468",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.75,
+        "low": 2.5,
+        "high": 3.55,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.71 / new ~£3.57 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Crocodile Costume Fan, with swim ring. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "medium",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:26:36.358Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:26:36.358Z"
     },
     {
       "id": "fig-mx9fpgff-l972",
@@ -1538,20 +1548,25 @@
         "side": "photos/fig-mx9fpgff-l972-side.jpg",
         "back": "photos/fig-mx9fpgff-l972-back.jpg"
       },
-      "name": "Monkey Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Monkey Costume Fan, Series 28",
       "itemId": "col464",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.25,
+        "low": 2,
+        "high": 3.45,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.06 / new ~£3.45 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Monkey Costume Fan, with banana and tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:27:17.615Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:27:17.615Z"
     }
   ]
 }
