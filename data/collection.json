@@ -1578,18 +1578,23 @@
       },
       "name": "Ghost Lady (BAM)",
       "itemId": "hol398",
-      "theme": "LEGO Brand",
+      "theme": "Holiday & Event",
       "year": null,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.75,
+        "low": 3.25,
+        "high": 4.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£4.26 / new ~£3.40",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: hooded white Ghost Lady Build-A-Minifigure — dress and hood match hol398. The skull face and white guitar may be swapped-in parts (BAM figures are mix-and-match).",
       "added": "2026-12-04",
       "idConfidence": "medium",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:31:51.072Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:31:51.072Z"
     },
     {
       "id": "fig-mx9fzkuu-gw1t",
@@ -1602,17 +1607,22 @@
       "name": "The Mandalorian / Din Djarin / 'Mando' - Silver Beskar Armor, Jet Pack, Printed Head",
       "itemId": "sw1212",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.25,
+        "low": 2.75,
+        "high": 3.75,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.22 / new ~£5.43; with two blasters",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Silver beskar Din Djarin with jet pack. Several near-identical versions exist (sw1166 plain head, sw1212 printed head, sw1258 helmet with top lines, sw1519 dark knee pads) — all worth about the same.",
       "added": "2026-12-04",
       "idConfidence": "medium",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:35:04.095Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:35:04.095Z"
     },
     {
       "id": "fig-mx9g18tp-flap",
@@ -1625,17 +1635,22 @@
       "name": "Mandalorian Fleet Commander - Helmet",
       "itemId": "sw1347",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 4.5,
+        "low": 4,
+        "high": 4.8,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£4.69 / new ~£4.79",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: blue Mandalorian armour with silver-faced helmet, with blaster rifle and jet pack.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:36:21.245Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:36:21.245Z"
     },
     {
       "id": "fig-mx9g23iu-5v1v",
@@ -1645,20 +1660,25 @@
         "side": "photos/fig-mx9g23iu-5v1v-side.jpg",
         "back": "photos/fig-mx9g23iu-5v1v-back.jpg"
       },
-      "name": "Captain Red Beard - Plain Pirate Hat",
-      "itemId": "pi002",
+      "name": "Captain Red Beard (Captain Roger) - Pirate Hat with Skull and Crossbones",
+      "itemId": "pi055",
       "theme": "Pirates",
-      "year": null,
+      "year": 1989,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 5.5,
+        "low": 4.5,
+        "high": 7.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£7.55 / new ~£18.85 (with epaulettes); reduced as the epaulettes are not in the photos",
+        "date": "2026-12-04"
+      },
+      "notes": "Brickognize said pi002 (plain pirate hat, 2001) — but this hat has the skull and crossbones, so it is the 1989 Captain Red Beard (pi055), which came with brown shoulder epaulettes. If you have the epaulettes, the value is nearer £7.50.",
       "added": "2026-12-04",
-      "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:37:05.843Z",
-      "valuationRequested": true
+      "idConfidence": "medium",
+      "idSource": "Claude",
+      "valuationAttemptAt": "2026-12-04T20:37:05.843Z"
     }
   ]
 }
