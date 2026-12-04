@@ -1609,6 +1609,27 @@
       "value": null,
       "notes": "",
       "added": "2026-12-04"
+    },
+    {
+      "id": "fig-mx9fzkuu-gw1t",
+      "photo": "photos/fig-mx9fzkuu-gw1t-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fzkuu-gw1t-front.jpg",
+        "side": "photos/fig-mx9fzkuu-gw1t-side.jpg",
+        "back": "photos/fig-mx9fzkuu-gw1t-back.jpg"
+      },
+      "name": "The Mandalorian / Din Djarin / 'Mando' - Silver Beskar Armor, Jet Pack, Printed Head",
+      "itemId": "sw1212",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
