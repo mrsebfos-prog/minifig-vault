@@ -848,20 +848,25 @@
         "side": "photos/fig-mx9escev-gzqv-side.jpg",
         "back": "photos/fig-mx9escev-gzqv-back.jpg"
       },
-      "name": "Trash Monster, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Trash Monster, Series 29",
       "itemId": "col478",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.6,
+        "low": 2.25,
+        "high": 2.9,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.62 / new ~£2.87 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Trash Monster. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:01:23.818Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:01:23.818Z"
     },
     {
       "id": "fig-mx9etk4q-hivh",
@@ -871,20 +876,25 @@
         "side": "photos/fig-mx9etk4q-hivh-side.jpg",
         "back": "photos/fig-mx9etk4q-hivh-back.jpg"
       },
-      "name": "Video Game Champ, Series 19 (Minifigure Only without Stand and Accessories)",
+      "name": "Video Game Champ, Series 19",
       "itemId": "col341",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2019,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.65,
+        "low": 1.4,
+        "high": 2.15,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.64 / new ~£2.15 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 19 Video Game Champ, light wear. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:02:25.098Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:02:25.098Z"
     },
     {
       "id": "fig-mx9euibc-rl0p",
@@ -894,20 +904,25 @@
         "side": "photos/fig-mx9euibc-rl0p-side.jpg",
         "back": "photos/fig-mx9euibc-rl0p-back.jpg"
       },
-      "name": "Monster Hunter, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Monster Hunter, Series 29",
       "itemId": "col476",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3,
+        "low": 2.5,
+        "high": 3.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.92 / new ~£3.52 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Monster Hunter, with gold claw weapon. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:03:08.009Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:03:08.009Z"
     },
     {
       "id": "fig-mx9evh3y-d2f8",
@@ -917,20 +932,25 @@
         "side": "photos/fig-mx9evh3y-d2f8-side.jpg",
         "back": "photos/fig-mx9evh3y-d2f8-back.jpg"
       },
-      "name": "Chocolatier, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Chocolatier, Series 29",
       "itemId": "col479",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.25,
+        "low": 2,
+        "high": 2.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.58 / new ~£2.05 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Chocolatier, with piping bag. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:03:57.301Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:03:57.301Z"
     },
     {
       "id": "fig-mx9ewl2w-8ldv",
@@ -940,20 +960,25 @@
         "side": "photos/fig-mx9ewl2w-8ldv-side.jpg",
         "back": "photos/fig-mx9ewl2w-8ldv-back.jpg"
       },
-      "name": "Dolphin Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Dolphin Costume Fan, Series 28",
       "itemId": "col469",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.5,
+        "low": 2.25,
+        "high": 3.45,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.54 / new ~£3.45 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Dolphin Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "medium",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:04:36.822Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:04:36.822Z"
     },
     {
       "id": "fig-mx9exglm-ifkj",
@@ -963,20 +988,25 @@
         "side": "photos/fig-mx9exglm-ifkj-side.jpg",
         "back": "photos/fig-mx9exglm-ifkj-back.jpg"
       },
-      "name": "Big Bad Wolf, Shrek (Minifigure Only without Stand and Accessories)",
+      "name": "Big Bad Wolf, Shrek",
       "itemId": "colshr09",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.75,
+        "low": 2.4,
+        "high": 3.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.69 / new ~£3.48 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Shrek series Big Bad Wolf in nightgown. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:05:17.664Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:05:17.664Z"
     },
     {
       "id": "fig-mx9eye4b-g2fr",
@@ -986,20 +1016,25 @@
         "side": "photos/fig-mx9eye4b-g2fr-side.jpg",
         "back": "photos/fig-mx9eye4b-g2fr-back.jpg"
       },
-      "name": "Bogeyman, Series 27 (Minifigure Only without Stand and Accessories)",
+      "name": "Bogeyman, Series 27",
       "itemId": "col456",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3,
+        "low": 2.75,
+        "high": 3.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.14 / new ~£2.99 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 27 Bogeyman, with book. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:06:00.806Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:06:00.806Z"
     },
     {
       "id": "fig-mx9ez83i-gsn1",
@@ -1009,20 +1044,25 @@
         "side": "photos/fig-mx9ez83i-gsn1-side.jpg",
         "back": "photos/fig-mx9ez83i-gsn1-back.jpg"
       },
-      "name": "Bunny Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Bunny Costume Fan, Series 28",
       "itemId": "col470",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.5,
+        "low": 2.25,
+        "high": 3.1,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.47 / new ~£3.12 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Bunny Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:06:43.152Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:06:43.152Z"
     },
     {
       "id": "fig-mx9f11fi-ccr0",
