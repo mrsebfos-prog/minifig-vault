@@ -2024,6 +2024,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:59:33.407Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9gw0hu-77v5",
+      "photo": "photos/fig-mx9gw0hu-77v5-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gw0hu-77v5-front.jpg",
+        "side": "photos/fig-mx9gw0hu-77v5-side.jpg",
+        "back": "photos/fig-mx9gw0hu-77v5-back.jpg"
+      },
+      "name": "Child - Boy, Dark Azure Jacket and Short Legs, Red and Tan Ushanka Hat",
+      "itemId": "hol288",
+      "theme": "Holiday & Event",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
