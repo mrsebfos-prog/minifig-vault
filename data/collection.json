@@ -341,7 +341,9 @@
       "notes": "",
       "added": "2026-12-04",
       "idConfidence": "medium",
-      "idSource": "Brickognize"
+      "idSource": "Brickognize",
+      "valuationAttemptAt": "2026-12-04T19:40:38.209Z",
+      "valuationRequested": true
     }
   ]
 }
