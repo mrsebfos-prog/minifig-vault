@@ -733,6 +733,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:58:12.727Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9ep8xc-7lci",
+      "photo": "photos/fig-mx9ep8xc-7lci-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9ep8xc-7lci-front.jpg",
+        "side": "photos/fig-mx9ep8xc-7lci-side.jpg",
+        "back": "photos/fig-mx9ep8xc-7lci-back.jpg"
+      },
+      "name": "Pinocchio, Shrek (Minifigure Only without Stand and Accessories)",
+      "itemId": "colshr08",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
