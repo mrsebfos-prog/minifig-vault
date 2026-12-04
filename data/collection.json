@@ -2093,6 +2093,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T21:01:49.336Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9gyym1-n4tb",
+      "photo": "photos/fig-mx9gyym1-n4tb-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gyym1-n4tb-front.jpg",
+        "side": "photos/fig-mx9gyym1-n4tb-side.jpg",
+        "back": "photos/fig-mx9gyym1-n4tb-back.jpg"
+      },
+      "name": "Man - Tan Knit Cable Sweater, Sand Blue Legs, Dark Brown Hair, Red Scarf",
+      "itemId": "hol439",
+      "theme": "Holiday & Event",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
