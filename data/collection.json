@@ -153,6 +153,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:34:04.520Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9dudua-qw8d",
+      "photo": "photos/fig-mx9dudua-qw8d-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9dudua-qw8d-front.jpg",
+        "side": "photos/fig-mx9dudua-qw8d-side.jpg",
+        "back": "photos/fig-mx9dudua-qw8d-back.jpg"
+      },
+      "name": "Tusken Raider - Dark Tan Head with Spikes, Crossed Belts, Printed Legs",
+      "itemId": "sw0620",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
