@@ -710,6 +710,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:57:23.765Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9eo970-ppwd",
+      "photo": "photos/fig-mx9eo970-ppwd-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9eo970-ppwd-front.jpg",
+        "side": "photos/fig-mx9eo970-ppwd-side.jpg",
+        "back": "photos/fig-mx9eo970-ppwd-back.jpg"
+      },
+      "name": "Thelonious, Shrek (Minifigure Only without Stand and Accessories)",
+      "itemId": "colshr01",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
