@@ -199,6 +199,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:36:11.898Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9dx12d-8v0a",
+      "photo": "photos/fig-mx9dx12d-8v0a-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9dx12d-8v0a-front.jpg",
+        "side": "photos/fig-mx9dx12d-8v0a-side.jpg",
+        "back": "photos/fig-mx9dx12d-8v0a-back.jpg"
+      },
+      "name": "Jawa - Tattered Shirt",
+      "itemId": "sw0897",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
