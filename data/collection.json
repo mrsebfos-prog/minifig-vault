@@ -485,16 +485,24 @@
         "side": "photos/fig-mx9e80uw-1i98-side.jpg",
         "back": "photos/fig-mx9e80uw-1i98-back.jpg"
       },
-      "name": "",
-      "itemId": "",
-      "theme": "",
-      "year": null,
+      "name": "Wacky Witch, Series 14 (Monsters)",
+      "itemId": "col214",
+      "theme": "Collectible Minifigures",
+      "year": 2015,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
-      "added": "2026-12-04"
+      "status": "valued",
+      "value": {
+        "amount": 3.5,
+        "low": 3,
+        "high": 4.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.99 / new ~£7.06; slightly reduced as only the potion is shown (the original came with more accessories)",
+        "date": "2026-12-04"
+      },
+      "notes": "Brickognize found no match. Identified by Claude from photos: lime face with one tooth, black floppy hat, patched shawl, sloped skirt with frog and sack in the apron pocket, green potion — matches the Series 14 Monsters Wacky Witch (a later Halloween version, hol173, has a dark orange hat). Not 100% confirmed from a catalogue picture.",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Claude"
     },
     {
       "id": "fig-mx9eb4s5-7gpl",
