@@ -1955,6 +1955,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:57:19.661Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9gsyqm-un19",
+      "photo": "photos/fig-mx9gsyqm-un19-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gsyqm-un19-front.jpg",
+        "side": "photos/fig-mx9gsyqm-un19-side.jpg",
+        "back": "photos/fig-mx9gsyqm-un19-back.jpg"
+      },
+      "name": "Girl - White Dress with Ruffled Collar, Red Short Legs, Dark Brown Hair with Pigtails",
+      "itemId": "hol440",
+      "theme": "Holiday & Event",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
