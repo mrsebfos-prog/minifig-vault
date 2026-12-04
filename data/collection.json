@@ -1506,6 +1506,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:25:36.995Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fogh7-nssq",
+      "photo": "photos/fig-mx9fogh7-nssq-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fogh7-nssq-front.jpg",
+        "side": "photos/fig-mx9fogh7-nssq-side.jpg",
+        "back": "photos/fig-mx9fogh7-nssq-back.jpg"
+      },
+      "name": "Crocodile Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col468",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
