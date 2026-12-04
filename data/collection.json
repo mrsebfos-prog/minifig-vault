@@ -176,6 +176,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:35:01.058Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9dw1s2-hvuw",
+      "photo": "photos/fig-mx9dw1s2-hvuw-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9dw1s2-hvuw-front.jpg",
+        "side": "photos/fig-mx9dw1s2-hvuw-side.jpg",
+        "back": "photos/fig-mx9dw1s2-hvuw-back.jpg"
+      },
+      "name": "Poe Dameron - Holiday Sweater",
+      "itemId": "sw1117",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
