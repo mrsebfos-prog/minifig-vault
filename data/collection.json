@@ -1198,6 +1198,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:14:44.771Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fav7x-uayh",
+      "photo": "photos/fig-mx9fav7x-uayh-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fav7x-uayh-front.jpg",
+        "side": "photos/fig-mx9fav7x-uayh-side.jpg",
+        "back": "photos/fig-mx9fav7x-uayh-back.jpg"
+      },
+      "name": "Cute Witch, Series 29 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col482",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
