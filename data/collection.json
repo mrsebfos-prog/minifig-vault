@@ -1389,6 +1389,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:22:27.837Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fkcet-ma61",
+      "photo": "photos/fig-mx9fkcet-ma61-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fkcet-ma61-front.jpg",
+        "side": "photos/fig-mx9fkcet-ma61-side.jpg",
+        "back": "photos/fig-mx9fkcet-ma61-back.jpg"
+      },
+      "name": "Koala Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col466",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
