@@ -641,6 +641,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:54:36.538Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9ekht3-7xy9",
+      "photo": "photos/fig-mx9ekht3-7xy9-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9ekht3-7xy9-front.jpg",
+        "side": "photos/fig-mx9ekht3-7xy9-side.jpg",
+        "back": "photos/fig-mx9ekht3-7xy9-back.jpg"
+      },
+      "name": "Film Noir Detective, Series 25 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col424",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
