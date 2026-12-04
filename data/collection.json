@@ -96,17 +96,22 @@
       "name": "Imperial Stormtrooper - Male, Dual Molded Helmet with Light Bluish Gray Panels on Back, Light Nougat Head, Frown",
       "itemId": "sw1137",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 2,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.25,
+        "low": 2.75,
+        "high": 3.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.60 / new ~£4.88; light scuffs on legs",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: dual-moulded helmet with grey back panels (sets 75300, 75307). Some scuffing/dirt on legs.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:30:00.842Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:30:00.842Z"
     },
     {
       "id": "fig-mx9driw7-03m0",
@@ -116,20 +121,25 @@
         "side": "photos/fig-mx9driw7-03m0-side.jpg",
         "back": "photos/fig-mx9driw7-03m0-back.jpg"
       },
-      "name": "Clone Trooper (Phase 2) - Nougat Head",
-      "itemId": "sw1319",
+      "name": "Snowtrooper - Printed Legs, Dark Tan Hands",
+      "itemId": "sw1179",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.5,
+        "low": 2.25,
+        "high": 3,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.64–£3.14 across all dark-tan-hand Snowtrooper variants (sw1009/1178/1179/1180/1181); reduced for staining",
+        "date": "2026-12-04"
+      },
+      "notes": "Brickognize said Clone Trooper (sw1319) — wrong: photos show an Imperial Snowtrooper (dark tan hands, printed legs). Exact variant depends on the head under the helmet: reddish brown grimace = sw1179, female reddish brown smirk = sw1180, light nougat female angry smile = sw1178, cheek lines lopsided grin = sw1181; 2019 version = sw1009. All are worth about the same. Orange stain on helmet back and marks on torso back.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "low",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:32:39.057Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:32:39.057Z"
     },
     {
       "id": "fig-mx9dtcn1-llms",
@@ -142,17 +152,22 @@
       "name": "Clone Trooper, 501st Legion (Phase 2) - White Arms, Nougat Head",
       "itemId": "sw1094",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2020,
       "condition": "used-complete",
       "quantity": 2,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.25,
+        "low": 2.75,
+        "high": 3.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.60 / new ~£4.65; arms slightly yellowed",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: 501st Phase 2, white arms, nougat head (sets 75280, 912281). Arms slightly yellowed.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:34:04.520Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:34:04.520Z"
     },
     {
       "id": "fig-mx9dudua-qw8d",
@@ -165,17 +180,22 @@
       "name": "Tusken Raider - Dark Tan Head with Spikes, Crossed Belts, Printed Legs",
       "itemId": "sw0620",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2015,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.25,
+        "low": 2.75,
+        "high": 3.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.28 / new ~£5.58",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: spiked head, crossed bandoliers, printed legs (sets 75081, 75173, 75198). Good condition.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:35:01.058Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:35:01.058Z"
     },
     {
       "id": "fig-mx9dw1s2-hvuw",
@@ -185,20 +205,25 @@
         "side": "photos/fig-mx9dw1s2-hvuw-side.jpg",
         "back": "photos/fig-mx9dw1s2-hvuw-back.jpg"
       },
-      "name": "Poe Dameron - Holiday Sweater",
-      "itemId": "sw1117",
+      "name": "First Order TIE Fighter Pilot",
+      "itemId": "sw0902",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2018,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3,
+        "low": 2.5,
+        "high": 3.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.21 (sw0902) / ~£3.58 (sw0672); reduced for dust and wear",
+        "date": "2026-12-04"
+      },
+      "notes": "Brickognize said Poe Dameron Holiday Sweater (sw1117) — wrong: photos show a First Order TIE Fighter Pilot (black helmet with breathing hose, yellow head). Probably sw0902 (three white lines on helmet, 2018) or sw0672 (two white lines, 2015) — both worth about the same. Not sw0860 (red helmet stripes, worth more). Dusty.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "low",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:36:11.898Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:36:11.898Z"
     },
     {
       "id": "fig-mx9dx12d-8v0a",
@@ -211,17 +236,22 @@
       "name": "Jawa - Tattered Shirt",
       "itemId": "sw0897",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2018,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 4.5,
+        "low": 3.75,
+        "high": 5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£4.54 / new ~£6.95",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: tattered shirt with bandolier, short legs (sets 75198, 75220, 75271, 75290). Good condition.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:37:01.713Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:37:01.713Z"
     },
     {
       "id": "fig-mx9dy5le-tyr2",
