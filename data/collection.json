@@ -1932,6 +1932,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:56:10.859Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9grul0-72cc",
+      "photo": "photos/fig-mx9grul0-72cc-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9grul0-72cc-front.jpg",
+        "side": "photos/fig-mx9grul0-72cc-side.jpg",
+        "back": "photos/fig-mx9grul0-72cc-back.jpg"
+      },
+      "name": "Woman - Dark Blue Holiday Sweater, Dark Tan Legs, Dark Brown Hair with Bun, Red Scarf, Ice Skates",
+      "itemId": "cty1824",
+      "theme": "Town",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
