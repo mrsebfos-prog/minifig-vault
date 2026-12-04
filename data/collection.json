@@ -222,6 +222,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:37:01.713Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9dy5le-tyr2",
+      "photo": "photos/fig-mx9dy5le-tyr2-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9dy5le-tyr2-front.jpg",
+        "side": "photos/fig-mx9dy5le-tyr2-side.jpg",
+        "back": "photos/fig-mx9dy5le-tyr2-back.jpg"
+      },
+      "name": "Ewok - Holiday Outfit",
+      "itemId": "sw1298",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
