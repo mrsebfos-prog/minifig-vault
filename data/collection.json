@@ -1267,6 +1267,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:17:42.942Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9ff3k8-r0dt",
+      "photo": "photos/fig-mx9ff3k8-r0dt-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9ff3k8-r0dt-front.jpg",
+        "side": "photos/fig-mx9ff3k8-r0dt-side.jpg",
+        "back": "photos/fig-mx9ff3k8-r0dt-back.jpg"
+      },
+      "name": "Soccer Goalkeeper, Series 29 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col481",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
