@@ -2047,6 +2047,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T21:00:15.605Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9gx0g6-43c9",
+      "photo": "photos/fig-mx9gx0g6-43c9-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gx0g6-43c9-front.jpg",
+        "side": "photos/fig-mx9gx0g6-43c9-side.jpg",
+        "back": "photos/fig-mx9gx0g6-43c9-back.jpg"
+      },
+      "name": "Boy - Dark Turquoise Track Suit, Blue Medium Legs, Dark Blue Beanie, Dark Tan Hair",
+      "itemId": "hol441",
+      "theme": "Holiday & Event",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
