@@ -245,6 +245,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:37:48.801Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9dzae6-rvr7",
+      "photo": "photos/fig-mx9dzae6-rvr7-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9dzae6-rvr7-front.jpg",
+        "side": "photos/fig-mx9dzae6-rvr7-side.jpg",
+        "back": "photos/fig-mx9dzae6-rvr7-back.jpg"
+      },
+      "name": "Astromech Droid, R3-T2",
+      "itemId": "sw0895",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
