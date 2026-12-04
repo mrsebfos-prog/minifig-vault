@@ -756,6 +756,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:58:57.199Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9eqpfz-k6ee",
+      "photo": "photos/fig-mx9eqpfz-k6ee-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9eqpfz-k6ee-front.jpg",
+        "side": "photos/fig-mx9eqpfz-k6ee-side.jpg",
+        "back": "photos/fig-mx9eqpfz-k6ee-back.jpg"
+      },
+      "name": "Shrek, Shrek (Minifigure Only without Stand and Accessories)",
+      "itemId": "colshr04",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
