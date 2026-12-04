@@ -1702,6 +1702,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:47:13.990Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9ggafi-p4jx",
+      "photo": "photos/fig-mx9ggafi-p4jx-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9ggafi-p4jx-front.jpg",
+        "side": "photos/fig-mx9ggafi-p4jx-side.jpg",
+        "back": "photos/fig-mx9ggafi-p4jx-back.jpg"
+      },
+      "name": "Mrs. Claus - Pearl Gold (BAM)",
+      "itemId": "hol445",
+      "theme": "LEGO Brand",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
