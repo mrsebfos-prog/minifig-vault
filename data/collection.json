@@ -954,6 +954,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:04:36.822Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9exglm-ifkj",
+      "photo": "photos/fig-mx9exglm-ifkj-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9exglm-ifkj-front.jpg",
+        "side": "photos/fig-mx9exglm-ifkj-side.jpg",
+        "back": "photos/fig-mx9exglm-ifkj-back.jpg"
+      },
+      "name": "Big Bad Wolf, Shrek (Minifigure Only without Stand and Accessories)",
+      "itemId": "colshr09",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
