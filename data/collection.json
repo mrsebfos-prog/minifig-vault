@@ -931,6 +931,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:03:57.301Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9ewl2w-8ldv",
+      "photo": "photos/fig-mx9ewl2w-8ldv-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9ewl2w-8ldv-front.jpg",
+        "side": "photos/fig-mx9ewl2w-8ldv-side.jpg",
+        "back": "photos/fig-mx9ewl2w-8ldv-back.jpg"
+      },
+      "name": "Dolphin Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col469",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
