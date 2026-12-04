@@ -512,20 +512,25 @@
         "side": "photos/fig-mx9eb4s5-7gpl-side.jpg",
         "back": "photos/fig-mx9eb4s5-7gpl-back.jpg"
       },
-      "name": "Merlin, Shrek (Minifigure Only without Stand and Accessories)",
+      "name": "Merlin, Shrek",
       "itemId": "colshr07",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.5,
+        "low": 2.75,
+        "high": 4.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.19 / new ~£4.59 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Shrek series Merlin, with magic-effect accessories. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:47:54.846Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:47:54.846Z"
     },
     {
       "id": "fig-mx9ec6ru-dfo9",
@@ -535,20 +540,25 @@
         "side": "photos/fig-mx9ec6ru-dfo9-side.jpg",
         "back": "photos/fig-mx9ec6ru-dfo9-back.jpg"
       },
-      "name": "Pug Costume Guy, Series 21 (Minifigure Only without Stand and Accessories)",
+      "name": "Pug Costume Guy, Series 21",
       "itemId": "col378",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.25,
+        "low": 2.75,
+        "high": 4.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.19 / new ~£5.62 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 21 Pug Costume Guy. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:48:47.933Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:48:47.933Z"
     },
     {
       "id": "fig-mx9ee7sm-50xc",
@@ -558,20 +568,25 @@
         "side": "photos/fig-mx9ee7sm-50xc-side.jpg",
         "back": "photos/fig-mx9ee7sm-50xc-back.jpg"
       },
-      "name": "Mysterious Ronin, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Mysterious Ronin, Series 29",
       "itemId": "col483",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 5.75,
+        "low": 5,
+        "high": 6.75,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£5.64 / new ~£6.72 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Mysterious Ronin, with gold swords. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:50:20.446Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:50:20.446Z"
     },
     {
       "id": "fig-mx9efcyc-usr7",
@@ -581,20 +596,25 @@
         "side": "photos/fig-mx9efcyc-usr7-side.jpg",
         "back": "photos/fig-mx9efcyc-usr7-back.jpg"
       },
-      "name": "Bionicle Cosplayer (Toa Tahu), Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Bionicle Cosplayer (Toa Tahu), Series 29",
       "itemId": "col475",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 5.75,
+        "low": 5,
+        "high": 6.9,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£5.88 / new ~£6.92 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Bionicle Cosplayer (Toa Tahu), with fire sword. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:51:14.729Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:51:14.729Z"
     },
     {
       "id": "fig-mx9eic6h-epo1",
@@ -604,20 +624,25 @@
         "side": "photos/fig-mx9eic6h-epo1-side.jpg",
         "back": "photos/fig-mx9eic6h-epo1-back.jpg"
       },
-      "name": "Baymax, Disney 100 (Minifigure Only without Stand and Accessories)",
+      "name": "Baymax, Disney 100",
       "itemId": "dis108",
-      "theme": "Collectible Minifigures",
-      "year": null,
+      "theme": "Disney",
+      "year": 2023,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 4,
+        "low": 3.5,
+        "high": 5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.98 / new ~£6.26 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Disney 100 collectible series Baymax, with red stand. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:53:32.551Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:53:32.551Z"
     },
     {
       "id": "fig-mx9ejpm8-qgpv",
@@ -627,20 +652,25 @@
         "side": "photos/fig-mx9ejpm8-qgpv-side.jpg",
         "back": "photos/fig-mx9ejpm8-qgpv-back.jpg"
       },
-      "name": "Flying Saucer Costume Fan, Series 26 (Minifigure Only without Stand and Accessories)",
+      "name": "Flying Saucer Costume Fan, Series 26",
       "itemId": "col443",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.5,
+        "low": 2.25,
+        "high": 3.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.49 / new ~£3.23 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 26 Flying Saucer Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:54:36.538Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:54:36.538Z"
     },
     {
       "id": "fig-mx9ekht3-7xy9",
@@ -650,20 +680,25 @@
         "side": "photos/fig-mx9ekht3-7xy9-side.jpg",
         "back": "photos/fig-mx9ekht3-7xy9-back.jpg"
       },
-      "name": "Film Noir Detective, Series 25 (Minifigure Only without Stand and Accessories)",
+      "name": "Film Noir Detective, Series 25",
       "itemId": "col424",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3,
+        "low": 2.5,
+        "high": 4,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.89 / new ~£4.40 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 25 Film Noir Detective, with magnifying glass and red tommy gun. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:55:16.531Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:55:16.531Z"
     },
     {
       "id": "fig-mx9em2xc-qnvm",
@@ -673,20 +708,25 @@
         "side": "photos/fig-mx9em2xc-qnvm-side.jpg",
         "back": "photos/fig-mx9em2xc-qnvm-back.jpg"
       },
-      "name": "Tiana, Disney 100 (Minifigure Only without Stand and Accessories)",
+      "name": "Tiana, Disney 100",
       "itemId": "dis096",
-      "theme": "Collectible Minifigures",
-      "year": null,
+      "theme": "Disney",
+      "year": 2023,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.75,
+        "low": 2.4,
+        "high": 3.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.62 / new ~£3.66 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Disney 100 collectible series Tiana. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:56:27.712Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:56:27.712Z"
     },
     {
       "id": "fig-mx9ena11-86jf",
@@ -696,20 +736,25 @@
         "side": "photos/fig-mx9ena11-86jf-side.jpg",
         "back": "photos/fig-mx9ena11-86jf-back.jpg"
       },
-      "name": "Patrick O'Hara / Web-Slinger, Spider-Man Across the Spider-Verse (Minifigure Only without Stand and Accessories)",
+      "name": "Patrick O'Hara / Web-Slinger, Spider-Man Across the Spider-Verse",
       "itemId": "colspi12",
-      "theme": "Collectible Minifigures",
-      "year": null,
+      "theme": "Marvel",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.5,
+        "low": 2.25,
+        "high": 3.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.40 / new ~£3.84 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Spider-Verse collectible series Web-Slinger, with lasso. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:57:23.765Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:57:23.765Z"
     },
     {
       "id": "fig-mx9eo970-ppwd",
@@ -719,20 +764,25 @@
         "side": "photos/fig-mx9eo970-ppwd-side.jpg",
         "back": "photos/fig-mx9eo970-ppwd-back.jpg"
       },
-      "name": "Thelonious, Shrek (Minifigure Only without Stand and Accessories)",
+      "name": "Thelonious, Shrek",
       "itemId": "colshr01",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3,
+        "low": 2.6,
+        "high": 4.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.97 / new ~£4.50 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Shrek series Thelonious, with gold club. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:58:12.727Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:58:12.727Z"
     },
     {
       "id": "fig-mx9ep8xc-7lci",
@@ -742,20 +792,25 @@
         "side": "photos/fig-mx9ep8xc-7lci-side.jpg",
         "back": "photos/fig-mx9ep8xc-7lci-back.jpg"
       },
-      "name": "Pinocchio, Shrek (Minifigure Only without Stand and Accessories)",
+      "name": "Pinocchio, Shrek",
       "itemId": "colshr08",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.75,
+        "low": 2.25,
+        "high": 3.5,
+        "source": "Claude estimate: Brickset (BrickLink) used not known yet / new ~£3.51 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Shrek series Pinocchio. Too new for used sales data; priced at ~80% of new. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:58:57.199Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:58:57.199Z"
     },
     {
       "id": "fig-mx9eqpfz-k6ee",
@@ -765,20 +820,25 @@
         "side": "photos/fig-mx9eqpfz-k6ee-side.jpg",
         "back": "photos/fig-mx9eqpfz-k6ee-back.jpg"
       },
-      "name": "Shrek, Shrek (Minifigure Only without Stand and Accessories)",
+      "name": "Shrek, Shrek",
       "itemId": "colshr04",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.5,
+        "low": 3,
+        "high": 4.5,
+        "source": "Claude estimate: Brickset (BrickLink) used not known yet / new ~£4.49 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Shrek series Shrek, with book and accessory. Too new for used sales data; priced at ~80% of new. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:00:16.849Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:00:16.849Z"
     },
     {
       "id": "fig-mx9escev-gzqv",
