@@ -84,6 +84,27 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:08:36.211Z"
+    },
+    {
+      "id": "fig-mx9do307-w68u",
+      "photo": "photos/fig-mx9do307-w68u-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9do307-w68u-front.jpg",
+        "side": "photos/fig-mx9do307-w68u-side.jpg",
+        "back": "photos/fig-mx9do307-w68u-back.jpg"
+      },
+      "name": "Imperial Stormtrooper - Male, Dual Molded Helmet with Light Bluish Gray Panels on Back, Light Nougat Head, Frown",
+      "itemId": "sw1137",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 2,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
