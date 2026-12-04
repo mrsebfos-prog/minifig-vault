@@ -1978,6 +1978,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:57:51.927Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9gttgc-52j6",
+      "photo": "photos/fig-mx9gttgc-52j6-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gttgc-52j6-front.jpg",
+        "side": "photos/fig-mx9gttgc-52j6-side.jpg",
+        "back": "photos/fig-mx9gttgc-52j6-back.jpg"
+      },
+      "name": "Man - Dark Red Holiday Sweater, Sand Blue Legs, Reddish Brown Flat Cap, Dark Bluish Gray Snowshoes",
+      "itemId": "cty1822",
+      "theme": "Town",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
