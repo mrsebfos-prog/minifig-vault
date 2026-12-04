@@ -1422,6 +1422,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:23:13.403Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fldv0-g4in",
+      "photo": "photos/fig-mx9fldv0-g4in-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fldv0-g4in-front.jpg",
+        "side": "photos/fig-mx9fldv0-g4in-side.jpg",
+        "back": "photos/fig-mx9fldv0-g4in-back.jpg"
+      },
+      "name": "Frog Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col465",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
