@@ -595,6 +595,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:51:14.729Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9eic6h-epo1",
+      "photo": "photos/fig-mx9eic6h-epo1-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9eic6h-epo1-front.jpg",
+        "side": "photos/fig-mx9eic6h-epo1-side.jpg",
+        "back": "photos/fig-mx9eic6h-epo1-back.jpg"
+      },
+      "name": "Baymax, Disney 100 (Minifigure Only without Stand and Accessories)",
+      "itemId": "dis108",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
