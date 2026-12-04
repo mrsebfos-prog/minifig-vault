@@ -495,6 +495,27 @@
       "value": null,
       "notes": "",
       "added": "2026-12-04"
+    },
+    {
+      "id": "fig-mx9eb4s5-7gpl",
+      "photo": "photos/fig-mx9eb4s5-7gpl-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9eb4s5-7gpl-front.jpg",
+        "side": "photos/fig-mx9eb4s5-7gpl-side.jpg",
+        "back": "photos/fig-mx9eb4s5-7gpl-back.jpg"
+      },
+      "name": "Merlin, Shrek (Minifigure Only without Stand and Accessories)",
+      "itemId": "colshr07",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
