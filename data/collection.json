@@ -1069,6 +1069,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:08:58.729Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9f3cf8-brhu",
+      "photo": "photos/fig-mx9f3cf8-brhu-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9f3cf8-brhu-front.jpg",
+        "side": "photos/fig-mx9f3cf8-brhu-side.jpg",
+        "back": "photos/fig-mx9f3cf8-brhu-back.jpg"
+      },
+      "name": "Robot T. rex, Series 29 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col473",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
