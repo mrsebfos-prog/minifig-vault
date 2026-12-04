@@ -664,6 +664,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:55:16.531Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9em2xc-qnvm",
+      "photo": "photos/fig-mx9em2xc-qnvm-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9em2xc-qnvm-front.jpg",
+        "side": "photos/fig-mx9em2xc-qnvm-side.jpg",
+        "back": "photos/fig-mx9em2xc-qnvm-back.jpg"
+      },
+      "name": "Tiana, Disney 100 (Minifigure Only without Stand and Accessories)",
+      "itemId": "dis096",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
