@@ -1679,6 +1679,27 @@
       "idConfidence": "medium",
       "idSource": "Claude",
       "valuationAttemptAt": "2026-12-04T20:37:05.843Z"
+    },
+    {
+      "id": "fig-mx9gfcpo-l6j6",
+      "photo": "photos/fig-mx9gfcpo-l6j6-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gfcpo-l6j6-front.jpg",
+        "side": "photos/fig-mx9gfcpo-l6j6-side.jpg",
+        "back": "photos/fig-mx9gfcpo-l6j6-back.jpg"
+      },
+      "name": "Pink Reindeer Costume Fan (BAM)",
+      "itemId": "hol443",
+      "theme": "LEGO Brand",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
