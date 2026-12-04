@@ -1184,20 +1184,25 @@
         "side": "photos/fig-mx9f9h0f-20c6-side.jpg",
         "back": "photos/fig-mx9f9h0f-20c6-back.jpg"
       },
-      "name": "Marine Biologist, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Marine Biologist, Series 29",
       "itemId": "col474",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2,
+        "low": 0.8,
+        "high": 2.45,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£0.77 (few sales) / new ~£2.43 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Marine Biologist, with goggles, flippers and slate. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:14:44.771Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:14:44.771Z"
     },
     {
       "id": "fig-mx9fav7x-uayh",
@@ -1207,20 +1212,25 @@
         "side": "photos/fig-mx9fav7x-uayh-side.jpg",
         "back": "photos/fig-mx9fav7x-uayh-back.jpg"
       },
-      "name": "Cute Witch, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Cute Witch, Series 29",
       "itemId": "col482",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.3,
+        "low": 2,
+        "high": 2.8,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.31 / new ~£2.79 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Cute Witch, with star wand. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:15:51.279Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:15:51.279Z"
     },
     {
       "id": "fig-mx9fcd1o-okop",
@@ -1230,20 +1240,25 @@
         "side": "photos/fig-mx9fcd1o-okop-side.jpg",
         "back": "photos/fig-mx9fcd1o-okop-back.jpg"
       },
-      "name": "Lord Farquaad, Shrek (Minifigure Only without Stand and Accessories)",
+      "name": "Lord Farquaad, Shrek",
       "itemId": "colshr10",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 4.5,
+        "low": 4,
+        "high": 4.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£4.61 / new ~£4.46 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Shrek series Lord Farquaad, with cape. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:16:58.150Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:16:58.150Z"
     },
     {
       "id": "fig-mx9fdaot-6glb",
@@ -1253,20 +1268,25 @@
         "side": "photos/fig-mx9fdaot-6glb-side.jpg",
         "back": "photos/fig-mx9fdaot-6glb-back.jpg"
       },
-      "name": "Lion Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Lion Costume Fan, Series 28",
       "itemId": "col471",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3,
+        "low": 2.75,
+        "high": 3.7,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.91 / new ~£3.71 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Lion Costume Fan, with tail and accessory. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:17:42.942Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:17:42.942Z"
     },
     {
       "id": "fig-mx9ff3k8-r0dt",
@@ -1276,20 +1296,25 @@
         "side": "photos/fig-mx9ff3k8-r0dt-side.jpg",
         "back": "photos/fig-mx9ff3k8-r0dt-back.jpg"
       },
-      "name": "Soccer Goalkeeper, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Soccer Goalkeeper, Series 29",
       "itemId": "col481",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.3,
+        "low": 2,
+        "high": 2.65,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.31 / new ~£2.66 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Soccer Goalkeeper. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:19:19.634Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:19:19.634Z"
     },
     {
       "id": "fig-mx9fgox4-0qvl",
@@ -1299,20 +1324,25 @@
         "side": "photos/fig-mx9fgox4-0qvl-side.jpg",
         "back": "photos/fig-mx9fgox4-0qvl-back.jpg"
       },
-      "name": "Peacock Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "name": "Peacock Costume Fan, Series 28",
       "itemId": "col461",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.25,
+        "low": 3,
+        "high": 3.4,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.23 / new ~£3.37 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 28 Peacock Costume Fan, with tail fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:20:19.771Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:20:19.771Z"
     },
     {
       "id": "fig-mx9fhwc6-lns4",
