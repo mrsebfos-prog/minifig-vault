@@ -58,6 +58,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-03T18:21:40.593Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx8oy00z-39m3",
+      "photo": "photos/fig-mx8oy00z-39m3-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx8oy00z-39m3-front.jpg",
+        "side": "photos/fig-mx8oy00z-39m3-side.jpg",
+        "back": "photos/fig-mx8oy00z-39m3-back.jpg"
+      },
+      "name": "Christmas Tree Costume Fan (BAM)",
+      "itemId": "hol444",
+      "theme": "LEGO Brand",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
