@@ -1023,6 +1023,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:06:43.152Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9f11fi-ccr0",
+      "photo": "photos/fig-mx9f11fi-ccr0-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9f11fi-ccr0-front.jpg",
+        "side": "photos/fig-mx9f11fi-ccr0-side.jpg",
+        "back": "photos/fig-mx9f11fi-ccr0-back.jpg"
+      },
+      "name": "Boba Cup Fan, Series 29 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col477",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
