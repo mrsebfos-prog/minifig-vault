@@ -413,6 +413,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:43:20.606Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9e6v7y-4s16",
+      "photo": "photos/fig-mx9e6v7y-4s16-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9e6v7y-4s16-front.jpg",
+        "side": "photos/fig-mx9e6v7y-4s16-side.jpg",
+        "back": "photos/fig-mx9e6v7y-4s16-back.jpg"
+      },
+      "name": "Battle Droid - Tan, Angled Arm and Straight Arm",
+      "itemId": "sw0001c",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 2,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
