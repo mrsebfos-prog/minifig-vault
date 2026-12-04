@@ -130,6 +130,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:32:39.057Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9dtcn1-llms",
+      "photo": "photos/fig-mx9dtcn1-llms-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9dtcn1-llms-front.jpg",
+        "side": "photos/fig-mx9dtcn1-llms-side.jpg",
+        "back": "photos/fig-mx9dtcn1-llms-back.jpg"
+      },
+      "name": "Clone Trooper, 501st Legion (Phase 2) - White Arms, Nougat Head",
+      "itemId": "sw1094",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 2,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
