@@ -1313,6 +1313,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:20:19.771Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9fhwc6-lns4",
+      "photo": "photos/fig-mx9fhwc6-lns4-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9fhwc6-lns4-front.jpg",
+        "side": "photos/fig-mx9fhwc6-lns4-side.jpg",
+        "back": "photos/fig-mx9fhwc6-lns4-back.jpg"
+      },
+      "name": "Goldfish Costume Fan, Series 28 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col463",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
