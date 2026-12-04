@@ -1690,18 +1690,23 @@
       },
       "name": "Pink Reindeer Costume Fan (BAM)",
       "itemId": "hol443",
-      "theme": "LEGO Brand",
-      "year": null,
+      "theme": "Holiday & Event",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 4,
+        "low": 3,
+        "high": 5.5,
+        "source": "Claude estimate: new 2026 Build-A-Minifigure, no resale data on Brickset yet; BAM figures retail about £5 each (3 for ~£15)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Pink reindeer costume Build-A-Minifigure, with mug. Price confidence is low until it has a sales history.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:47:13.990Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:47:13.990Z"
     },
     {
       "id": "fig-mx9ggafi-p4jx",
@@ -1713,18 +1718,23 @@
       },
       "name": "Mrs. Claus - Pearl Gold (BAM)",
       "itemId": "hol445",
-      "theme": "LEGO Brand",
-      "year": null,
+      "theme": "Holiday & Event",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 4,
+        "low": 3,
+        "high": 5.5,
+        "source": "Claude estimate: new 2026 Build-A-Minifigure, no resale data on Brickset yet; BAM figures retail about £5 each (3 for ~£15)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Pearl gold Mrs. Claus Build-A-Minifigure. Price confidence is low until it has a sales history.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:47:55.698Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:47:55.698Z"
     },
     {
       "id": "fig-mx9ghxrl-scdg",
@@ -1737,17 +1747,22 @@
       "name": "Santa - Fur Lined Jacket with 2 Dark Red Creases on Back, Red Legs with Black Boots, Santa Hat with Printed Red Top",
       "itemId": "hol368",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 3,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.55,
+        "low": 2.25,
+        "high": 2.95,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.55 / new ~£2.97",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Santa with fur-lined jacket and black boots. You have 3 — the value shown is per figure.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:49:23.551Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:49:23.551Z"
     },
     {
       "id": "fig-mx9git68-z53t",
@@ -1757,20 +1772,25 @@
         "side": "photos/fig-mx9git68-z53t-side.jpg",
         "back": "photos/fig-mx9git68-z53t-back.jpg"
       },
-      "name": "Gingy, Shrek (Minifigure Only without Stand and Accessories)",
+      "name": "Gingy, Shrek",
       "itemId": "colshr03",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 3,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.3,
+        "low": 2,
+        "high": 3,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.28 / new ~£4.63; figure-only prices",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Shrek series Gingy, with lollipop. You have 3 — the value shown is per figure.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:49:55.429Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:49:55.429Z"
     },
     {
       "id": "fig-mx9gjt8r-ewoi",
@@ -1783,17 +1803,22 @@
       "name": "Santa Claus - Green Shirt with Suspenders, Red Legs",
       "itemId": "hol429",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.5,
+        "low": 3,
+        "high": 4.25,
+        "source": "Claude estimate: Brickset (BrickLink) used not known yet / new ~£4.26; used estimated a little below new",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Santa in green shirt with suspenders, with vacuum/tool accessory.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:50:41.467Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:50:41.467Z"
     },
     {
       "id": "fig-mx9gkt56-fcun",
@@ -1806,17 +1831,22 @@
       "name": "H. Jollie's Music Store Owner",
       "itemId": "hol290",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.3,
+        "low": 1.1,
+        "high": 1.8,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.30 / new ~£1.81",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Music store owner, red shirt and tie.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:51:29.970Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:51:29.970Z"
     },
     {
       "id": "fig-mx9gltlh-tiu6",
@@ -1829,17 +1859,22 @@
       "name": "Mom - Medium Lavender Jacket, Dark Blue Legs, Black Coiled Hair",
       "itemId": "hol255",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.3,
+        "low": 1.1,
+        "high": 2.6,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.31 / new ~£2.64",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Mom with lavender jacket and coiled black hair.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:52:20.955Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:52:20.955Z"
     },
     {
       "id": "fig-mx9gn2q2-66za",
@@ -1851,18 +1886,23 @@
       },
       "name": "Baby - Dark Green Holiday Sweater",
       "itemId": "cty1823",
-      "theme": "Town",
-      "year": null,
+      "theme": "City",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2,
+        "low": 1.5,
+        "high": 2.9,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.88 / new ~£3.39; reduced — your baby looks different from the catalogue one",
+        "date": "2026-12-04"
+      },
+      "notes": "Brickognize says cty1823 (baby in a dark green holiday sweater), but the photo shows a baby with a silver/sparkly top and dark grey legs, so it may be a different baby figure. Please check — a closer photo would help.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "low",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:53:17.369Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:53:17.369Z"
     },
     {
       "id": "fig-mx9gozw6-49eq",
@@ -1875,17 +1915,22 @@
       "name": "Woman - Dark Green Open Jacket, Dark Tan Legs, Light Bluish Gray Hair with Top Knot Bun",
       "itemId": "hol442",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.9,
+        "low": 1.6,
+        "high": 2.2,
+        "source": "Claude estimate: Brickset (BrickLink) used not known yet / new ~£2.21; used estimated a little below new",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Grandma in dark green open jacket, with glasses and a tray.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:54:45.414Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:54:45.414Z"
     },
     {
       "id": "fig-mx9gpzmd-0kyt",
@@ -1898,17 +1943,22 @@
       "name": "Girl - Dark Turquoise Pajamas, Dark Turquoise Short Legs, Black Pigtails",
       "itemId": "hol256",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.35,
+        "low": 2,
+        "high": 2.55,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.37 / new ~£2.53",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Girl in snowflake pyjamas with pigtails.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:55:31.674Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:55:31.674Z"
     },
     {
       "id": "fig-mx9gqrl4-7ppz",
@@ -1920,18 +1970,23 @@
       },
       "name": "Child - Girl, Dark Green Holiday Sweater, Dark Red Short Legs, Dark Orange Hair",
       "itemId": "cty1821",
-      "theme": "Town",
-      "year": null,
+      "theme": "City",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.85,
+        "low": 1.6,
+        "high": 2.4,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.86 / new ~£2.43",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Girl in green holiday sweater with glasses.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:56:10.859Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:56:10.859Z"
     },
     {
       "id": "fig-mx9grul0-72cc",
@@ -1943,18 +1998,23 @@
       },
       "name": "Woman - Dark Blue Holiday Sweater, Dark Tan Legs, Dark Brown Hair with Bun, Red Scarf, Ice Skates",
       "itemId": "cty1824",
-      "theme": "Town",
-      "year": null,
+      "theme": "City",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.75,
+        "low": 1.5,
+        "high": 2.2,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.84 / new ~£2.21; ice skates not in photos",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Woman in navy holiday sweater with red scarf, holding a parcel. The ice skates aren't in the photos.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:57:19.661Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:57:19.661Z"
     },
     {
       "id": "fig-mx9gsyqm-un19",
@@ -1967,17 +2027,22 @@
       "name": "Girl - White Dress with Ruffled Collar, Red Short Legs, Dark Brown Hair with Pigtails",
       "itemId": "hol440",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.6,
+        "low": 2.2,
+        "high": 3.1,
+        "source": "Claude estimate: Brickset (BrickLink) used not known yet / new ~£3.07; used estimated a little below new",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Girl in white ruffled dress with glasses, with walkie-talkie/radio.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:57:51.927Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:57:51.927Z"
     },
     {
       "id": "fig-mx9gttgc-52j6",
@@ -1989,18 +2054,23 @@
       },
       "name": "Man - Dark Red Holiday Sweater, Sand Blue Legs, Reddish Brown Flat Cap, Dark Bluish Gray Snowshoes",
       "itemId": "cty1822",
-      "theme": "Town",
-      "year": null,
+      "theme": "City",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.75,
+        "low": 1.5,
+        "high": 2.1,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.93 / new ~£2.11; snowshoes not in photos",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Man in dark red holiday sweater and flat cap. The snowshoes aren't in the photos.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:58:33.538Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:58:33.538Z"
     },
     {
       "id": "fig-mx9gv173-drjx",
@@ -2013,17 +2083,22 @@
       "name": "Santa's Toys and Games Store Owner - Female, Tan Knit Argyle Sweater Vest, Dark Brown Legs, Dark Orange Hair with Bun, Glasses",
       "itemId": "hol291",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.35,
+        "low": 1.1,
+        "high": 1.9,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.36 / new ~£1.88",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Toy store owner with argyle vest and glasses.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:59:33.407Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:59:33.407Z"
     },
     {
       "id": "fig-mx9gw0hu-77v5",
@@ -2036,17 +2111,22 @@
       "name": "Child - Boy, Dark Azure Jacket and Short Legs, Red and Tan Ushanka Hat",
       "itemId": "hol288",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.4,
+        "low": 1.1,
+        "high": 1.9,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.66 / new ~£1.88; reduced — ushanka hat replaced by different hair",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Torso and legs match hol288, but it has blue hair instead of the red and tan ushanka hat, so it isn't the exact original.",
       "added": "2026-12-04",
       "idConfidence": "medium",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T21:00:15.605Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T21:00:15.605Z"
     },
     {
       "id": "fig-mx9gx0g6-43c9",
@@ -2059,17 +2139,22 @@
       "name": "Boy - Dark Turquoise Track Suit, Blue Medium Legs, Dark Blue Beanie, Dark Tan Hair",
       "itemId": "hol441",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.9,
+        "low": 1.6,
+        "high": 2.2,
+        "source": "Claude estimate: Brickset (BrickLink) used not known yet / new ~£2.21; used estimated a little below new",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Boy in teal track suit and navy beanie.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T21:01:03.127Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T21:01:03.127Z"
     },
     {
       "id": "fig-mx9gy0k4-v0oe",
@@ -2082,17 +2167,22 @@
       "name": "Holiday Shopper - Female, Bright Green Sweater with Bright Light Yellow Zigzag Lines, Dark Blue Legs, Dark Red Beanie with Black Hair",
       "itemId": "hol286",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.75,
+        "low": 1.5,
+        "high": 2,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.73 / new ~£1.99",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Holiday shopper in green zigzag sweater and dark red beanie.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T21:01:49.336Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T21:01:49.336Z"
     },
     {
       "id": "fig-mx9gyym1-n4tb",
@@ -2105,17 +2195,22 @@
       "name": "Man - Tan Knit Cable Sweater, Sand Blue Legs, Dark Brown Hair, Red Scarf",
       "itemId": "hol439",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2,
+        "low": 1.5,
+        "high": 2.75,
+        "source": "Claude estimate: Brickset/BrickLink price not known yet (new 2026 figure); priced like similar 2026 holiday figures (~£2.21 new)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude against the catalogue picture. Man in tan cable-knit sweater with red scarf. Price confidence is low until it has a sales history.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T21:02:46.019Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T21:02:46.019Z"
     }
   ]
 }
