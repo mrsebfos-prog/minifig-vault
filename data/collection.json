@@ -977,6 +977,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:05:17.664Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9eye4b-g2fr",
+      "photo": "photos/fig-mx9eye4b-g2fr-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9eye4b-g2fr-front.jpg",
+        "side": "photos/fig-mx9eye4b-g2fr-side.jpg",
+        "back": "photos/fig-mx9eye4b-g2fr-back.jpg"
+      },
+      "name": "Bogeyman, Series 27 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col456",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
