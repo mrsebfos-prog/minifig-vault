@@ -1748,6 +1748,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:49:23.551Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9git68-z53t",
+      "photo": "photos/fig-mx9git68-z53t-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9git68-z53t-front.jpg",
+        "side": "photos/fig-mx9git68-z53t-side.jpg",
+        "back": "photos/fig-mx9git68-z53t-back.jpg"
+      },
+      "name": "Gingy, Shrek (Minifigure Only without Stand and Accessories)",
+      "itemId": "colshr03",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 3,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
