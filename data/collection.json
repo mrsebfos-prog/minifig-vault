@@ -518,6 +518,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:47:54.846Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9ec6ru-dfo9",
+      "photo": "photos/fig-mx9ec6ru-dfo9-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9ec6ru-dfo9-front.jpg",
+        "side": "photos/fig-mx9ec6ru-dfo9-side.jpg",
+        "back": "photos/fig-mx9ec6ru-dfo9-back.jpg"
+      },
+      "name": "Pug Costume Guy, Series 21 (Minifigure Only without Stand and Accessories)",
+      "itemId": "col378",
+      "theme": "Collectible Minifigures",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
