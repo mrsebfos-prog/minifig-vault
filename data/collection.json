@@ -264,17 +264,22 @@
       "name": "Ewok - Holiday Outfit",
       "itemId": "sw1298",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2023,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.5,
+        "low": 3,
+        "high": 4,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.70 / new ~£4.40",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: white Ewok in green holiday hood with Christmas-tree print (set 75366 advent calendar).",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:37:48.801Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:37:48.801Z"
     },
     {
       "id": "fig-mx9dzae6-rvr7",
@@ -287,17 +292,22 @@
       "name": "Astromech Droid, R3-T2",
       "itemId": "sw0895",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2018,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.5,
+        "low": 3,
+        "high": 4.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.50 / new ~£6.51",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: red dome astromech (set 75198).",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:38:42.656Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:38:42.656Z"
     },
     {
       "id": "fig-mx9e0f7r-uxt2",
@@ -310,17 +320,22 @@
       "name": "Astromech Droid, R4-P17 - Silver Band Around Dome, Dark Bluish Gray Rectangles",
       "itemId": "sw1221",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.4,
+        "low": 2,
+        "high": 2.9,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.39 / new ~£2.94",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: dark red dome with silver band (set 75333).",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:39:37.864Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:39:37.864Z"
     },
     {
       "id": "fig-mx9e1qj7-z3ix",
@@ -333,17 +348,22 @@
       "name": "Astromech Droid, R2-D2 - Flat Silver Head, Lavender Dots and Small Receptor",
       "itemId": "sw0527a",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2016,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.75,
+        "low": 1.5,
+        "high": 2.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.78 / new ~£3.14; very common (14 sets)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: flat silver dome, lavender dot, small receptor. You have two R2-D2 entries — if they are the same droid photographed twice, delete one.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:40:38.209Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:40:38.209Z"
     },
     {
       "id": "fig-mx9e34zb-ff3m",
@@ -356,17 +376,22 @@
       "name": "Astromech Droid, R2-D2 - Flat Silver Head, Lavender Dots and Small Receptor",
       "itemId": "sw0527a",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2016,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.75,
+        "low": 1.5,
+        "high": 2.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.78 / new ~£3.14; very common (14 sets)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: flat silver dome, lavender dot, small receptor. You have two R2-D2 entries — if they are the same droid photographed twice, delete one.",
       "added": "2026-12-04",
-      "idConfidence": "medium",
+      "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:41:43.247Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:41:43.247Z"
     },
     {
       "id": "fig-mx9e4btr-fglt",
@@ -379,17 +404,22 @@
       "name": "Clone Jet Trooper, 501st Legion (Phase 2) - Nougat Head",
       "itemId": "sw1093",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2020,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.5,
+        "low": 3,
+        "high": 4.5,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£4.54 / new ~£5.79; reduced — jetpack not in photos",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: 501st jet trooper helmet with red markings, blue arms (set 75280). The jetpack isn't in the photos — if it's missing, change condition to \"Used – incomplete\"; if you have it, the value is nearer £4.50.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:42:41.901Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:42:41.901Z"
     },
     {
       "id": "fig-mx9e57b1-yh5h",
@@ -402,17 +432,22 @@
       "name": "Clone Trooper (Phase 2) - Nougat Head",
       "itemId": "sw1319",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.75,
+        "low": 2.4,
+        "high": 3.1,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.86 / new ~£3.09; light scuffs",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: plain Phase 2 clone, nougat head (sets 75372, 912409). Light scuffs on torso.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:43:20.606Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:43:20.606Z"
     },
     {
       "id": "fig-mx9e6v7y-4s16",
@@ -425,17 +460,22 @@
       "name": "Battle Droid - Tan, Angled Arm and Straight Arm",
       "itemId": "sw0001c",
       "theme": "Star Wars",
-      "year": null,
+      "year": 2007,
       "condition": "used-complete",
       "quantity": 2,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 1.15,
+        "low": 0.9,
+        "high": 1.45,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£1.15 / new ~£1.44; very common (35 sets)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos: tan battle droid, one angled and one straight arm.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T19:44:52.741Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T19:44:52.741Z"
     },
     {
       "id": "fig-mx9e80uw-1i98",
