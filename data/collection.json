@@ -2070,6 +2070,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T21:01:03.127Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9gy0k4-v0oe",
+      "photo": "photos/fig-mx9gy0k4-v0oe-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9gy0k4-v0oe-front.jpg",
+        "side": "photos/fig-mx9gy0k4-v0oe-side.jpg",
+        "back": "photos/fig-mx9gy0k4-v0oe-back.jpg"
+      },
+      "name": "Holiday Shopper - Female, Bright Green Sweater with Bright Light Yellow Zigzag Lines, Dark Blue Legs, Dark Red Beanie with Black Hair",
+      "itemId": "hol286",
+      "theme": "Holiday & Event",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
