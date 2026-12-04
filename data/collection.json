@@ -298,6 +298,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T19:38:42.656Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9e0f7r-uxt2",
+      "photo": "photos/fig-mx9e0f7r-uxt2-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9e0f7r-uxt2-front.jpg",
+        "side": "photos/fig-mx9e0f7r-uxt2-side.jpg",
+        "back": "photos/fig-mx9e0f7r-uxt2-back.jpg"
+      },
+      "name": "Astromech Droid, R4-P17 - Silver Band Around Dome, Dark Bluish Gray Rectangles",
+      "itemId": "sw1221",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
