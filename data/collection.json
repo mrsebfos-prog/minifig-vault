@@ -1632,6 +1632,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T20:35:04.095Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mx9g18tp-flap",
+      "photo": "photos/fig-mx9g18tp-flap-front.jpg",
+      "photos": {
+        "front": "photos/fig-mx9g18tp-flap-front.jpg",
+        "side": "photos/fig-mx9g18tp-flap-side.jpg",
+        "back": "photos/fig-mx9g18tp-flap-back.jpg"
+      },
+      "name": "Mandalorian Fleet Commander - Helmet",
+      "itemId": "sw1347",
+      "theme": "Star Wars",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-04",
+      "idConfidence": "medium",
+      "idSource": "Brickognize"
     }
   ]
 }
