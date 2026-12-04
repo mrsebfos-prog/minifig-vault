@@ -1072,20 +1072,25 @@
         "side": "photos/fig-mx9f11fi-ccr0-side.jpg",
         "back": "photos/fig-mx9f11fi-ccr0-back.jpg"
       },
-      "name": "Boba Cup Fan, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Boba Cup Fan, Series 29",
       "itemId": "col477",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3.25,
+        "low": 3,
+        "high": 3.35,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.34 / new ~£3.33 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Boba Cup Fan, with boba accessories. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:08:07.016Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:08:07.016Z"
     },
     {
       "id": "fig-mx9f1zm9-rjo0",
@@ -1095,20 +1100,25 @@
         "side": "photos/fig-mx9f1zm9-rjo0-side.jpg",
         "back": "photos/fig-mx9f1zm9-rjo0-back.jpg"
       },
-      "name": "Tuba Player, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Tuba Player, Series 29",
       "itemId": "col480",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 3,
+        "low": 2.75,
+        "high": 3.55,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£3.00 / new ~£3.55 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Tuba Player, with tuba. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:08:58.729Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:08:58.729Z"
     },
     {
       "id": "fig-mx9f3cf8-brhu",
@@ -1118,20 +1128,25 @@
         "side": "photos/fig-mx9f3cf8-brhu-side.jpg",
         "back": "photos/fig-mx9f3cf8-brhu-back.jpg"
       },
-      "name": "Robot T. rex, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Robot T. rex, Series 29",
       "itemId": "col473",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.85,
+        "low": 2.5,
+        "high": 3.25,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.89 / new ~£3.27 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Series 29 Robot T. rex costume. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
       "idConfidence": "high",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:09:53.750Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:09:53.750Z"
     },
     {
       "id": "fig-mx9f4mav-4lc3",
@@ -1141,20 +1156,25 @@
         "side": "photos/fig-mx9f4mav-4lc3-side.jpg",
         "back": "photos/fig-mx9f4mav-4lc3-back.jpg"
       },
-      "name": "Unicorn Elf, Series 29 (Minifigure Only without Stand and Accessories)",
+      "name": "Unicorn Elf, Series 29",
       "itemId": "col484",
       "theme": "Collectible Minifigures",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 2.6,
+        "low": 2.25,
+        "high": 2.9,
+        "source": "Claude estimate: Brickset (BrickLink) used ~£2.67 / new ~£2.89 (figure-only prices)",
+        "date": "2026-12-04"
+      },
+      "notes": "ID checked by Claude from photos. Brickognize says Series 29 Unicorn Elf — the (blurry) photo shows a figure in a green gown with tiara and goblet, so please check the name; a sharper photo would help. Value is similar for most Series 29 figures. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
-      "idConfidence": "high",
+      "idConfidence": "low",
       "idSource": "Brickognize",
-      "valuationAttemptAt": "2026-12-04T20:10:59.938Z",
-      "valuationRequested": true
+      "valuationAttemptAt": "2026-12-04T20:10:59.938Z"
     },
     {
       "id": "fig-mx9f9h0f-20c6",
