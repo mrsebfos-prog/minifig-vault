@@ -20,8 +20,8 @@
         "amount": 2.8,
         "low": 2.25,
         "high": 3.35,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.34 / new ~£4.89; BrickRanker used $3.90 ≈ £2.93; reduced for print wear",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.35 / new ~£4.90; BrickRanker used $3.90 ≈ £2.93; reduced for print wear",
+        "date": "2026-12-06"
       },
       "notes": "ID confirmed by Claude from front/side/back photos (printed legs, black hands; sets 75256, 75266, 75279, 912174). Noticeable print wear on torso and legs, scuffed feet. Re-value with BrickLink sold data once the API is connected.",
       "added": "2026-12-01",
@@ -48,8 +48,8 @@
         "amount": 4.75,
         "low": 4,
         "high": 5.75,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£5.01 / new ~£6.44; slight wear",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£5.02 / new ~£6.45; slight wear",
+        "date": "2026-12-06"
       },
       "notes": "ID confirmed by Claude from photos: printed arms, stiff (starched) fabric cape — not sw1249, which has the spongy cape. Appears in 5 sets incl. 75368 Darth Vader Mech (2023). Feet and lower leg printing slightly scuffed. Re-value with BrickLink sold data once the API is connected.",
       "added": "2026-12-03",
@@ -77,7 +77,7 @@
         "low": 3.5,
         "high": 6,
         "source": "Claude revaluation 2026-12-04 (no Brickset data yet, estimate kept): Brick Owl from £6.77 (asking, likely new); BrickLink 19 lots for sale, no readable sold data; BAM figures retail ~£5 each (3 for ~£15); used, complete",
-        "date": "2026-12-04"
+        "date": "2026-12-06"
       },
       "notes": "ID confirmed by Claude from photos: 5-part Build-A-Minifigure (2026 Christmas BAM) — green Christmas-tree torso and legs with baubles and a woven heart, green pigtails, gold party hat, heart sunglasses face. Price confidence is low: new 2026 BAM with almost no resale history yet. Re-value with BrickLink sold data once the API is connected.",
       "added": "2026-12-04",
@@ -104,8 +104,8 @@
         "amount": 3.25,
         "low": 2.75,
         "high": 3.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.60 / new ~£4.88; light scuffs on legs",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.61 / new ~£4.89; light scuffs on legs",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: dual-moulded helmet with grey back panels (sets 75300, 75307). Some scuffing/dirt on legs.",
       "added": "2026-12-04",
@@ -132,8 +132,8 @@
         "amount": 2.7,
         "low": 2.4,
         "high": 3.2,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.83 / new ~£3.56; reduced for staining",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.83 / new ~£3.57; reduced for staining",
+        "date": "2026-12-06"
       },
       "notes": "Brickognize said Clone Trooper (sw1319) — wrong: photos show an Imperial Snowtrooper (dark tan hands, printed legs). Exact variant depends on the head under the helmet: reddish brown grimace = sw1179, female reddish brown smirk = sw1180, light nougat female angry smile = sw1178, cheek lines lopsided grin = sw1181; 2019 version = sw1009. All are worth about the same. Orange stain on helmet back and marks on torso back.",
       "added": "2026-12-04",
@@ -160,8 +160,8 @@
         "amount": 3.25,
         "low": 2.75,
         "high": 3.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.60 / new ~£4.65; arms slightly yellowed",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.60 / new ~£4.66; arms slightly yellowed",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: 501st Phase 2, white arms, nougat head (sets 75280, 912281). Arms slightly yellowed.",
       "added": "2026-12-04",
@@ -188,8 +188,8 @@
         "amount": 3.25,
         "low": 2.75,
         "high": 3.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.28 / new ~£5.58",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.29 / new ~£5.59",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: spiked head, crossed bandoliers, printed legs (sets 75081, 75173, 75198). Good condition.",
       "added": "2026-12-04",
@@ -216,8 +216,8 @@
         "amount": 3,
         "low": 2.5,
         "high": 3.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.21 / new ~£5.77; reduced for dust and wear",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.22 / new ~£5.78; reduced for dust and wear",
+        "date": "2026-12-06"
       },
       "notes": "Brickognize said Poe Dameron Holiday Sweater (sw1117) — wrong: photos show a First Order TIE Fighter Pilot (black helmet with breathing hose, yellow head). Probably sw0902 (three white lines on helmet, 2018) or sw0672 (two white lines, 2015) — both worth about the same. Not sw0860 (red helmet stripes, worth more). Dusty.",
       "added": "2026-12-04",
@@ -244,8 +244,8 @@
         "amount": 4.5,
         "low": 3.75,
         "high": 5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£4.54 / new ~£6.95",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£4.55 / new ~£6.96",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: tattered shirt with bandolier, short legs (sets 75198, 75220, 75271, 75290). Good condition.",
       "added": "2026-12-04",
@@ -272,8 +272,8 @@
         "amount": 3.5,
         "low": 3,
         "high": 4,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.70 / new ~£4.40",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.71 / new ~£4.41",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: white Ewok in green holiday hood with Christmas-tree print (set 75366 advent calendar).",
       "added": "2026-12-04",
@@ -300,8 +300,8 @@
         "amount": 3.5,
         "low": 3,
         "high": 4.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.50 / new ~£6.51",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.51 / new ~£6.52",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: red dome astromech (set 75198).",
       "added": "2026-12-04",
@@ -328,8 +328,8 @@
         "amount": 2.4,
         "low": 2,
         "high": 2.9,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.39 / new ~£2.94",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.39 / new ~£2.95",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: dark red dome with silver band (set 75333).",
       "added": "2026-12-04",
@@ -356,8 +356,8 @@
         "amount": 1.75,
         "low": 1.5,
         "high": 2.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.78 / new ~£3.14; very common (14 sets)",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.78 / new ~£3.14; very common (14 sets)",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: flat silver dome, lavender dot, small receptor. You have two R2-D2 entries — if they are the same droid photographed twice, delete one.",
       "added": "2026-12-04",
@@ -384,8 +384,8 @@
         "amount": 1.75,
         "low": 1.5,
         "high": 2.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.78 / new ~£3.14; very common (14 sets)",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.78 / new ~£3.14; very common (14 sets)",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: flat silver dome, lavender dot, small receptor. You have two R2-D2 entries — if they are the same droid photographed twice, delete one.",
       "added": "2026-12-04",
@@ -412,8 +412,8 @@
         "amount": 3.5,
         "low": 3,
         "high": 4.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£4.54 / new ~£5.79; reduced — jetpack not in photos",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£4.55 / new ~£5.81; reduced — jetpack not in photos",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: 501st jet trooper helmet with red markings, blue arms (set 75280). The jetpack isn't in the photos — if it's missing, change condition to \"Used – incomplete\"; if you have it, the value is nearer £4.50.",
       "added": "2026-12-04",
@@ -440,8 +440,8 @@
         "amount": 2.75,
         "low": 2.4,
         "high": 3.1,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.86 / new ~£3.09; light scuffs",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.86 / new ~£3.10; light scuffs",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: plain Phase 2 clone, nougat head (sets 75372, 912409). Light scuffs on torso.",
       "added": "2026-12-04",
@@ -468,8 +468,8 @@
         "amount": 1.15,
         "low": 0.9,
         "high": 1.45,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.15 / new ~£1.44; very common (35 sets)",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.16 / new ~£1.44; very common (35 sets)",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: tan battle droid, one angled and one straight arm.",
       "added": "2026-12-04",
@@ -496,8 +496,8 @@
         "amount": 3.5,
         "low": 3,
         "high": 4.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.99 / new ~£7.06; slightly reduced as only the potion is shown (the original came with more accessories)",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£4.00 / new ~£7.08; slightly reduced as only the potion is shown (the original came with more accessories)",
+        "date": "2026-12-06"
       },
       "notes": "Brickognize found no match. Identified by Claude from photos: lime face with one tooth, black floppy hat, patched shawl, sloped skirt with frog and sack in the apron pocket, green potion — matches the Series 14 Monsters Wacky Witch (a later Halloween version, hol173, has a dark orange hat). Not 100% confirmed from a catalogue picture.",
       "added": "2026-12-04",
@@ -524,8 +524,8 @@
         "amount": 3.5,
         "low": 2.75,
         "high": 4.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.19 / new ~£4.59",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.20 / new ~£4.60",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Shrek series Merlin, with magic-effect accessories. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -552,8 +552,8 @@
         "amount": 3.25,
         "low": 2.75,
         "high": 4.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.19 / new ~£5.62",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.20 / new ~£5.63",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 21 Pug Costume Guy. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -580,8 +580,8 @@
         "amount": 5.75,
         "low": 5,
         "high": 6.75,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£5.64 / new ~£6.72",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£5.65 / new ~£6.73",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Mysterious Ronin, with gold swords. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -608,8 +608,8 @@
         "amount": 5.75,
         "low": 5,
         "high": 6.9,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£5.88 / new ~£6.92",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£5.89 / new ~£6.93",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Bionicle Cosplayer (Toa Tahu), with fire sword. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -636,8 +636,8 @@
         "amount": 4,
         "low": 3.5,
         "high": 5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.98 / new ~£6.26",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.99 / new ~£6.28",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Disney 100 collectible series Baymax, with red stand. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -664,8 +664,8 @@
         "amount": 2.5,
         "low": 2.25,
         "high": 3.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.49 / new ~£3.23",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.49 / new ~£3.23",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 26 Flying Saucer Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -692,8 +692,8 @@
         "amount": 3,
         "low": 2.5,
         "high": 4,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.89 / new ~£4.40",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.90 / new ~£4.41",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 25 Film Noir Detective, with magnifying glass and red tommy gun. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -720,8 +720,8 @@
         "amount": 2.75,
         "low": 2.4,
         "high": 3.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.62 / new ~£3.66",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.63 / new ~£3.67",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Disney 100 collectible series Tiana. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -748,8 +748,8 @@
         "amount": 2.5,
         "low": 2.25,
         "high": 3.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.40 / new ~£3.84",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.40 / new ~£3.85",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Spider-Verse collectible series Web-Slinger, with lasso. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -776,8 +776,8 @@
         "amount": 3,
         "low": 2.6,
         "high": 4.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.97 / new ~£4.50",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.98 / new ~£4.51",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Shrek series Thelonious, with gold club. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -804,8 +804,8 @@
         "amount": 2.75,
         "low": 2.25,
         "high": 3.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used not known / new ~£3.51",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used not known / new ~£3.52",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Shrek series Pinocchio. Too new for used sales data; priced at ~80% of new. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -832,8 +832,8 @@
         "amount": 3.5,
         "low": 3,
         "high": 4.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used not known / new ~£4.49",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used not known / new ~£4.50",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Shrek series Shrek, with book and accessory. Too new for used sales data; priced at ~80% of new. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -860,8 +860,8 @@
         "amount": 2.6,
         "low": 2.25,
         "high": 2.9,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.62 / new ~£2.87",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.63 / new ~£2.87",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Trash Monster. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -888,8 +888,8 @@
         "amount": 1.65,
         "low": 1.4,
         "high": 2.15,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.64 / new ~£2.15",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.64 / new ~£2.16",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 19 Video Game Champ, light wear. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -916,8 +916,8 @@
         "amount": 3,
         "low": 2.5,
         "high": 3.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.92 / new ~£3.52",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.93 / new ~£3.53",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Monster Hunter, with gold claw weapon. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -944,8 +944,8 @@
         "amount": 2.25,
         "low": 2,
         "high": 2.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.58 / new ~£2.05",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.59 / new ~£2.06",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Chocolatier, with piping bag. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -972,8 +972,8 @@
         "amount": 2.5,
         "low": 2.25,
         "high": 3.45,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.54 / new ~£3.45",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.54 / new ~£3.46",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Dolphin Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1000,8 +1000,8 @@
         "amount": 2.75,
         "low": 2.4,
         "high": 3.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.69 / new ~£3.48",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.70 / new ~£3.49",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Shrek series Big Bad Wolf in nightgown. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1028,8 +1028,8 @@
         "amount": 3,
         "low": 2.75,
         "high": 3.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.14 / new ~£2.99",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.14 / new ~£3.00",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 27 Bogeyman, with book. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1056,8 +1056,8 @@
         "amount": 2.5,
         "low": 2.25,
         "high": 3.1,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.47 / new ~£3.12",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.48 / new ~£3.13",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Bunny Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1084,8 +1084,8 @@
         "amount": 3.25,
         "low": 3,
         "high": 3.35,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.34 / new ~£3.33",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.34 / new ~£3.33",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Boba Cup Fan, with boba accessories. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1112,8 +1112,8 @@
         "amount": 3,
         "low": 2.75,
         "high": 3.55,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.00 / new ~£3.55",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.01 / new ~£3.56",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Tuba Player, with tuba. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1140,8 +1140,8 @@
         "amount": 2.85,
         "low": 2.5,
         "high": 3.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.89 / new ~£3.27",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.90 / new ~£3.28",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Robot T. rex costume. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1168,8 +1168,8 @@
         "amount": 2.6,
         "low": 2.25,
         "high": 2.9,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.67 / new ~£2.89",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.68 / new ~£2.90",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Brickognize says Series 29 Unicorn Elf — the (blurry) photo shows a figure in a green gown with tiara and goblet, so please check the name; a sharper photo would help. Value is similar for most Series 29 figures. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1196,8 +1196,8 @@
         "amount": 2,
         "low": 0.8,
         "high": 2.45,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£0.77 / new ~£2.43",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£0.77 / new ~£2.43",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Marine Biologist, with goggles, flippers and slate. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1224,8 +1224,8 @@
         "amount": 2.3,
         "low": 2,
         "high": 2.8,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.31 / new ~£2.79",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.32 / new ~£2.80",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Cute Witch, with star wand. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1252,8 +1252,8 @@
         "amount": 4.5,
         "low": 4,
         "high": 4.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£4.61 / new ~£4.46",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£4.62 / new ~£4.47",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Shrek series Lord Farquaad, with cape. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1280,8 +1280,8 @@
         "amount": 3,
         "low": 2.75,
         "high": 3.7,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.91 / new ~£3.71",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.92 / new ~£3.72",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Lion Costume Fan, with tail and accessory. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1308,8 +1308,8 @@
         "amount": 2.3,
         "low": 2,
         "high": 2.65,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.31 / new ~£2.66",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.32 / new ~£2.66",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 29 Soccer Goalkeeper. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1336,8 +1336,8 @@
         "amount": 3.25,
         "low": 3,
         "high": 3.4,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.23 / new ~£3.37",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.23 / new ~£3.38",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Peacock Costume Fan, with tail fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1364,8 +1364,8 @@
         "amount": 2.6,
         "low": 2.25,
         "high": 3.1,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.63 / new ~£3.13",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.63 / new ~£3.13",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Goldfish Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1392,8 +1392,8 @@
         "amount": 2.65,
         "low": 2.4,
         "high": 3.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.65 / new ~£3.64",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.66 / new ~£3.64",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Parrot Costume Fan, with tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1420,8 +1420,8 @@
         "amount": 2.9,
         "low": 2.5,
         "high": 3.45,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.90 / new ~£3.44",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.90 / new ~£3.45",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Koala Costume Fan, with leaves and accessory. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1448,8 +1448,8 @@
         "amount": 2.8,
         "low": 2.5,
         "high": 4,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.82 / new ~£4.00",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.83 / new ~£4.00",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Frog Costume Fan. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1476,8 +1476,8 @@
         "amount": 2.5,
         "low": 2.25,
         "high": 3.35,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.49 / new ~£3.34",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.49 / new ~£3.35",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Cat Costume Fan, with tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1504,8 +1504,8 @@
         "amount": 2.7,
         "low": 2.4,
         "high": 3.3,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.67 / new ~£3.32",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.68 / new ~£3.33",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Dalmatian Costume Fan, with flying disc and tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1532,8 +1532,8 @@
         "amount": 2.75,
         "low": 2.5,
         "high": 3.55,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.71 / new ~£3.57",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.71 / new ~£3.57",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Crocodile Costume Fan, with swim ring. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1560,8 +1560,8 @@
         "amount": 2.25,
         "low": 2,
         "high": 3.45,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.06 / new ~£3.45",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.06 / new ~£3.46",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Series 28 Monkey Costume Fan, with banana and tail. BrickLink ID is the figure-only listing.",
       "added": "2026-12-04",
@@ -1588,8 +1588,8 @@
         "amount": 3.75,
         "low": 3.25,
         "high": 4.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£4.26 / new ~£3.40",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£4.27 / new ~£3.41",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: hooded white Ghost Lady Build-A-Minifigure — dress and hood match hol398. The skull face and white guitar may be swapped-in parts (BAM figures are mix-and-match).",
       "added": "2026-12-04",
@@ -1616,8 +1616,8 @@
         "amount": 3.25,
         "low": 2.75,
         "high": 3.75,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£3.22 / new ~£5.43; with two blasters",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£3.23 / new ~£5.44; with two blasters",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos. Silver beskar Din Djarin with jet pack. Several near-identical versions exist (sw1166 plain head, sw1212 printed head, sw1258 helmet with top lines, sw1519 dark knee pads) — all worth about the same.",
       "added": "2026-12-04",
@@ -1644,8 +1644,8 @@
         "amount": 4.5,
         "low": 4,
         "high": 4.8,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£4.69 / new ~£4.79",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£4.70 / new ~£4.80",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude from photos: blue Mandalorian armour with silver-faced helmet, with blaster rifle and jet pack.",
       "added": "2026-12-04",
@@ -1672,8 +1672,8 @@
         "amount": 5.5,
         "low": 4.5,
         "high": 7.5,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£7.55 / new ~£18.85; reduced as the epaulettes are not in the photos",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£7.57 / new ~£18.89; reduced as the epaulettes are not in the photos",
+        "date": "2026-12-06"
       },
       "notes": "Brickognize said pi002 (plain pirate hat, 2001) — but this hat has the skull and crossbones, so it is the 1989 Captain Red Beard (pi055), which came with brown shoulder epaulettes. If you have the epaulettes, the value is nearer £7.50.",
       "added": "2026-12-04",
@@ -1701,7 +1701,7 @@
         "low": 3,
         "high": 5.5,
         "source": "Claude revaluation 2026-12-04 (no Brickset data yet, estimate kept): new 2026 Build-A-Minifigure, no resale data on Brickset yet; BAM figures retail about £5 each (3 for ~£15)",
-        "date": "2026-12-04"
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Pink reindeer costume Build-A-Minifigure, with mug. Price confidence is low until it has a sales history.",
       "added": "2026-12-04",
@@ -1729,7 +1729,7 @@
         "low": 3,
         "high": 5.5,
         "source": "Claude revaluation 2026-12-04 (no Brickset data yet, estimate kept): new 2026 Build-A-Minifigure, no resale data on Brickset yet; BAM figures retail about £5 each (3 for ~£15)",
-        "date": "2026-12-04"
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Pearl gold Mrs. Claus Build-A-Minifigure. Price confidence is low until it has a sales history.",
       "added": "2026-12-04",
@@ -1756,8 +1756,8 @@
         "amount": 2.55,
         "low": 2.25,
         "high": 2.95,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.55 / new ~£2.97",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.56 / new ~£2.98",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Santa with fur-lined jacket and black boots. You have 3 — the value shown is per figure.",
       "added": "2026-12-04",
@@ -1784,8 +1784,8 @@
         "amount": 2.3,
         "low": 2,
         "high": 3,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.28 / new ~£4.63; figure-only prices",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.29 / new ~£4.64; figure-only prices",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Shrek series Gingy, with lollipop. You have 3 — the value shown is per figure.",
       "added": "2026-12-04",
@@ -1812,8 +1812,8 @@
         "amount": 3.5,
         "low": 3,
         "high": 4.25,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used not known / new ~£4.26; used estimated a little below new",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used not known / new ~£4.27; used estimated a little below new",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Santa in green shirt with suspenders, with vacuum/tool accessory.",
       "added": "2026-12-04",
@@ -1840,8 +1840,8 @@
         "amount": 1.3,
         "low": 1.1,
         "high": 1.8,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.30 / new ~£1.81",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.30 / new ~£1.82",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Music store owner, red shirt and tie.",
       "added": "2026-12-04",
@@ -1868,8 +1868,8 @@
         "amount": 1.3,
         "low": 1.1,
         "high": 2.6,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.31 / new ~£2.64",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.31 / new ~£2.64",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Mom with lavender jacket and coiled black hair.",
       "added": "2026-12-04",
@@ -1896,8 +1896,8 @@
         "amount": 2,
         "low": 1.5,
         "high": 2.9,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.88 / new ~£3.39; reduced — your baby looks different from the catalogue one",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.89 / new ~£3.40; reduced — your baby looks different from the catalogue one",
+        "date": "2026-12-06"
       },
       "notes": "Brickognize says cty1823 (baby in a dark green holiday sweater), but the photo shows a baby with a silver/sparkly top and dark grey legs, so it may be a different baby figure. Please check — a closer photo would help.",
       "added": "2026-12-04",
@@ -1924,8 +1924,8 @@
         "amount": 1.9,
         "low": 1.6,
         "high": 2.2,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used not known / new ~£2.21; used estimated a little below new",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used not known / new ~£2.22; used estimated a little below new",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Grandma in dark green open jacket, with glasses and a tray.",
       "added": "2026-12-04",
@@ -1952,8 +1952,8 @@
         "amount": 2.35,
         "low": 2,
         "high": 2.55,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£2.37 / new ~£2.53",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£2.38 / new ~£2.53",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Girl in snowflake pyjamas with pigtails.",
       "added": "2026-12-04",
@@ -1980,8 +1980,8 @@
         "amount": 1.85,
         "low": 1.6,
         "high": 2.4,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.86 / new ~£2.43",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.86 / new ~£2.43",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Girl in green holiday sweater with glasses.",
       "added": "2026-12-04",
@@ -2008,8 +2008,8 @@
         "amount": 1.75,
         "low": 1.5,
         "high": 2.2,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.84 / new ~£2.21; ice skates not in photos",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.85 / new ~£2.22; ice skates not in photos",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Woman in navy holiday sweater with red scarf, holding a parcel. The ice skates aren't in the photos.",
       "added": "2026-12-04",
@@ -2036,8 +2036,8 @@
         "amount": 2.6,
         "low": 2.2,
         "high": 3.1,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used not known / new ~£3.07; used estimated a little below new",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used not known / new ~£3.07; used estimated a little below new",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Girl in white ruffled dress with glasses, with walkie-talkie/radio.",
       "added": "2026-12-04",
@@ -2064,8 +2064,8 @@
         "amount": 1.75,
         "low": 1.5,
         "high": 2.1,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.93 / new ~£2.11; snowshoes not in photos",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.93 / new ~£2.12; snowshoes not in photos",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Man in dark red holiday sweater and flat cap. The snowshoes aren't in the photos.",
       "added": "2026-12-04",
@@ -2092,8 +2092,8 @@
         "amount": 1.35,
         "low": 1.1,
         "high": 1.9,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.36 / new ~£1.88",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.36 / new ~£1.89",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Toy store owner with argyle vest and glasses.",
       "added": "2026-12-04",
@@ -2120,8 +2120,8 @@
         "amount": 1.4,
         "low": 1.1,
         "high": 1.9,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.66 / new ~£1.88; reduced — ushanka hat replaced by different hair",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.66 / new ~£1.88; reduced — ushanka hat replaced by different hair",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Torso and legs match hol288, but it has blue hair instead of the red and tan ushanka hat, so it isn't the exact original.",
       "added": "2026-12-04",
@@ -2148,8 +2148,8 @@
         "amount": 1.9,
         "low": 1.6,
         "high": 2.2,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used not known / new ~£2.21; used estimated a little below new",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used not known / new ~£2.22; used estimated a little below new",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Boy in teal track suit and navy beanie.",
       "added": "2026-12-04",
@@ -2176,8 +2176,8 @@
         "amount": 1.75,
         "low": 1.5,
         "high": 2,
-        "source": "Claude revaluation 2026-12-04: Brickset (BrickLink) used ~£1.73 / new ~£1.99",
-        "date": "2026-12-04"
+        "source": "Claude revaluation 2026-12-06: Brickset (BrickLink) used ~£1.73 / new ~£1.99",
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Holiday shopper in green zigzag sweater and dark red beanie.",
       "added": "2026-12-04",
@@ -2205,7 +2205,7 @@
         "low": 1.5,
         "high": 2.75,
         "source": "Claude revaluation 2026-12-04 (no Brickset data yet, estimate kept): Brickset/BrickLink price not known yet (new 2026 figure); priced like similar 2026 holiday figures (~£2.21 new)",
-        "date": "2026-12-04"
+        "date": "2026-12-06"
       },
       "notes": "ID checked by Claude against the catalogue picture. Man in tan cable-knit sweater with red scarf. Price confidence is low until it has a sales history.",
       "added": "2026-12-04",
