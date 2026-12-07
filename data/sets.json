@@ -494,6 +494,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpk8y9-gkn6",
+      "photo": "photos/set-mxdpk8y9-gkn6-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpk8y9-gkn6-front.jpg"
+      },
+      "name": "Visa Cash App RB VCARB 01",
+      "itemId": "77246-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
