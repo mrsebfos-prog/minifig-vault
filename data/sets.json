@@ -1,4 +1,26 @@
 {
   "currency": "GBP",
-  "sets": []
+  "sets": [
+    {
+      "id": "set-mxdm2c2z-rt9c",
+      "photo": "photos/set-mxdm2c2z-rt9c-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdm2c2z-rt9c-front.jpg",
+        "side": "photos/set-mxdm2c2z-rt9c-side.jpg"
+      },
+      "name": "Santa's Holiday Sleigh Adventure",
+      "itemId": "40866-1",
+      "theme": "Holiday & Event",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
+    }
+  ]
 }
