@@ -270,6 +270,7 @@ const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.inc
   });
   await sleep(60);
   const hq = (sel) => home.window.document.querySelector(sel);
+  check(!hq('#grandTotal').hidden && hq('#grandAmount').textContent === '£46.00', 'Grand total (minifigs + sets) shown above the picture');
   check(hq('#teaser').textContent === '2 minifigs · £6.00' && hq('#enterBtn').getAttribute('href') === 'collection.html', 'Front page starts on Minifigs');
   hq('.kind-switch [data-kind="sets"]').click();
   check(hq('#kindWord').textContent === 'Set' && hq('#teaser').textContent === '1 set · £40.00', 'Switching to Sets changes the title and totals');

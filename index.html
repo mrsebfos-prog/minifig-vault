@@ -71,6 +71,17 @@
       padding: 6px 16px; border-radius: 999px;
     }
     .teaser:empty { visibility: hidden; }
+    /* Grand total (minifigs + sets), just above the picture. */
+    .grand {
+      margin: 0; padding: 8px 20px 10px;
+      background: var(--yellow); color: var(--black);
+      border: 4px solid var(--black); border-radius: 14px;
+      box-shadow: 0 6px 0 var(--black);
+      display: flex; flex-direction: column; align-items: center; line-height: 1.1;
+    }
+    .grand[hidden] { display: none; }
+    .grand .label { font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    .grand .amount { font: 400 clamp(28px, 8vw, 40px)/1.05 "Titan One", "Nunito", sans-serif; }
 
     /* Enter: a chunky yellow brick with studs on top. */
     .brick-btn {
@@ -126,6 +137,11 @@
   <main>
     <h1 class="title"><span class="my">My</span><span id="kindWord">Minifigure</span><span>Collection</span></h1>
 
+    <p id="grandTotal" class="grand" hidden>
+      <span class="label">Total value · minifigs + sets</span>
+      <span id="grandAmount" class="amount"></span>
+    </p>
+
     <div class="frame">
       <img id="heroImg" alt="" hidden>
       <!-- Default picture until a site image is uploaded in Settings: a plain 2×2 brick. -->
@@ -166,16 +182,17 @@
       const loaded = {};
       let kind = 'figs';
       try { if (localStorage.getItem(KIND_KEY) === 'sets') kind = 'sets'; } catch (e) { /* private mode */ }
+      const qty = (f) => Math.max(1, Number(f.quantity) || 1);
+      const sumValue = (items) => items.reduce((a, f) => a + ((f.value && typeof f.value.amount === 'number') ? f.value.amount * qty(f) : 0), 0);
+      const gbp = (n, cur) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: cur || 'GBP' }).format(n);
       function showTeaser() {
         const k = KINDS[kind];
         const d = loaded[kind];
         const items = d && Array.isArray(k.list(d)) ? k.list(d) : null;
         const el = document.getElementById('teaser');
         if (!items) { el.textContent = d === null ? 'A collection in the making' : ''; return; }
-        const qty = (f) => Math.max(1, Number(f.quantity) || 1);
         const count = items.reduce((a, f) => a + qty(f), 0);
-        const total = items.reduce((a, f) => a + ((f.value && typeof f.value.amount === 'number') ? f.value.amount * qty(f) : 0), 0);
-        const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: d.currency || 'GBP' }).format(total);
+        const money = gbp(sumValue(items), d.currency);
         el.textContent = count ? `${count} ${count === 1 ? k.one : k.many} · ${money}` : 'A collection in the making';
       }
       function setKind(next) {
@@ -195,6 +212,16 @@
       loaded.figs = col;
       loaded.sets = sets;
       showTeaser();
+
+      // Grand total of everything: minifigs + sets.
+      const lists = [];
+      if (col && Array.isArray(col.figures)) lists.push(col.figures);
+      if (sets && Array.isArray(sets.sets)) lists.push(sets.sets);
+      if (lists.length) {
+        const grand = lists.reduce((a, l) => a + sumValue(l), 0);
+        document.getElementById('grandAmount').textContent = gbp(grand, (col && col.currency) || 'GBP');
+        document.getElementById('grandTotal').hidden = false;
+      }
 
       // Custom app icon (chosen in Settings): bypass the browser cache so "Add to Home Screen" gets the new one.
       if (site && site.iconUpdated) {
