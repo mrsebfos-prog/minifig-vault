@@ -26,6 +26,27 @@
       "added": "2026-12-07",
       "idConfidence": "high",
       "idSource": "Brickognize"
+    },
+    {
+      "id": "set-mxdp0spy-audw",
+      "photo": "photos/set-mxdp0spy-audw-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp0spy-audw-front.jpg",
+        "side": "photos/set-mxdp0spy-audw-side.jpg"
+      },
+      "name": "Lightning McQueen",
+      "itemId": "77255-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
