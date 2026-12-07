@@ -97,6 +97,26 @@
       "notes": "",
       "added": "2026-12-07",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdp6v9a-coey",
+      "photo": "photos/set-mxdp6v9a-coey-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp6v9a-coey-front.jpg"
+      },
+      "name": "Time Machine from Back to the Future",
+      "itemId": "77256-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
