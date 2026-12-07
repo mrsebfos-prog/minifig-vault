@@ -275,6 +275,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpfny6-xo2s",
+      "photo": "photos/set-mxdpfny6-xo2s-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpfny6-xo2s-front.jpg"
+      },
+      "name": "Koenigsegg Jesko Absolut Gray Hypercar",
+      "itemId": "42173-1",
+      "theme": "Technic",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
