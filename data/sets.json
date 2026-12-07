@@ -939,16 +939,21 @@
       "name": "Chevrolet Corvette ZR1",
       "itemId": "42093-1",
       "theme": "Technic",
-      "year": null,
+      "year": 2019,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 11,
+        "low": 9,
+        "high": 15,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£11, new ~£30. Retired Jul 2021. RRP £39.99."
+      },
+      "notes": "ID checked by Claude: orange Technic Corvette ZR1 (579 pcs). The bonnet sticker looks like it is lifting.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdq9g1l-evzu",
@@ -959,16 +964,21 @@
       "name": "Mobile Crane",
       "itemId": "42108-1",
       "theme": "Technic",
-      "year": null,
+      "year": 2020,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 68,
+        "low": 58,
+        "high": 80,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£68, new ~£140. Retired Dec 2021. RRP £89.99."
+      },
+      "notes": "ID checked by Claude: yellow Technic Mobile Crane (1,292 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
