@@ -175,6 +175,26 @@
       "notes": "",
       "added": "2026-12-07",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdp85b0-jdwr",
+      "photo": "photos/set-mxdp85b0-jdwr-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp85b0-jdwr-front.jpg"
+      },
+      "name": "Porsche 911 GT3 RS",
+      "itemId": "77239-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
