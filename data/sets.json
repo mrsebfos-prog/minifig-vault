@@ -594,6 +594,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpm59s-x1es",
+      "photo": "photos/set-mxdpm59s-x1es-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpm59s-x1es-front.jpg"
+      },
+      "name": "Ferrari SF-24",
+      "itemId": "77242-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
