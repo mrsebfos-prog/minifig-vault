@@ -434,6 +434,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpj8yq-u12u",
+      "photo": "photos/set-mxdpj8yq-u12u-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpj8yq-u12u-front.jpg"
+      },
+      "name": "Christmas Tree",
+      "itemId": "40573-1",
+      "theme": "Holiday & Event",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
