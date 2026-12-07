@@ -824,6 +824,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdq4vkk-vcuy",
+      "photo": "photos/set-mxdq4vkk-vcuy-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdq4vkk-vcuy-front.jpg"
+      },
+      "name": "Rocking Plants",
+      "itemId": "11506-1",
+      "theme": "Botanicals (Botanical Collection)",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
