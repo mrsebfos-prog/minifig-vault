@@ -36,17 +36,22 @@
       },
       "name": "Lightning McQueen",
       "itemId": "77255-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): still on sale from LEGO at £22.99 RRP (released Jan 2026); no Brickset/BrickLink current value yet. Built, complete Speed Champions sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: Speed Champions 77255 Lightning McQueen (Cars 20th anniversary, 270 pcs) — matches the Rust-eze/95 stickers and build in the photos. Valued as built, complete.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
