@@ -694,6 +694,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpnngb-wm8w",
+      "photo": "photos/set-mxdpnngb-wm8w-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpnngb-wm8w-front.jpg"
+      },
+      "name": "Audi Revolut F1 Team R26",
+      "itemId": "77259-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
