@@ -11,16 +11,21 @@
       "name": "Santa's Holiday Sleigh Adventure",
       "itemId": "40866-1",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 18,
+        "low": 15,
+        "high": 25,
+        "date": "2026-12-07",
+        "source": "Claude estimate: still on sale from LEGO at £24.99 (RRP); no BrickLink sold prices yet (released Oct 2026); sealed copies resell around retail (BrickEconomy ~$32–52 new). Used–complete built sets typically fetch about 70–75% of retail."
+      },
+      "notes": "ID checked by Claude: set number 40866 and 187 pcs printed on the box. Includes Santa, Mrs. Claus, 3 reindeer (one baby) and the sleigh. If the box is still sealed, change condition to \"New / sealed\" — it is then worth about £25.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
