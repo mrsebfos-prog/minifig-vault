@@ -157,6 +157,24 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdp7uuy-swqj",
+      "photo": "photos/set-mxdp7uuy-swqj-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp7uuy-swqj-front.jpg"
+      },
+      "name": "",
+      "itemId": "",
+      "theme": "",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "valuationRequested": true
     }
   ]
 }
