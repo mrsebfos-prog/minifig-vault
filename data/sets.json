@@ -674,6 +674,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpnb3t-73gm",
+      "photo": "photos/set-mxdpnb3t-73gm-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpnb3t-73gm-front.jpg"
+      },
+      "name": "Mercedes-AMG PETRONAS F1 Team W15 E Performance",
+      "itemId": "77244-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
