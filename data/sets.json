@@ -255,6 +255,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpcg35-chko",
+      "photo": "photos/set-mxdpcg35-chko-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpcg35-chko-front.jpg"
+      },
+      "name": "Tudor Corner",
+      "itemId": "10350-1",
+      "theme": "Icons (Creator Expert & Advanced Models)",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
