@@ -98,6 +98,24 @@
     }
     .brick-btn:hover .studs i { background: var(--yellow-bright); }
 
+    /* Minifigs | Sets switch, just above Enter. */
+    .kind-switch {
+      display: inline-flex; padding: 4px; gap: 4px;
+      background: var(--black); border: 4px solid var(--black); border-radius: 999px;
+      box-shadow: 0 6px 0 rgba(0,0,0,.35);
+    }
+    .kind-switch button {
+      min-width: 118px; min-height: 44px; padding: 8px 20px;
+      border: 0; border-radius: 999px; cursor: pointer;
+      background: transparent; color: var(--white);
+      font: 400 clamp(17px, 4.6vw, 20px)/1 "Titan One", "Nunito", sans-serif; letter-spacing: .03em;
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: background .12s ease, color .12s ease;
+    }
+    .kind-switch button:hover { color: var(--yellow); }
+    .kind-switch button[aria-pressed="true"] { background: var(--white); color: var(--black); }
+    .kind-switch button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
     footer {
       padding: 12px 16px max(14px, env(safe-area-inset-bottom));
       text-align: center; font-size: 12px; color: rgba(255,255,255,.8);
@@ -106,7 +124,7 @@
 </head>
 <body>
   <main>
-    <h1 class="title"><span class="my">My</span><span>Minifigure</span><span>Collection</span></h1>
+    <h1 class="title"><span class="my">My</span><span id="kindWord">Minifigure</span><span>Collection</span></h1>
 
     <div class="frame">
       <img id="heroImg" alt="" hidden>
@@ -121,7 +139,12 @@
 
     <p id="teaser" class="teaser"></p>
 
-    <a class="brick-btn" href="collection.html">
+    <div class="kind-switch" role="group" aria-label="Choose a collection">
+      <button type="button" data-kind="figs" aria-pressed="true">Minifigs</button>
+      <button type="button" data-kind="sets" aria-pressed="false">Sets</button>
+    </div>
+
+    <a id="enterBtn" class="brick-btn" href="collection.html">
       <span class="studs" aria-hidden="true"><i></i><i></i><i></i></span>
       Enter
     </a>
@@ -134,7 +157,44 @@
     (async function () {
       const bust = () => `?t=${Date.now()}`;
       const getJson = (p) => fetch(p + bust(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-      const [site, col] = await Promise.all([getJson('data/site.json'), getJson('data/collection.json')]);
+      // Minifigs | Sets switch: changes the title, the count/value line and where Enter goes.
+      const KIND_KEY = 'minifigVault.kind';
+      const KINDS = {
+        figs: { word: 'Minifigure', title: 'My Minifigure Collection', href: 'collection.html', one: 'minifig', many: 'minifigs', list: (d) => d.figures },
+        sets: { word: 'Set', title: 'My Set Collection', href: 'collection.html?c=sets', one: 'set', many: 'sets', list: (d) => d.sets },
+      };
+      const loaded = {};
+      let kind = 'figs';
+      try { if (localStorage.getItem(KIND_KEY) === 'sets') kind = 'sets'; } catch (e) { /* private mode */ }
+      function showTeaser() {
+        const k = KINDS[kind];
+        const d = loaded[kind];
+        const items = d && Array.isArray(k.list(d)) ? k.list(d) : null;
+        const el = document.getElementById('teaser');
+        if (!items) { el.textContent = d === null ? 'A collection in the making' : ''; return; }
+        const qty = (f) => Math.max(1, Number(f.quantity) || 1);
+        const count = items.reduce((a, f) => a + qty(f), 0);
+        const total = items.reduce((a, f) => a + ((f.value && typeof f.value.amount === 'number') ? f.value.amount * qty(f) : 0), 0);
+        const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: d.currency || 'GBP' }).format(total);
+        el.textContent = count ? `${count} ${count === 1 ? k.one : k.many} · ${money}` : 'A collection in the making';
+      }
+      function setKind(next) {
+        kind = next;
+        const k = KINDS[kind];
+        document.getElementById('kindWord').textContent = k.word;
+        document.getElementById('enterBtn').href = k.href;
+        document.title = k.title;
+        document.querySelectorAll('.kind-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
+        try { localStorage.setItem(KIND_KEY, kind); } catch (e) { /* private mode */ }
+        showTeaser();
+      }
+      document.querySelectorAll('.kind-switch button').forEach((b) => b.addEventListener('click', () => setKind(b.dataset.kind)));
+      setKind(kind);
+
+      const [site, col, sets] = await Promise.all([getJson('data/site.json'), getJson('data/collection.json'), getJson('data/sets.json')]);
+      loaded.figs = col;
+      loaded.sets = sets;
+      showTeaser();
 
       // Custom app icon (chosen in Settings): bypass the browser cache so "Add to Home Screen" gets the new one.
       if (site && site.iconUpdated) {
@@ -153,18 +213,8 @@
           img.onerror = null;
           if (owner && repo) img.src = `https://raw.githubusercontent.com/${owner}/${repo}/main/${site.image}`;
         };
-        img.alt = 'My Minifigure Collection';
+        img.alt = 'My collection';
         img.src = `${site.image}?v=${encodeURIComponent(site.updated || '')}`;
-      }
-
-      if (col && Array.isArray(col.figures)) {
-        const qty = (f) => Math.max(1, Number(f.quantity) || 1);
-        const count = col.figures.reduce((a, f) => a + qty(f), 0);
-        const total = col.figures.reduce((a, f) => a + ((f.value && typeof f.value.amount === 'number') ? f.value.amount * qty(f) : 0), 0);
-        const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: col.currency || 'GBP' }).format(total);
-        document.getElementById('teaser').textContent = count
-          ? `${count} minifig${count === 1 ? '' : 's'} · ${money}`
-          : 'A collection in the making';
       }
     })();
   </script>

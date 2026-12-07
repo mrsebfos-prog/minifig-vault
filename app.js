@@ -6,7 +6,24 @@
 
 const $ = (s) => document.querySelector(s);
 const CFG_KEY = 'minifigVault.cfg';
-const DATA_PATH = 'data/collection.json';
+// One page, two collections: collection.html = minifigs, collection.html?c=sets = LEGO sets.
+const IS_SETS = new URLSearchParams(location.search).get('c') === 'sets';
+const DATA_PATH = IS_SETS ? 'data/sets.json' : 'data/collection.json';
+const W = IS_SETS
+  ? { one: 'set', many: 'sets', One: 'Set', Many: 'Sets' }
+  : { one: 'minifig', many: 'minifigs', One: 'Minifig', Many: 'Minifigs' };
+const plural = (n) => `${n} ${n === 1 ? W.one : W.many}`;
+// sets.json keeps its list under "sets"; inside the app both kinds use data.figures.
+const fromFile = (d) => {
+  if (!IS_SETS) return d;
+  const { sets, ...rest } = d || {};
+  return { currency: 'GBP', ...rest, figures: Array.isArray(sets) ? sets : [] };
+};
+const toFile = (d) => {
+  if (!IS_SETS) return d;
+  const { figures, ...rest } = d;
+  return { ...rest, sets: figures };
+};
 
 let data = { currency: 'GBP', figures: [] };
 const previews = {}; // photo path -> data URL, for photos uploaded this session
@@ -70,8 +87,14 @@ function textFromB64(b) {
   return new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
 }
 async function fetchRemoteData() {
-  const j = await gh(`contents/${DATA_PATH}?ref=${encodeURIComponent(cfg.branch)}`);
-  return { data: JSON.parse(textFromB64(j.content)), sha: j.sha };
+  try {
+    const j = await gh(`contents/${DATA_PATH}?ref=${encodeURIComponent(cfg.branch)}`);
+    return { data: fromFile(JSON.parse(textFromB64(j.content))), sha: j.sha };
+  } catch (e) {
+    // No sets file yet: start empty; the first save creates it.
+    if (IS_SETS && e.status === 404) return { data: fromFile({}), sha: undefined };
+    throw e;
+  }
 }
 /* Re-read the latest data from GitHub, apply the change, and commit it.
  * Retries if someone else (e.g. Claude) committed in between. */
@@ -84,7 +107,7 @@ async function commitData(mutate, message) {
         method: 'PUT',
         body: JSON.stringify({
           message,
-          content: b64FromText(JSON.stringify(remote.data, null, 2) + '\n'),
+          content: b64FromText(JSON.stringify(toFile(remote.data), null, 2) + '\n'),
           sha: remote.sha,
           branch: cfg.branch,
         }),
@@ -172,8 +195,11 @@ async function loadData() {
     }
   }
   const res = await fetch(`${DATA_PATH}?t=${Date.now()}`, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`Couldn't load ${DATA_PATH}`);
-  data = await res.json();
+  if (!res.ok) {
+    if (IS_SETS && res.status === 404) { data = fromFile({}); return; }
+    throw new Error(`Couldn't load ${DATA_PATH}`);
+  }
+  data = fromFile(await res.json());
 }
 
 /* ---------- Helpers ---------- */
@@ -183,9 +209,9 @@ const qtyOf = (f) => Math.max(1, Number(f.quantity) || 1);
 const unitValue = (f) => (f.value && typeof f.value.amount === 'number' ? f.value.amount : null);
 const totalValue = (f) => (unitValue(f) ?? 0) * qtyOf(f);
 const isValued = (f) => unitValue(f) !== null;
-const displayName = (f) => f.name || 'Unidentified minifig';
+const displayName = (f) => f.name || `Unidentified ${W.one}`;
 const today = () => new Date().toISOString().slice(0, 10);
-const newId = () => `fig-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+const newId = () => `${IS_SETS ? 'set' : 'fig'}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 const COND = { 'used-complete': 'Used – complete', 'used-incomplete': 'Used – incomplete', new: 'New / sealed' };
 
 const photoPaths = (f) => (f.photos ? ['front', 'side', 'back'].map((s) => f.photos[s]).filter(Boolean) : [f.photo].filter(Boolean));
@@ -211,7 +237,7 @@ async function photoBlob(path) {
 }
 
 /* ---------- Image search (Brickognize) ---------- */
-const IDENT_URL = 'https://api.brickognize.com/predict/figs/';
+const IDENT_URL = `https://api.brickognize.com/predict/${IS_SETS ? 'sets' : 'figs'}/`;
 const dataUrlToBlob = (u) => fetch(u).then((r) => r.blob());
 const confidenceOf = (s) => (s >= 0.8 ? 'high' : s >= 0.5 ? 'medium' : 'low');
 
@@ -234,7 +260,7 @@ const themeOf = (f) => (f.theme && f.theme.trim()) || UNSORTED;
 
 async function identify(blob) {
   const fd = new FormData();
-  fd.append('query_image', blob, 'minifig.jpg');
+  fd.append('query_image', blob, `${W.one}.jpg`);
   const res = await fetch(IDENT_URL, { method: 'POST', body: fd });
   if (!res.ok) throw new Error(`Image search failed (${res.status})`);
   const j = await res.json();
@@ -298,7 +324,7 @@ function renderStats() {
       ${connected() && revaluable().length
         ? `<button type="button" class="btn small-btn revalue-btn" id="btnRevalueAll"${valuing.size ? ' disabled' : ''}>${valuing.size ? 'Valuing…' : '↻ Revalue all'}</button>`
         : ''}</div>
-    <div class="stat"><div class="label">Minifigs</div><div class="num">${count}</div>
+    <div class="stat"><div class="label">${W.Many}</div><div class="num">${count}</div>
       <div class="sub">${figs.length} unique</div></div>
     <div class="stat"><div class="label">Awaiting valuation</div><div class="num">${pending}</div>
       <div class="sub">${pending ? 'Tap £ to value these' : 'All valued'}</div></div>
@@ -368,7 +394,7 @@ function renderGrid() {
   root.innerHTML = '';
   $('#empty').hidden = data.figures.length > 0;
   if (data.figures.length && !list.length) {
-    root.innerHTML = `<p class="hint">No minifigs match your filters.</p>`;
+    root.innerHTML = `<p class="hint">No ${W.many} match your filters.</p>`;
     return;
   }
   const grouped = $('#groupBy').value === 'theme';
@@ -382,7 +408,7 @@ function renderGrid() {
       const n = figs.reduce((a, f) => a + qtyOf(f), 0);
       const total = figs.reduce((a, f) => a + totalValue(f), 0);
       section.innerHTML = `<h2 class="group-h"><span class="group-name">${esc(theme)}</span>`
-        + `<span class="group-meta">${n} minifig${n === 1 ? '' : 's'} · ${money(total)}</span></h2>`;
+        + `<span class="group-meta">${plural(n)} · ${money(total)}</span></h2>`;
     }
     const grid = document.createElement('div');
     grid.className = 'grid';
@@ -423,7 +449,7 @@ function render() {
   renderStats();
   renderThemeFilter();
   renderGrid();
-  const valuable = data.figures.filter((f) => !isValued(f) && f.itemId && !valuing.has(f.id)).length;
+  const valuable = pendingToValue().length;
   const allBtn = $('#btnValueAll');
   allBtn.hidden = !connected() || !valuable;
   if (!allBtn.disabled) allBtn.textContent = `£ Value ${valuable} pending`;
@@ -439,7 +465,7 @@ document.querySelectorAll('dialog').forEach((d) => {
 function requireConnection() {
   if (connected()) return true;
   if (authBlob) openUnlock();
-  else openSettings('To add or edit minifigs from this device, connect it to GitHub first.');
+  else openSettings(`To add or edit ${W.many} from this device, connect it to GitHub first.`);
   return false;
 }
 
@@ -479,7 +505,7 @@ $('#formUnlock').addEventListener('submit', async (e) => {
     $('#dlgUnlock').close();
     await loadData();
     render();
-    toast('Unlocked — you can now add and edit minifigs.');
+    toast(`Unlocked — you can now add and edit ${W.many}.`);
   } catch (err) {
     $('#unlockStatus').textContent = err.message;
   } finally {
@@ -493,6 +519,8 @@ function setBusy(btn, busy, label) {
 
 /* ---------- Add ---------- */
 const SLOTS = ['front', 'side', 'back'];
+// Minifigs need front, side and back; a set needs one photo (box or built), the other two are optional.
+const REQUIRED = IS_SETS ? ['front'] : SLOTS;
 let addState = null;
 
 function resizeImage(file, max = 1600) {
@@ -529,10 +557,12 @@ function resetAdd() {
   updateAddButtons();
 }
 function updateAddButtons() {
-  const missing = SLOTS.filter((s) => !addState.photos[s]);
+  const missing = REQUIRED.filter((s) => !addState.photos[s]);
   $('#btnAddSave').disabled = missing.length > 0;
   $('#btnAddNext').disabled = missing.length > 0;
-  $('#addNeed').textContent = missing.length ? `Still needed: ${missing.join(', ')} photo${missing.length > 1 ? 's' : ''}.` : '✓ All three photos ready.';
+  $('#addNeed').textContent = IS_SETS
+    ? (missing.length ? 'Still needed: a photo of the set (box or built model).' : '✓ Photo ready. Extra photos are optional.')
+    : (missing.length ? `Still needed: ${missing.join(', ')} photo${missing.length > 1 ? 's' : ''}.` : '✓ All three photos ready.');
 }
 function drawAddMatches() {
   renderMatches($('#addMatches'), addState, (m) => {
@@ -599,7 +629,7 @@ $('#btnAdd').addEventListener('click', () => {
 
 async function saveNewFigure(keepOpen) {
   const st = addState;
-  if (SLOTS.some((s) => !st.photos[s])) { toast('Please add front, side and back photos.'); return; }
+  if (REQUIRED.some((s) => !st.photos[s])) { toast(IS_SETS ? 'Please add a photo of the set.' : 'Please add front, side and back photos.'); return; }
   const label = keepOpen ? $('#btnAddNext') : $('#btnAddSave');
   const original = label.textContent;
   $('#btnAddSave').disabled = true;
@@ -607,8 +637,9 @@ async function saveNewFigure(keepOpen) {
   try {
     const id = newId();
     const photos = {};
-    for (const [i, s] of SLOTS.entries()) {
-      label.textContent = `Uploading ${i + 1}/3…`;
+    const used = SLOTS.filter((s) => st.photos[s]);
+    for (const [i, s] of used.entries()) {
+      label.textContent = `Uploading ${i + 1}/${used.length}…`;
       photos[s] = `photos/${id}-${s}.jpg`;
       await putPhoto(photos[s], st.photos[s], `Add ${s} photo for ${id}`);
       previews[photos[s]] = st.photos[s];
@@ -622,10 +653,15 @@ async function saveNewFigure(keepOpen) {
       status: 'pending', value: null, notes: $('#addNotes').value.trim(), added: today(),
     };
     if (st.itemId) { fig.idConfidence = st.idConfidence; fig.idSource = 'Brickognize'; }
-    await commitData((d) => { d.figures.push(fig); }, `Add ${fig.name || 'minifig'}`);
+    // Sets are valued by Claude (no automatic price lookup), so just queue them in the same save.
+    const queueSet = IS_SETS && $('#addAutoValue').checked;
+    if (queueSet) fig.valuationRequested = true;
+    await commitData((d) => { d.figures.push(fig); }, `Add ${fig.name || W.one}`);
     render();
     let valueNote = '';
-    if (fig.itemId && $('#addAutoValue').checked) {
+    if (IS_SETS) {
+      valueNote = queueSet ? ' Queued for Claude — ask Claude to "value my new sets".' : '';
+    } else if (fig.itemId && $('#addAutoValue').checked) {
       try {
         await requestValuation([fig.id]);
         valueNote = ' Getting its BrickLink price…';
@@ -637,7 +673,7 @@ async function saveNewFigure(keepOpen) {
     }
     if (keepOpen) {
       resetAdd();
-      toast(`Saved ${fig.name || 'minifig'}.${valueNote}`, 5000);
+      toast(`Saved ${fig.name || W.one}.${valueNote}`, 5000);
     } else {
       $('#dlgAdd').close();
       toast(`Saved.${valueNote}`, 6000);
@@ -695,10 +731,13 @@ function openEdit(id) {
   $('#editTitle').textContent = displayName(f);
   const v = f.value;
   renderEditValue(f);
-  $('#editLinks').innerHTML = f.itemId
-    ? `<a href="https://www.bricklink.com/v2/catalog/catalogitem.page?M=${encodeURIComponent(f.itemId)}#T=P" target="_blank" rel="noopener">BrickLink ↗</a>`
-    + `<a href="https://www.brickeconomy.com/search?query=${encodeURIComponent(f.itemId)}" target="_blank" rel="noopener">BrickEconomy ↗</a>`
-    : '';
+  const idq = encodeURIComponent(f.itemId || '');
+  $('#editLinks').innerHTML = !f.itemId ? ''
+    : IS_SETS
+      ? `<a href="https://www.bricklink.com/v2/catalog/catalogitem.page?S=${idq}#T=P" target="_blank" rel="noopener">BrickLink ↗</a>`
+        + `<a href="https://brickset.com/sets/${idq}" target="_blank" rel="noopener">Brickset ↗</a>`
+      : `<a href="https://www.bricklink.com/v2/catalog/catalogitem.page?M=${idq}#T=P" target="_blank" rel="noopener">BrickLink ↗</a>`
+        + `<a href="https://www.brickeconomy.com/search?query=${idq}" target="_blank" rel="noopener">BrickEconomy ↗</a>`;
 
   $('#editName').value = f.name || '';
   $('#editItemId').value = f.itemId || '';
@@ -729,7 +768,7 @@ function renderEditValue(f) {
   if (v && v.date) metaBits.push(`checked ${esc(v.date)}`);
   if (f.idConfidence && f.idConfidence !== 'high') metaBits.push(`ID confidence: ${esc(f.idConfidence)}`);
   if (f.valuationError) metaBits.push(`<span class="value-error">⚠ ${esc(f.valuationError)}</span>`);
-  if (f.valuationRequested && !isValued(f)) metaBits.push('Queued for Claude to value');
+  if (f.valuationRequested && (!isValued(f) || IS_SETS)) metaBits.push('Queued for Claude to value');
   $('#editValueMeta').innerHTML = metaBits.join(' · ');
   const btn = $('#btnValue');
   btn.hidden = !connected();
@@ -744,6 +783,14 @@ let valuePoll = null;
 
 // request: what the workflow is told — the ids, or a keyword like "all" (keeps the input short).
 async function requestValuation(ids, request = ids.join(',')) {
+  if (IS_SETS) {
+    // No automatic price lookup for sets: flag them for Claude ("value my new sets").
+    await commitData((d) => {
+      for (const f of d.figures) if (ids.includes(f.id)) f.valuationRequested = true;
+    }, `Queue ${plural(ids.length)} for Claude to value`);
+    render();
+    return;
+  }
   try {
     await gh(`actions/workflows/${VALUE_WORKFLOW}/dispatches`, {
       method: 'POST',
@@ -813,13 +860,13 @@ $('#btnValue').addEventListener('click', async () => {
       if (!(await saveEdit(false))) return;
     }
     const fresh = data.figures.find((x) => x.id === editingId);
-    if (!fresh.itemId) {
+    if (!fresh.itemId && !IS_SETS) {
       toast('Add the BrickLink ID first. Tap 🔍 Find matches, pick the right figure, then £.', 6000);
       return;
     }
     setBusy(btn, true, 'Starting…');
     await requestValuation([fresh.id]);
-    toast('Getting BrickLink prices. This usually takes 1–2 minutes.', 5000);
+    toast(IS_SETS ? 'Queued for Claude. Ask Claude to "value my new sets".' : 'Getting BrickLink prices. This usually takes 1–2 minutes.', 6000);
   } catch (err) {
     toast(`Couldn't start valuation: ${err.message}`, 8000);
   } finally {
@@ -829,7 +876,11 @@ $('#btnValue').addEventListener('click', async () => {
 });
 
 // Figures "Revalue all" covers: identified, and not priced by hand (same rule as the workflow).
-const revaluable = () => data.figures.filter((f) => f.itemId && !(f.value && f.value.source === 'Set manually'));
+// (Sets don't need an ID: Claude identifies them from the photo.)
+const revaluable = () => data.figures.filter((f) => (f.itemId || IS_SETS) && !(f.value && f.value.source === 'Set manually'));
+// Not yet valued and ready for the "£ Value N pending" button.
+const pendingToValue = () => data.figures.filter((f) => !isValued(f) && !valuing.has(f.id)
+  && (IS_SETS ? !f.valuationRequested : Boolean(f.itemId)));
 
 // The button is redrawn with the stats, so listen on the stats box.
 $('#stats').addEventListener('click', async (e) => {
@@ -838,15 +889,17 @@ $('#stats').addEventListener('click', async (e) => {
   const figs = revaluable().filter((f) => !valuing.has(f.id));
   if (!figs.length) return;
   const manual = data.figures.filter((f) => f.value && f.value.source === 'Set manually').length;
-  const msg = `Revalue all ${figs.length} minifig${figs.length > 1 ? 's' : ''} with the latest prices?`
+  const msg = `Revalue all ${plural(figs.length)} with the latest prices?`
     + (manual ? `\n\n${manual} with a price you set yourself will be left as they are.` : '')
-    + '\n\nThis can take a few minutes.';
+    + (IS_SETS ? '\n\nThey will be queued for Claude.' : '\n\nThis can take a few minutes.');
   if (!confirm(msg)) return;
   btn.disabled = true;
   btn.textContent = 'Starting…';
   try {
     await requestValuation(figs.map((f) => f.id), 'all');
-    toast(`Revaluing ${figs.length} minifig${figs.length > 1 ? 's' : ''}… prices update here as they come in.`, 6000);
+    toast(IS_SETS
+      ? `Queued ${plural(figs.length)} for Claude. Ask Claude to "revalue my sets".`
+      : `Revaluing ${plural(figs.length)}… prices update here as they come in.`, 6000);
   } catch (err) {
     toast(`Couldn't start revaluation: ${err.message}`, 8000);
     render();
@@ -854,13 +907,15 @@ $('#stats').addEventListener('click', async (e) => {
 });
 
 $('#btnValueAll').addEventListener('click', async () => {
-  const ids = data.figures.filter((f) => !isValued(f) && f.itemId && !valuing.has(f.id)).map((f) => f.id);
+  const ids = pendingToValue().map((f) => f.id);
   if (!ids.length || !requireConnection()) return;
   const btn = $('#btnValueAll');
   setBusy(btn, true, 'Starting…');
   try {
     await requestValuation(ids);
-    toast(`Getting BrickLink prices for ${ids.length} minifig${ids.length > 1 ? 's' : ''}…`, 5000);
+    toast(IS_SETS
+      ? `Queued ${plural(ids.length)} for Claude. Ask Claude to "value my new sets".`
+      : `Getting BrickLink prices for ${plural(ids.length)}…`, 6000);
   } catch (err) {
     toast(`Couldn't start valuation: ${err.message}`, 8000);
   } finally {
@@ -916,7 +971,7 @@ async function saveEdit(closeAfter = true) {
   try {
     await commitData((d) => {
       const f = d.figures.find((x) => x.id === id);
-      if (!f) throw new Error('This minifig no longer exists.');
+      if (!f) throw new Error(`This ${W.one} no longer exists.`);
       const idChanged = fields.itemId !== (f.itemId || '');
       // A different figure ID makes an automatic price meaningless — clear it (manual prices stay).
       if (idChanged && f.value && f.value.source !== 'Set manually' && valRaw === String(f.value.amount)) {
@@ -1040,7 +1095,7 @@ $('#formSettings').addEventListener('submit', async (e) => {
     $('#dlgSettings').close();
     toast(pw
       ? 'Connected and password set. On other devices, just tap 🔒 Unlock (live in about a minute).'
-      : 'Connected — you can now add and edit minifigs on this device.', 5000);
+      : `Connected — you can now add and edit ${W.many} on this device.`, 5000);
   } catch (err) {
     cfg = prev;
     $('#setStatus').textContent = `Couldn't connect: ${err.message}. Check the username, repository and token permissions.`;
@@ -1224,6 +1279,36 @@ $('#btnTheme').addEventListener('click', () => {
   updateThemeButton();
 });
 updateThemeButton();
+
+/* ---------- Sets wording (the HTML is written for minifigs) ---------- */
+function applyKindText() {
+  if (!IS_SETS) return;
+  const setText = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  // Change a <label>'s own text, keeping the input inside it.
+  const labelText = (inputSel, text, atEnd = false) => {
+    const lab = $(inputSel) && $(inputSel).parentElement;
+    const node = lab && [...lab.childNodes][atEnd ? 'reverse' : 'slice']().find((n) => n.nodeType === 3 && n.textContent.trim());
+    if (node) node.textContent = atEnd ? ` ${text}` : text;
+  };
+  document.title = 'My Set Collection';
+  document.querySelector('meta[name="description"]').setAttribute('content', 'My LEGO set collection, identified and valued.');
+  setText('.brand h1', 'My Set Collection');
+  setText('#btnAdd', '+ Add sets');
+  setText('#empty .empty-title', 'No sets yet');
+  $('#empty p:last-child').innerHTML = 'Tap <strong>+ Add sets</strong> to upload your first photos.';
+  setText('#dlgAdd h2', 'Add sets');
+  setText('#dlgAdd .sheet > p.hint', 'Take a photo of the set — the box or the built model — on a plain background in good light. It is image-searched automatically. Two more photos are optional.');
+  [['front', 'Main photo'], ['side', 'Extra photo'], ['back', 'Extra photo']].forEach(([s, t]) => {
+    $(`.slot[data-slot="${s}"] span`).innerHTML = `📷<br>${t}`;
+    $(`.slot[data-slot="${s}"] img`).alt = t;
+  });
+  $('#addNotes').placeholder = "e.g. 'built, no box', 'missing instructions'";
+  labelText('#addAutoValue', 'Ask Claude to value it after saving', true);
+  labelText('#editItemId', 'Set number');
+  $('#editItemId').placeholder = 'e.g. 75192-1';
+  $('#search').placeholder = 'Search name, set number, theme…';
+}
+applyKindText();
 
 /* ---------- Toolbar ---------- */
 ['#search', '#groupBy', '#statusFilter', '#sort'].forEach((s) => $(s).addEventListener('input', renderGrid));

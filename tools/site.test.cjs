@@ -25,10 +25,13 @@ const BRICKOGNIZE = {
   ],
 };
 
-async function makeSite({ cfg, auth, dispatchStatus = 204 }) {
-  const repoFiles = { 'data/collection.json': { currency: 'GBP', figures: [JSON.parse(JSON.stringify(EXISTING))] } };
+async function makeSite({ cfg, auth, dispatchStatus = 204, query = '' }) {
+  const repoFiles = {
+    'data/collection.json': { currency: 'GBP', figures: [JSON.parse(JSON.stringify(EXISTING))] },
+    'data/sets.json': { currency: 'GBP', sets: [] },
+  };
   const calls = [];
-  const dom = new JSDOM(html, { url: 'https://mrsebfos-prog.github.io/minifig-vault/collection.html', runScripts: 'outside-only', pretendToBeVisual: true });
+  const dom = new JSDOM(html, { url: `https://mrsebfos-prog.github.io/minifig-vault/collection.html${query}`, runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window;
   Object.defineProperty(w, 'crypto', { value: webcrypto });
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
@@ -47,6 +50,7 @@ async function makeSite({ cfg, auth, dispatchStatus = 204 }) {
     if (url.startsWith('data:')) return { ok: true, blob: async () => new w.Blob(['img'], { type: 'image/jpeg' }) };
     if (url.includes('api.brickognize.com')) return json(BRICKOGNIZE);
     if (url.startsWith('data/collection.json')) return json(repoFiles['data/collection.json']);
+    if (url.startsWith('data/sets.json')) return json(repoFiles['data/sets.json']);
     if (url.startsWith('data/auth.json')) return auth ? json(auth) : json({}, 404);
     if (url.startsWith('data/site.json')) return json(repoFiles['data/site.json'] || { image: null, updated: null });
     if (url.startsWith('photos/') || url.startsWith('icon-')) return json({});
@@ -230,6 +234,48 @@ const dispatches = (s) => s.calls.filter((c) => c.method === 'POST' && c.url.inc
   await pickFile(s.w, s.$('#logoFile'));
   await sleep(80);
   check(Boolean(siteJson().iconUpdated), 'Changing the site image keeps the icon setting');
+
+  console.log('--- Set collection (collection.html?c=sets) ---');
+  const st = await makeSite({ cfg: CFG, query: '?c=sets' });
+  check(st.$('.brand h1').textContent === 'My Set Collection' && st.doc.title === 'My Set Collection', 'Sets page titled "My Set Collection"');
+  check(st.$('#btnAdd').textContent === '+ Add sets' && st.doc.querySelectorAll('.card').length === 0, 'Sets page has its own (empty) list');
+  check(st.$('#stats').textContent.includes('Sets'), 'Stats say "Sets"');
+  st.$('#btnAdd').click();
+  await pickFile(st.w, st.$('.slot[data-slot="front"] input'));
+  check(st.calls.some((c) => c.url.includes('api.brickognize.com/predict/sets/')), 'Set photo searched with the sets recogniser');
+  check(!st.$('#btnAddSave').disabled, 'One photo is enough to save a set');
+  st.$('#formAdd').dispatchEvent(new st.w.Event('submit', { cancelable: true }));
+  await sleep(120);
+  const sets = st.repoFiles['data/sets.json'].sets;
+  check(Array.isArray(sets) && sets.length === 1 && sets[0].id.startsWith('set-'), 'Saved into data/sets.json under "sets"');
+  check(!st.repoFiles['data/sets.json'].figures, 'sets.json has no "figures" key');
+  check(st.repoFiles['data/collection.json'].figures.length === 1, 'Minifig collection untouched');
+  check(sets[0].valuationRequested === true && dispatches(st).length === 0, 'New set queued for Claude (no BrickLink workflow)');
+  check(Object.keys(sets[0].photos).length === 1, 'Only the photo taken is stored');
+  st.doc.querySelector('.card').click();
+  check(st.$('#editItemId').parentElement.textContent.includes('Set number'), 'Details ask for a set number');
+
+  console.log('--- Front page: Minifigs | Sets switch ---');
+  const indexHtml = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+  const home = new JSDOM(indexHtml, {
+    url: 'https://mrsebfos-prog.github.io/minifig-vault/', runScripts: 'dangerously', pretendToBeVisual: true,
+    beforeParse(win) {
+      const files = {
+        'data/collection.json': { currency: 'GBP', figures: [{ quantity: 2, value: { amount: 3 } }] },
+        'data/sets.json': { currency: 'GBP', sets: [{ quantity: 1, value: { amount: 40 } }] },
+        'data/site.json': { image: null },
+      };
+      win.fetch = async (u) => { const f = files[String(u).split('?')[0]]; return { ok: Boolean(f), status: f ? 200 : 404, json: async () => f }; };
+    },
+  });
+  await sleep(60);
+  const hq = (sel) => home.window.document.querySelector(sel);
+  check(hq('#teaser').textContent === '2 minifigs · £6.00' && hq('#enterBtn').getAttribute('href') === 'collection.html', 'Front page starts on Minifigs');
+  hq('.kind-switch [data-kind="sets"]').click();
+  check(hq('#kindWord').textContent === 'Set' && hq('#teaser').textContent === '1 set · £40.00', 'Switching to Sets changes the title and totals');
+  check(hq('#enterBtn').getAttribute('href') === 'collection.html?c=sets' && home.window.localStorage.getItem('minifigVault.kind') === 'sets', 'Enter goes to the sets page; choice remembered');
+  hq('.kind-switch [data-kind="figs"]').click();
+  check(hq('#kindWord').textContent === 'Minifigure' && hq('.kind-switch [data-kind="figs"]').getAttribute('aria-pressed') === 'true', 'Switching back to Minifigs');
 
   console.log('--- Visitor (locked) + password unlock ---');
   const blob = await s.w.__test.encryptToken('github_pat_TEST', 'brick-castle-1987');

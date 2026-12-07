@@ -1,6 +1,6 @@
 ---
 name: value-minifigs
-description: Identify and value minifigs in data/collection.json — use when asked to "value my new minifigs", revalue/refresh prices, identify a figure, or handle figures with valuationRequested. Includes the figure schema.
+description: Identify and value minifigs in data/collection.json and LEGO sets in data/sets.json — use when asked to "value my new minifigs/sets", revalue/refresh prices, identify a figure or set, or handle items with valuationRequested. Includes the schema.
 ---
 
 ## Figure schema (`data/collection.json` → `figures[]`)
@@ -39,3 +39,15 @@ description: Identify and value minifigs in data/collection.json — use when as
 3. Validate JSON (`node -e "JSON.parse(require('fs').readFileSync('data/collection.json'))"`),
    commit with a clear message, push. Pages redeploys in ~1 minute.
 4. Report a short table: figure, ID, value, confidence, plus new collection total.
+
+## Sets (`data/sets.json` → `sets[]`, "value my new sets")
+Same item schema and workflow, with these differences:
+- `itemId` is the set number with variant, e.g. `75192-1`; ids start `set-`. Usually only `photos.front`
+  (box or built model); side/back are optional extras.
+- Every new set the owner chose to value arrives with `valuationRequested: true` (no automatic BrickLink
+  lookup for sets). Value those plus any `status: "pending"`.
+- Identify from the box art/number or the built model. Price from Brickset's set page
+  (`https://brickset.com/sets/<number>`, "Current value" new/used = BrickLink, GBP), cross-check BrickEconomy.
+  Sealed (`condition: "new"`) uses the new price; built/used sets use used, reduced if incomplete or missing box/instructions
+  when the notes say so.
+- Validate with `node -e "JSON.parse(require('fs').readFileSync('data/sets.json'))"`. Report the set total separately.

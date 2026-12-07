@@ -17,7 +17,12 @@ authority to commit, push, merge and deploy this repo.
 - `icon-180.png` — the app (home-screen/tab) icon, replaced from ⚙ Settings → App icon (PNG, 180×180);
   `icon-default.png` is the original for Reset. Both pages re-point their icon links to
   `icon-180.png?v=<iconUpdated>`. iPhone keeps an old home-screen icon until it's removed and re-added.
-- `data/collection.json` — the collection (single source of truth).
+- `data/collection.json` — the minifig collection (single source of truth).
+- `data/sets.json` — the LEGO **set** collection: `{ currency, sets: [] }`, same item schema as figures
+  (`itemId` = set number like `75192-1`, ids `set-…`). Shown by `collection.html?c=sets` (same app.js; `IS_SETS`
+  switches file, wording, and Brickognize's `/predict/sets/`). Sets need only one photo. There's no automatic
+  price lookup for sets: £ / Revalue all just set `valuationRequested: true` for Claude. The front page has a
+  Minifigs | Sets switch (remembered in `localStorage` `minifigVault.kind`) that changes the title, totals and Enter link.
 - `photos/` — three JPEGs per minifig: `<id>-front.jpg`, `<id>-side.jpg`, `<id>-back.jpg`
   (`figure.photos.{front,side,back}`; `figure.photo` = front). Uploaded by the site via the GitHub API.
   Front photo is image-searched with Brickognize (`idSource: "Brickognize"`) — always verify those IDs when valuing.
