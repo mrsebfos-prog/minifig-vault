@@ -354,6 +354,26 @@
       "added": "2026-12-07",
       "idConfidence": "high",
       "idSource": "Brickognize"
+    },
+    {
+      "id": "set-mxdpi10v-cz7r",
+      "photo": "photos/set-mxdpi10v-cz7r-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpi10v-cz7r-front.jpg"
+      },
+      "name": "Holiday House",
+      "itemId": "11387-1",
+      "theme": "Icons (Creator Expert & Advanced Models)",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
