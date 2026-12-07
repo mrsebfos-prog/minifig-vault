@@ -374,6 +374,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpij5j-jywn",
+      "photo": "photos/set-mxdpij5j-jywn-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpij5j-jywn-front.jpg"
+      },
+      "name": "Santa's Visit",
+      "itemId": "10293-1",
+      "theme": "Icons (Creator Expert & Advanced Models)",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
