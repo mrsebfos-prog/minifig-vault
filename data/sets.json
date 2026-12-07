@@ -813,17 +813,22 @@
       },
       "name": "Bonsai Tree",
       "itemId": "10281-1",
-      "theme": "Botanicals (Botanical Collection)",
-      "year": null,
+      "theme": "Botanicals",
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 28,
+        "low": 24,
+        "high": 32,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £44.99 (since 2021), still on sale; no Brickset/BrickLink current value. Built, complete sets typically resell for about 60–70% of retail."
+      },
+      "notes": "ID checked by Claude (878 pcs). Built with the pink cherry-blossom option; value assumes the green leaves are kept too.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdq4vkk-vcuy",
@@ -833,17 +838,22 @@
       },
       "name": "Happy Plants",
       "itemId": "10349-1",
-      "theme": "Botanicals (Botanical Collection)",
-      "year": null,
+      "theme": "Botanicals",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 12,
+        "low": 10,
+        "high": 14,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £17.99 (2025), still on sale; no Brickset/BrickLink current value. Built, complete sets typically resell for about 60–70% of retail."
+      },
+      "notes": "ID checked by Claude: yellow and pink smiling pots (217 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdq59r7-s30c",
@@ -853,17 +863,22 @@
       },
       "name": "Rocking Plants",
       "itemId": "11506-1",
-      "theme": "Botanicals (Botanical Collection)",
-      "year": null,
+      "theme": "Botanicals",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 12,
+        "low": 10,
+        "high": 14,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £17.99 (May 2026), still on sale; no Brickset/BrickLink current value. Built, complete sets typically resell for about 60–70% of retail."
+      },
+      "notes": "ID checked by Claude: lime and blue smiling pots (253 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdq7bbx-6oa4",
@@ -874,16 +889,21 @@
       "name": "Italy Postcard",
       "itemId": "40818-1",
       "theme": "Creator",
-      "year": null,
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 9,
+        "low": 7,
+        "high": 11,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £13.49 (2025), still on sale; no Brickset/BrickLink current value. Built, complete sets typically resell for about 60–70% of retail."
+      },
+      "notes": "ID checked by Claude (189 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdq7jto-k5l5",
@@ -894,16 +914,21 @@
       "name": "London Postcard",
       "itemId": "40569-1",
       "theme": "Creator",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 9,
+        "low": 7,
+        "high": 11,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £13.49 (since 2022), still on sale; no Brickset/BrickLink current value. Built, complete sets typically resell for about 60–70% of retail."
+      },
+      "notes": "ID checked by Claude (277 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdq93fa-2yxm",
