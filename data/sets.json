@@ -195,6 +195,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdp8ib4-0dmz",
+      "photo": "photos/set-mxdp8ib4-0dmz-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp8ib4-0dmz-front.jpg"
+      },
+      "name": "Bugatti Centodieci",
+      "itemId": "77240-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
