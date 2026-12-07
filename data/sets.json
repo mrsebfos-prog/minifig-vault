@@ -339,16 +339,21 @@
       "name": "Koenigsegg Jesko Absolut Gray Hypercar",
       "itemId": "42173-1",
       "theme": "Technic",
-      "year": null,
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 17,
+        "low": 14,
+        "high": 22,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£17, new ~£22. RRP £46.99 (often discounted); retiring 31 Dec 2026."
+      },
+      "notes": "ID checked by Claude: grey Technic Koenigsegg Jesko Absolut (801 pcs) — matches the photo.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
