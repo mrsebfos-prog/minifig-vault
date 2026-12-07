@@ -924,6 +924,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdq9g1l-evzu",
+      "photo": "photos/set-mxdq9g1l-evzu-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdq9g1l-evzu-front.jpg"
+      },
+      "name": "Mobile Crane",
+      "itemId": "42108-1",
+      "theme": "Technic",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
