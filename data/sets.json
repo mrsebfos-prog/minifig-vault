@@ -52,6 +52,28 @@
       "added": "2026-12-07",
       "idConfidence": "high",
       "idSource": "Brickognize"
+    },
+    {
+      "id": "set-mxdp3lr8-o8bh",
+      "photo": "photos/set-mxdp3lr8-o8bh-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp3lr8-o8bh-front.jpg",
+        "side": "photos/set-mxdp3lr8-o8bh-side.jpg",
+        "back": "photos/set-mxdp3lr8-o8bh-back.jpg"
+      },
+      "name": "Tuxedo Cat",
+      "itemId": "21349-1",
+      "theme": "LEGO Ideas (CUUSOO)",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
