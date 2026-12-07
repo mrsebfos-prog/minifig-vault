@@ -474,6 +474,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpjyp8-0hu9",
+      "photo": "photos/set-mxdpjyp8-0hu9-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpjyp8-0hu9-front.jpg"
+      },
+      "name": "APXGP Team Race Car",
+      "itemId": "77252-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
