@@ -554,6 +554,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdplkve-b61j",
+      "photo": "photos/set-mxdplkve-b61j-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdplkve-b61j-front.jpg"
+      },
+      "name": "BWT Alpine F1 Team A524",
+      "itemId": "77248-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
