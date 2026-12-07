@@ -454,6 +454,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpjhwm-9d3z",
+      "photo": "photos/set-mxdpjhwm-9d3z-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpjhwm-9d3z-front.jpg"
+      },
+      "name": "Concorde",
+      "itemId": "10318-1",
+      "theme": "Icons (Creator Expert & Advanced Models)",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
