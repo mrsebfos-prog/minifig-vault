@@ -25,7 +25,8 @@
       "notes": "ID checked by Claude: set number 40866 and 187 pcs printed on the box. Includes Santa, Mrs. Claus, 3 reindeer (one baby) and the sleigh. If the box is still sealed, change condition to \"New / sealed\" — it is then worth about £25.",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize"
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
