@@ -117,6 +117,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdp767w-49qp",
+      "photo": "photos/set-mxdp767w-49qp-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp767w-49qp-front.jpg"
+      },
+      "name": "Lamborghini Revuelto & Lamborghini Huracán STO",
+      "itemId": "77238-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
