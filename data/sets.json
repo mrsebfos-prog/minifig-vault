@@ -804,6 +804,26 @@
       "added": "2026-12-07",
       "idConfidence": "high",
       "idSource": "Brickognize"
+    },
+    {
+      "id": "set-mxdq48hw-2xng",
+      "photo": "photos/set-mxdq48hw-2xng-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdq48hw-2xng-front.jpg"
+      },
+      "name": "Bonsai Tree",
+      "itemId": "10281-1",
+      "theme": "Botanicals (Botanical Collection)",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
