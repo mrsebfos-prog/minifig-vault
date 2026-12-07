@@ -574,6 +574,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpluf1-bz0o",
+      "photo": "photos/set-mxdpluf1-bz0o-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpluf1-bz0o-front.jpg"
+      },
+      "name": "Williams Racing FW46",
+      "itemId": "77249-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
