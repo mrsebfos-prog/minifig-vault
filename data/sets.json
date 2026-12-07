@@ -363,17 +363,22 @@
       },
       "name": "Holiday House",
       "itemId": "11387-1",
-      "theme": "Icons (Creator Expert & Advanced Models)",
-      "year": null,
+      "theme": "Holiday & Event",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 70,
+        "low": 60,
+        "high": 80,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £99.99 (still on sale, Oct 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude against the catalogue picture (Winter Village, 1,354 pcs). Grouped with the other Christmas sets.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpij5j-jywn",
@@ -383,17 +388,22 @@
       },
       "name": "Santa's Visit",
       "itemId": "10293-1",
-      "theme": "Icons (Creator Expert & Advanced Models)",
-      "year": null,
+      "theme": "Holiday & Event",
+      "year": 2021,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 77,
+        "low": 65,
+        "high": 88,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£77, new ~£88. Retired Dec 2023. RRP £89.99."
+      },
+      "notes": "ID checked by Claude: blue Winter Village house (1,445 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpirkg-5lc6",
@@ -403,17 +413,22 @@
       },
       "name": "Holiday Main Street",
       "itemId": "10308-1",
-      "theme": "Icons (Creator Expert & Advanced Models)",
-      "year": null,
+      "theme": "Holiday & Event",
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 90,
+        "low": 75,
+        "high": 99,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£90, new ~£99. Retired Dec 2024. RRP £89.99."
+      },
+      "notes": "ID checked by Claude: tram + music shop building (1,514 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpj0xo-rqj8",
@@ -424,16 +439,21 @@
       "name": "Festive Gingerbread House",
       "itemId": "40809-1",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 24,
+        "low": 20,
+        "high": 28,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £34.99 (still on sale, Oct 2025); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude (498 pcs). The photo shows two gingerbread buildings side by side; only one is 40809 — if the other (with the white dome) is a separate set, add it on its own.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpj8yq-u12u",
@@ -444,16 +464,21 @@
       "name": "Christmas Tree",
       "itemId": "40573-1",
       "theme": "Holiday & Event",
-      "year": null,
+      "year": 2022,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 21,
+        "low": 18,
+        "high": 29,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£21, new ~£29. Retired Dec 2025. RRP £39.99."
+      },
+      "notes": "ID checked by Claude: brick-built Christmas tree (784 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpjhwm-9d3z",
@@ -463,17 +488,22 @@
       },
       "name": "Concorde",
       "itemId": "10318-1",
-      "theme": "Icons (Creator Expert & Advanced Models)",
-      "year": null,
+      "theme": "Icons",
+      "year": 2023,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 120,
+        "low": 100,
+        "high": 140,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £169.99 (retiring 31 Dec 2026, so prices may rise); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: Concorde (2,083 pcs), displayed hanging. Value assumes the stand and all parts are kept.",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpjyp8-0hu9",
@@ -483,17 +513,22 @@
       },
       "name": "APXGP Team Race Car",
       "itemId": "77252-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (still on sale, 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: black/gold APXGP car from the F1 film, 2 drivers (268 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpk8y9-gkn6",
@@ -501,19 +536,24 @@
       "photos": {
         "front": "photos/set-mxdpk8y9-gkn6-front.jpg"
       },
-      "name": "Visa Cash App RB VCARB 01",
+      "name": "Visa Cash App VCARB 01",
       "itemId": "77246-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 14,
+        "low": 11,
+        "high": 17,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (retiring 31 Dec 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude (248 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpkjcd-qds0",
@@ -523,17 +563,22 @@
       },
       "name": "KICK Sauber F1 Team C44",
       "itemId": "77247-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 27,
+        "low": 22,
+        "high": 31,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£27, new ~£31. Retired Dec 2025 (one-season livery). RRP £22.99."
+      },
+      "notes": "ID checked by Claude (259 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpkwc6-l8ib",
@@ -543,17 +588,22 @@
       },
       "name": "MoneyGram Haas F1 Team VF-24",
       "itemId": "77250-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 11,
+        "low": 9,
+        "high": 14,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£11, new ~£11. RRP £22.99, often discounted; retiring 31 Dec 2026."
+      },
+      "notes": "ID checked by Claude (242 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdplkve-b61j",
@@ -563,17 +613,22 @@
       },
       "name": "BWT Alpine F1 Team A524",
       "itemId": "77248-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 13,
+        "low": 11,
+        "high": 15,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£13, new ~£12. RRP £22.99, often discounted; retiring 31 Dec 2026."
+      },
+      "notes": "ID checked by Claude (258 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpluf1-bz0o",
@@ -583,17 +638,22 @@
       },
       "name": "Williams Racing FW46",
       "itemId": "77249-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 14,
+        "low": 11,
+        "high": 17,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (retiring 31 Dec 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude (263 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpm59s-x1es",
@@ -603,17 +663,22 @@
       },
       "name": "Ferrari SF-24",
       "itemId": "77242-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (retiring 31 Dec 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude (275 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpmef6-ok1n",
@@ -623,17 +688,22 @@
       },
       "name": "2023 McLaren Formula 1 Car",
       "itemId": "76919-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 10,
+        "low": 8,
+        "high": 16,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£10, new ~£16. Retired Jul 2025. RRP £20.99."
+      },
+      "notes": "ID checked by Claude against the catalogue picture: grey/orange driver matches 76919 (not the newer 77251 MCL38) (245 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpmn1z-a1qj",
@@ -643,17 +713,22 @@
       },
       "name": "Oracle Red Bull Racing RB20",
       "itemId": "77243-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (retiring 31 Dec 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude (251 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpmvp5-cwpq",
@@ -663,17 +738,22 @@
       },
       "name": "Aston Martin Aramco F1 AMR24",
       "itemId": "77245-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 13,
+        "low": 11,
+        "high": 15,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£13, new ~£12. RRP £22.99, often discounted; retiring 31 Dec 2026."
+      },
+      "notes": "ID checked by Claude (269 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpnb3t-73gm",
@@ -683,17 +763,22 @@
       },
       "name": "Mercedes-AMG PETRONAS F1 Team W15 E Performance",
       "itemId": "77244-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 14,
+        "low": 11,
+        "high": 17,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (retiring 31 Dec 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude (267 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpnngb-wm8w",
@@ -701,19 +786,24 @@
       "photos": {
         "front": "photos/set-mxdpnngb-wm8w-front.jpg"
       },
-      "name": "Audi Revolut F1 Team R26",
+      "name": "Audi Revolut F1 Team R26 Race Car",
       "itemId": "77259-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (Mar 2026; retiring 31 Dec 2026); no Brickset/BrickLink current value yet. Built, complete sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude (215 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
