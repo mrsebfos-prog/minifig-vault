@@ -634,6 +634,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpmn1z-a1qj",
+      "photo": "photos/set-mxdpmn1z-a1qj-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpmn1z-a1qj-front.jpg"
+      },
+      "name": "Oracle Red Bull Racing RB20",
+      "itemId": "77243-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
