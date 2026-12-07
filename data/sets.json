@@ -884,6 +884,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdq7jto-k5l5",
+      "photo": "photos/set-mxdq7jto-k5l5-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdq7jto-k5l5-front.jpg"
+      },
+      "name": "London Postcard",
+      "itemId": "40569-1",
+      "theme": "Creator",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
