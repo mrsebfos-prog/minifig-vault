@@ -235,6 +235,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpaotx-6jlb",
+      "photo": "photos/set-mxdpaotx-6jlb-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpaotx-6jlb-front.jpg"
+      },
+      "name": "WALL-E and EVE",
+      "itemId": "43279-1",
+      "theme": "Disney",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
