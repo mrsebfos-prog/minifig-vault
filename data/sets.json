@@ -86,17 +86,24 @@
       "photos": {
         "front": "photos/set-mxdp6jhm-vtxr-front.jpg"
       },
-      "name": "",
-      "itemId": "",
-      "theme": "",
-      "year": null,
+      "name": "Mercedes-AMG G 63 & Mercedes-AMG SL 63",
+      "itemId": "76924-1",
+      "theme": "Speed Champions",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 30,
+        "low": 25,
+        "high": 36,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £44.99; no Brickset/BrickLink current value yet. Built, complete Speed Champions/display sets typically resell for about 60–75% of retail. Retiring 31 Dec 2026, so prices may rise."
+      },
+      "notes": "ID checked by Claude: yellow SL 63 + black G 63 two-pack (808 pcs). Not named by the image search; matched from the photo.",
       "added": "2026-12-07",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Claude"
     },
     {
       "id": "set-mxdp6v9a-coey",
@@ -106,17 +113,22 @@
       },
       "name": "Time Machine from Back to the Future",
       "itemId": "77256-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (still on sale, Jan 2026); no Brickset/BrickLink current value yet. Built, complete Speed Champions/display sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: DeLorean time machine (357 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdp767w-49qp",
@@ -126,17 +138,22 @@
       },
       "name": "Lamborghini Revuelto & Lamborghini Huracán STO",
       "itemId": "77238-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 29,
+        "low": 24,
+        "high": 34,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £44.99 (still on sale); no Brickset/BrickLink current value yet. Built, complete Speed Champions/display sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: blue/orange Huracán STO + orange Revuelto two-pack (607 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdp7gm3-54f5",
@@ -146,17 +163,22 @@
       },
       "name": "NASCAR Next Gen Chevrolet Camaro ZL1",
       "itemId": "76935-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 13,
+        "low": 11,
+        "high": 15,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£13, new ~£15. Retired Dec 2025. RRP £20.99."
+      },
+      "notes": "ID checked by Claude: Camaro ZL1 with flame livery (328 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdp7uuy-swqj",
@@ -164,17 +186,24 @@
       "photos": {
         "front": "photos/set-mxdp7uuy-swqj-front.jpg"
       },
-      "name": "",
-      "itemId": "",
-      "theme": "",
-      "year": null,
+      "name": "Ken Block's 1965 Ford Mustang Hoonicorn RTR V1",
+      "itemId": "77262-1",
+      "theme": "Speed Champions",
+      "year": 2026,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (still on sale, Jun 2026); no Brickset/BrickLink current value yet. Built, complete Speed Champions/display sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: black Hoonigan Mustang (345 pcs). Not named by the image search; matched from the Hoonigan/Ford stickers.",
       "added": "2026-12-07",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Claude"
     },
     {
       "id": "set-mxdp85b0-jdwr",
@@ -184,17 +213,22 @@
       },
       "name": "Porsche 911 GT3 RS",
       "itemId": "77239-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 15,
+        "low": 12,
+        "high": 18,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (still on sale); no Brickset/BrickLink current value yet. Built, complete Speed Champions/display sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: orange 911 GT3 RS (348 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdp8ib4-0dmz",
@@ -204,17 +238,22 @@
       },
       "name": "Bugatti Centodieci",
       "itemId": "77240-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 14,
+        "low": 11,
+        "high": 17,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £22.99 (still on sale); no Brickset/BrickLink current value yet. Built, complete Speed Champions/display sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: white Centodieci (291 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdp8rtr-r3hf",
@@ -224,17 +263,22 @@
       },
       "name": "2 Fast 2 Furious Nissan Skyline GT-R (R34)",
       "itemId": "76917-1",
-      "theme": "SPEED CHAMPIONS",
-      "year": null,
+      "theme": "Speed Champions",
+      "year": 2023,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 9,
+        "low": 8,
+        "high": 12,
+        "date": "2026-12-07",
+        "source": "Brickset current value (BrickLink, GBP): used ~£8, new ~£15. Retired Jul 2026. RRP £19.99."
+      },
+      "notes": "ID checked by Claude: silver/blue Skyline R34 (319 pcs).",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpaotx-6jlb",
@@ -245,16 +289,21 @@
       "name": "WALL-E and EVE",
       "itemId": "43279-1",
       "theme": "Disney",
-      "year": null,
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 42,
+        "low": 35,
+        "high": 48,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £59.99 (still on sale, Sep 2025); no Brickset/BrickLink current value yet. Built, complete Speed Champions/display sets typically resell for about 60–75% of retail."
+      },
+      "notes": "ID checked by Claude: WALL-E, EVE and M-O (811 pcs).",
       "added": "2026-12-07",
-      "idConfidence": "medium",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpcg35-chko",
@@ -264,17 +313,22 @@
       },
       "name": "Tudor Corner",
       "itemId": "10350-1",
-      "theme": "Icons (Creator Expert & Advanced Models)",
-      "year": null,
+      "theme": "Icons",
+      "year": 2025,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 140,
+        "low": 120,
+        "high": 160,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £199.99, still on sale (Jan 2025); no Brickset/BrickLink current value yet. Large built display sets typically resell for about 65–75% of retail when complete with minifigs."
+      },
+      "notes": "ID checked by Claude: Tudor Corner (3,266 pcs), minifigs visible in the photo.",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     },
     {
       "id": "set-mxdpfny6-xo2s",
