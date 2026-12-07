@@ -63,17 +63,22 @@
       },
       "name": "Tuxedo Cat",
       "itemId": "21349-1",
-      "theme": "LEGO Ideas (CUUSOO)",
-      "year": null,
+      "theme": "Ideas",
+      "year": 2024,
       "condition": "used-complete",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
-      "notes": "",
+      "status": "valued",
+      "value": {
+        "amount": 60,
+        "low": 50,
+        "high": 70,
+        "date": "2026-12-07",
+        "source": "Claude estimate (used, built): RRP £89.99, still on sale (released Jun 2024; retirement expected end 2026–2027). Trackers put used copies around $83 (BrickEconomy) and new around €79–$95, i.e. trading below retail. No Brickset current value."
+      },
+      "notes": "ID checked by Claude: LEGO Ideas 21349 Tuxedo Cat (1,710 pcs) — odd yellow/blue eyes, pink nose and white bib match. Built and looks complete; valued as used, complete.",
       "added": "2026-12-07",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     }
   ]
 }
