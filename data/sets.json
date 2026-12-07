@@ -79,6 +79,24 @@
       "added": "2026-12-07",
       "idConfidence": "high",
       "idSource": "Brickognize"
+    },
+    {
+      "id": "set-mxdp6jhm-vtxr",
+      "photo": "photos/set-mxdp6jhm-vtxr-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdp6jhm-vtxr-front.jpg"
+      },
+      "name": "",
+      "itemId": "",
+      "theme": "",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "valuationRequested": true
     }
   ]
 }
