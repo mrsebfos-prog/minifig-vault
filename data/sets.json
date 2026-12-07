@@ -904,6 +904,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdq93fa-2yxm",
+      "photo": "photos/set-mxdq93fa-2yxm-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdq93fa-2yxm-front.jpg"
+      },
+      "name": "Chevrolet Corvette ZR1",
+      "itemId": "42093-1",
+      "theme": "Technic",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
