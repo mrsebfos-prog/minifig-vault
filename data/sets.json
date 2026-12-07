@@ -654,6 +654,26 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpmvp5-cwpq",
+      "photo": "photos/set-mxdpmvp5-cwpq-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpmvp5-cwpq-front.jpg"
+      },
+      "name": "Aston Martin Aramco F1 AMR24",
+      "itemId": "77245-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
