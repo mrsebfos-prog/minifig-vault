@@ -514,6 +514,26 @@
       "idConfidence": "medium",
       "idSource": "Brickognize",
       "valuationRequested": true
+    },
+    {
+      "id": "set-mxdpkjcd-qds0",
+      "photo": "photos/set-mxdpkjcd-qds0-front.jpg",
+      "photos": {
+        "front": "photos/set-mxdpkjcd-qds0-front.jpg"
+      },
+      "name": "KICK Sauber F1 Team C44",
+      "itemId": "77247-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-07",
+      "idConfidence": "medium",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
