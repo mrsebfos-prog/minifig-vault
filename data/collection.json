@@ -2232,7 +2232,9 @@
       "notes": "",
       "added": "2026-12-10",
       "idConfidence": "high",
-      "idSource": "Brickognize"
+      "idSource": "Brickognize",
+      "valuationAttemptAt": "2026-12-10T21:40:39.305Z",
+      "valuationRequested": true
     }
   ]
 }
