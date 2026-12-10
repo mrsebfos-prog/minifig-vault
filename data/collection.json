@@ -2235,6 +2235,27 @@
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-10T21:40:39.305Z",
       "valuationRequested": true
+    },
+    {
+      "id": "fig-mxi304pz-27se",
+      "photo": "photos/fig-mxi304pz-27se-front.jpg",
+      "photos": {
+        "front": "photos/fig-mxi304pz-27se-front.jpg",
+        "side": "photos/fig-mxi304pz-27se-side.jpg",
+        "back": "photos/fig-mxi304pz-27se-back.jpg"
+      },
+      "name": "Iron Man - Dark Red and Gold Armor, Round Arc Reactor, Pearl Gold Arms, One Piece Helmet",
+      "itemId": "sh0910",
+      "theme": "Marvel",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-10",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
