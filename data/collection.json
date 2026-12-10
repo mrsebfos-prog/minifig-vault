@@ -2212,6 +2212,27 @@
       "idConfidence": "high",
       "idSource": "Brickognize",
       "valuationAttemptAt": "2026-12-04T21:36:52.224Z"
+    },
+    {
+      "id": "fig-mxi2yvum-f6ff",
+      "photo": "photos/fig-mxi2yvum-f6ff-front.jpg",
+      "photos": {
+        "front": "photos/fig-mxi2yvum-f6ff-front.jpg",
+        "side": "photos/fig-mxi2yvum-f6ff-side.jpg",
+        "back": "photos/fig-mxi2yvum-f6ff-back.jpg"
+      },
+      "name": "Captain America - Short Legs",
+      "itemId": "sh0250",
+      "theme": "Marvel",
+      "year": null,
+      "condition": "used-complete",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-10",
+      "idConfidence": "high",
+      "idSource": "Brickognize"
     }
   ]
 }
