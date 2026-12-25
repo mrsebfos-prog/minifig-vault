@@ -992,14 +992,8 @@
       "year": null,
       "condition": "new",
       "quantity": 1,
-      "status": "valued",
-      "value": {
-        "amount": 22.5,
-        "low": null,
-        "high": null,
-        "source": "Set manually",
-        "date": "2026-12-25"
-      },
+      "status": "pending",
+      "value": null,
       "notes": "",
       "added": "2026-12-25",
       "idConfidence": "high",
