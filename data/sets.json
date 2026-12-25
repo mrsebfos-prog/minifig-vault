@@ -979,6 +979,26 @@
       "added": "2026-12-07",
       "idConfidence": "high",
       "idSource": "Brickognize"
+    },
+    {
+      "id": "set-my2phfll-imvt",
+      "photo": "photos/set-my2phfll-imvt-front.jpg",
+      "photos": {
+        "front": "photos/set-my2phfll-imvt-front.jpg"
+      },
+      "name": "BMW M3 (E30)",
+      "itemId": "77263-1",
+      "theme": "SPEED CHAMPIONS",
+      "year": null,
+      "condition": "new",
+      "quantity": 1,
+      "status": "pending",
+      "value": null,
+      "notes": "",
+      "added": "2026-12-25",
+      "idConfidence": "high",
+      "idSource": "Brickognize",
+      "valuationRequested": true
     }
   ]
 }
