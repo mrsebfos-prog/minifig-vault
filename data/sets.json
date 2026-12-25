@@ -992,13 +992,18 @@
       "year": null,
       "condition": "new",
       "quantity": 1,
-      "status": "pending",
-      "value": null,
+      "status": "valued",
+      "value": {
+        "amount": 22.5,
+        "low": null,
+        "high": null,
+        "source": "Set manually",
+        "date": "2026-12-25"
+      },
       "notes": "",
       "added": "2026-12-25",
       "idConfidence": "high",
-      "idSource": "Brickognize",
-      "valuationRequested": true
+      "idSource": "Brickognize"
     }
   ]
 }
